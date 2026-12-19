@@ -28,9 +28,11 @@ M_TO_FT = 3.28084
 KMH_TO_MPH = 0.621371
 
 
-def _expand(series, convert=lambda v: v):
-    """NWS grid values look like {"validTime": "2026-12-19T12:00:00+00:00/PT3H", "value": 450}.
-    Expand into one value per local hour."""
+def _expand(series, convert=lambda v: v, spread=False):
+    """NWS grid values look like {"validTime": "2026-12-19T12:00:00+00:00/PT6H", "value": 450}.
+    Expand into one value per local hour. For amounts that pile up over the period
+    (like snowfall), spread=True splits the amount evenly across its hours, so adding
+    the hours back up gives the right total instead of counting it once per hour."""
     out = {}
     for item in series or []:
         if item.get("value") is None:
@@ -40,7 +42,8 @@ def _expand(series, convert=lambda v: v):
         m = re.match(r"P(?:(\d+)D)?T?(?:(\d+)H)?", dur)
         hours = int(m.group(1) or 0) * 24 + int(m.group(2) or 0) or 1
         for h in range(hours):
-            out[(t + timedelta(hours=h)).replace(minute=0, second=0)] = convert(item["value"])
+            out[(t + timedelta(hours=h)).replace(minute=0, second=0)] = (
+                convert(item["value"]) / (hours if spread else 1))
     return out
 
 

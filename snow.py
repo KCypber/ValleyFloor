@@ -25,7 +25,8 @@ AWDB = "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1"
 def forecast_snow_level(grid, today):
     """Lowest and highest forecast snow level for today and tomorrow, plus expected snow."""
     level = _expand(grid.get("snowLevel", {}).get("values"), lambda v: v * M_TO_FT)
-    snowfall = _expand(grid.get("snowfallAmount", {}).get("values"), lambda v: v / 25.4)
+    snowfall = _expand(grid.get("snowfallAmount", {}).get("values"), lambda v: v / 25.4,
+                       spread=True)
     out = []
     for offset, label in ((0, "Today"), (1, "Tomorrow")):
         day = today + timedelta(days=offset)
