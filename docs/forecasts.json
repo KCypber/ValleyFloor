@@ -1,0 +1,15 @@
+[
+  {
+    "date": "2026-12-19",
+    "script": "Good morning, Trout Lake. It's Saturday, December nineteenth, and here's your Floorcast for Saturday.\n\nFirst, a Winter Storm Warning is in effect until four o'clock Sunday afternoon. Please follow the National Weather Service warnings.\n\nThis afternoon brings patchy fog, then rain and snow. It's thirty-seven now, and we'll fall to thirty-four. Tonight, freezing fog and snow, with a low near twenty-seven and eight to twelve inches possible. Sunday adds ten to sixteen more, with a high near thirty-three. Snow will reach right down to the valley floor, so expect the road to Glenwood to fill in. Monday brings two to four more inches, with gusty west wind.\n\nMount Adams will be hiding behind the clouds. Up at Potato Hill, snow is twenty-seven inches deep, four of it new, which is seventy-three percent of normal. Surprise Lakes sits at seven inches, forty-nine percent of normal.\n\nAir and smoke: an inversion is likely today and Sunday, so smoke will sit in the valley. Both are poor burning days. Monday mixes well, with the best window from one to four in the afternoon.\n\nOn this day, we hit forty-nine in 1936, and minus twelve in 1924.\n\nThat's the weather from the valley floor. Have a good one, neighbours.",
+    "headline": "This Afternoon: 39\u00b0F",
+    "alerts": [
+      "Winter Storm Warning"
+    ],
+    "predicted": {
+      "high": 39,
+      "low": 27,
+      "snow_in": 9.8
+    }
+  }
+]

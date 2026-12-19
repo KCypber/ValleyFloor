@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Valley Floor · Trout Lake weather</title><style>
+.safety{background:#fef5e7;border:1px solid #f5cba7;border-radius:14px;padding:12px 14px;
+        margin:14px 0;font-size:.85rem;line-height:1.45;color:#6e2c00}
+.safety a{color:#a04000;font-weight:700}
+
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#eef2f5;color:#1c2833}
+.wrap{max-width:860px;margin:0 auto;padding:0 12px 30px}
+.hero{background:linear-gradient(160deg,#1b2f45,#2e5e7e);color:#fff;padding:18px 18px 22px;
+      border-radius:0 0 22px 22px;margin:0 -12px 14px}
+.brand{display:flex;justify-content:space-between;align-items:baseline;opacity:.9}
+.brand b{font-size:1.05rem;letter-spacing:.04em} .brand a{color:#aed6f1;text-decoration:none;font-weight:600}
+.now{display:flex;align-items:center;gap:16px;margin-top:10px}
+.icon{font-size:72px;line-height:1}
+.temp{font-size:72px;font-weight:800;line-height:1}
+.temp small{font-size:28px;font-weight:600;opacity:.75}
+.cond{font-size:1.25rem;font-weight:600;margin-top:6px}
+.day{opacity:.8}
+.alertbar{background:#c0392b;border-radius:10px;padding:8px 12px;margin-top:12px;font-weight:700}
+video{width:100%;border-radius:14px;margin-top:14px;background:#000;display:block}
+.cast{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;opacity:.7;margin-top:14px}
+.card{background:#fff;border-radius:18px;padding:14px;margin:14px 0;box-shadow:0 2px 6px #0001}
+.card h2{margin:0 0 10px;font-size:1rem;text-transform:uppercase;letter-spacing:.08em;color:#5d6d7e}
+.mtn{width:100%;display:block;border-radius:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:#eef2f5;border-radius:999px;padding:6px 12px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{border-radius:14px;padding:12px 8px;text-align:center;color:#fff}
+.tile .big{font-size:40px;line-height:1.1} .tile b{display:block;font-size:1rem;margin-top:4px}
+.tile small{display:block;opacity:.9;font-size:.8rem;margin-top:2px}
+.good{background:#27ae60} .fair{background:#e67e22} .poor{background:#c0392b} .unknown{background:#95a5a6}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.sc{border-radius:14px;padding:10px;background:#eef2f5;text-align:center}
+.sc .v{font-size:28px} .sc b{display:block} .sc small{color:#5d6d7e}
+.bar{position:relative;height:16px;border-radius:8px;margin:34px 6px 12px;
+     background:linear-gradient(90deg,#2471a3,#85c1e9,#f9e79f,#f5b041,#c0392b)}
+.mk{position:absolute;top:-30px;transform:translateX(-50%);text-align:center;font-weight:700;
+    font-size:.85rem;white-space:nowrap}
+.tick{position:absolute;top:-4px;width:3px;height:24px;background:#1c2833;opacity:.5;transform:translateX(-50%)}
+.legend{display:flex;justify-content:space-between;gap:8px;margin:0 2px 6px}
+.legend span{text-align:center;font-size:.8rem;color:#5d6d7e}
+.legend span:first-child{text-align:left} .legend span:last-child{text-align:right}
+.legend b{display:block;font-size:1.3rem;color:#1c2833} .legend small{display:block} .mk i{display:block;width:3px;height:22px;background:#1c2833;margin:2px auto 0}
+.mk.below i{margin:0 auto 2px}
+.mk.today{color:#1c2833} .mk.today i{width:6px;border-radius:3px}
+details{margin:14px 0} summary{cursor:pointer;font-weight:700;color:#2e86c1;padding:8px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:6px;border-bottom:1px solid #e5e8e8;text-align:left} th{background:#f4f6f8}
+.note{color:#5d6d7e;font-size:.8rem}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.why div{background:#eef2f5;border-radius:14px;padding:12px;text-align:center}
+.why .big{font-size:34px} .why b{display:block;margin:4px 0} .why small{color:#5d6d7e}
+@media(max-width:520px){.why{grid-template-columns:1fr}.why div{display:grid;grid-template-columns:44px 1fr;
+ text-align:left;align-items:center;column-gap:8px}.why .big{grid-row:span 2;font-size:30px}.why b{margin:0}}
+@media(max-width:520px){.icon,.temp{font-size:54px}.tile .big{font-size:30px}}
+</style></head>
+<body><div class="wrap"><div class="hero">
+ <div class="brand"><b>THE VALLEY FLOOR</b><span><a href="#why">About</a> · <a href="records.html">Records →</a></span></div>
+ <div class="day">Saturday, December 19 · Trout Lake</div>
+ <div class="now"><div class="icon">❄️</div>
+  <div><div class="temp">39° <small>/ 27°</small></div><div class="cond">Patchy Fog</div></div></div>
+ <div class="alertbar">⚠ Winter Storm Warning</div>
+</div><div class="card"><h2>Snow on the mountain</h2><svg viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg" role="img"
+ aria-label="Mount Adams with today's snow level" class="mtn">
+<style>
+ .el{font:700 12px system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:#0007;stroke-width:3px}
+ .lbl{font:700 14px system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:#0006;stroke-width:3px}
+ .sm{font-size:12px}
+ .site{fill:#1b2f45;stroke:#fff;stroke-width:4px}
+ .pill{font:700 14px system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke-width:14px;
+        stroke-linejoin:round}
+ @media (max-width:600px){
+  .el{font-size:22px} .lbl{font-size:26px} .sm{font-size:22px} .pill{font-size:25px;stroke-width:20px}
+ }
+</style>
+
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#7f8c8d"/><stop offset="1" stop-color="#bdc3c7"/></linearGradient>
+ <linearGradient id="slope" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#6c7a89"/><stop offset=".45" stop-color="#566573"/>
+  <stop offset=".62" stop-color="#2e5e3e"/><stop offset="1" stop-color="#1e4229"/></linearGradient>
+ <linearGradient id="snowfade" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#fff"/><stop offset=".92" stop-color="#f4f8fb"/>
+  <stop offset="1" stop-color="#f4f8fb" stop-opacity="0"/></linearGradient>
+ <clipPath id="mtn"><path d="M0,460 L0,414.3 L110,414.3 L170,402.2 L240,367.4 L300,318.7 L350,259.6 L395,193.5 L430,134.3 L460,85.7 L485,61.3 L505,55.2 L530,59.6 L565,85.7 L605,134.3 L650,190.0 L700,249.1 L750,301.3 L800,332.6 L800,460 Z"/></clipPath>
+</defs>
+<rect width="800" height="460" fill="url(#sky)"/>
+<path d="M0,460 L0,414.3 L110,414.3 L170,402.2 L240,367.4 L300,318.7 L350,259.6 L395,193.5 L430,134.3 L460,85.7 L485,61.3 L505,55.2 L530,59.6 L565,85.7 L605,134.3 L650,190.0 L700,249.1 L750,301.3 L800,332.6 L800,460 Z" fill="url(#slope)"/>
+<rect x="0" y="0" width="800" height="419.7" fill="url(#snowfade)" clip-path="url(#mtn)"/>
+<path d="M505,55.2 L530,59.6 L565,85.7 L605,134.3 L650,190.0 L700,249.1 L750,301.3 L800,332.6 L800,460 L560,460 L540,273.5 L520,169.1 Z" fill="#1b2f45" opacity=".16"/>
+<path d="M470,71.7 L452,141.3 L462,197.0 M540,68.3 L572,127.4 L590,176.1 M500,64.8 L507,120.4" stroke="#aab7b8" stroke-width="2" fill="none" opacity=".55"/>
+<text x="505" y="45.2" text-anchor="middle" class="lbl">Mount Adams · 12,276 ft</text>
+<line x1="0" x2="800" y1="412.6" y2="412.6" stroke="#fff" stroke-opacity=".35" stroke-dasharray="4 6"/><text x="792" y="407.6" text-anchor="end" class="el">2,000 ft</text><line x1="0" x2="800" y1="377.8" y2="377.8" stroke="#fff" stroke-opacity=".18" stroke-dasharray="4 6"/><line x1="0" x2="800" y1="343.0" y2="343.0" stroke="#fff" stroke-opacity=".35" stroke-dasharray="4 6"/><text x="792" y="338.0" text-anchor="end" class="el">4,000 ft</text><line x1="0" x2="800" y1="308.3" y2="308.3" stroke="#fff" stroke-opacity=".18" stroke-dasharray="4 6"/><line x1="0" x2="800" y1="273.5" y2="273.5" stroke="#fff" stroke-opacity=".35" stroke-dasharray="4 6"/><text x="792" y="268.5" text-anchor="end" class="el">6,000 ft</text><line x1="0" x2="800" y1="238.7" y2="238.7" stroke="#fff" stroke-opacity=".18" stroke-dasharray="4 6"/><line x1="0" x2="800" y1="203.9" y2="203.9" stroke="#fff" stroke-opacity=".35" stroke-dasharray="4 6"/><text x="792" y="198.9" text-anchor="end" class="el">8,000 ft</text><line x1="0" x2="800" y1="169.1" y2="169.1" stroke="#fff" stroke-opacity=".18" stroke-dasharray="4 6"/><line x1="0" x2="800" y1="134.3" y2="134.3" stroke="#fff" stroke-opacity=".35" stroke-dasharray="4 6"/><text x="792" y="129.3" text-anchor="end" class="el">10,000 ft</text><line x1="0" x2="800" y1="99.6" y2="99.6" stroke="#fff" stroke-opacity=".18" stroke-dasharray="4 6"/><line x1="0" x2="800" y1="64.8" y2="64.8" stroke="#fff" stroke-opacity=".35" stroke-dasharray="4 6"/><text x="792" y="59.8" text-anchor="end" class="el">12,000 ft</text>
+
+<circle cx="259" cy="80" r="2.1" fill="#fff" opacity=".85"/><circle cx="58" cy="234" r="1.7" fill="#fff" opacity=".85"/><circle cx="46" cy="223" r="1.3" fill="#fff" opacity=".85"/><circle cx="347" cy="48" r="1.3" fill="#fff" opacity=".85"/><circle cx="340" cy="351" r="1.4" fill="#fff" opacity=".85"/><circle cx="179" cy="271" r="2.5" fill="#fff" opacity=".85"/><circle cx="462" cy="179" r="2.6" fill="#fff" opacity=".85"/><circle cx="37" cy="363" r="1.6" fill="#fff" opacity=".85"/><circle cx="115" cy="67" r="1.6" fill="#fff" opacity=".85"/><circle cx="653" cy="92" r="2.0" fill="#fff" opacity=".85"/><circle cx="511" cy="169" r="2.0" fill="#fff" opacity=".85"/><circle cx="50" cy="44" r="1.5" fill="#fff" opacity=".85"/><circle cx="544" cy="191" r="1.6" fill="#fff" opacity=".85"/><circle cx="468" cy="201" r="1.6" fill="#fff" opacity=".85"/><circle cx="636" cy="300" r="1.5" fill="#fff" opacity=".85"/><circle cx="460" cy="230" r="2.4" fill="#fff" opacity=".85"/><circle cx="584" cy="135" r="2.6" fill="#fff" opacity=".85"/><circle cx="94" cy="187" r="2.3" fill="#fff" opacity=".85"/><circle cx="122" cy="216" r="1.3" fill="#fff" opacity=".85"/><circle cx="535" cy="326" r="2.0" fill="#fff" opacity=".85"/><circle cx="700" cy="145" r="2.2" fill="#fff" opacity=".85"/><circle cx="475" cy="252" r="1.8" fill="#fff" opacity=".85"/><circle cx="672" cy="398" r="1.9" fill="#fff" opacity=".85"/><circle cx="531" cy="44" r="2.2" fill="#fff" opacity=".85"/><line x1="518" y1="417" x2="515" y2="428" stroke="#d6eaf8" stroke-width="1.4" opacity=".7"/><circle cx="658" cy="134" r="1.7" fill="#fff" opacity=".85"/><circle cx="535" cy="29" r="1.8" fill="#fff" opacity=".85"/><circle cx="134" cy="67" r="1.3" fill="#fff" opacity=".85"/><circle cx="615" cy="72" r="1.5" fill="#fff" opacity=".85"/><circle cx="313" cy="369" r="1.3" fill="#fff" opacity=".85"/><circle cx="359" cy="240" r="2.4" fill="#fff" opacity=".85"/><circle cx="655" cy="366" r="1.6" fill="#fff" opacity=".85"/><circle cx="332" cy="164" r="2.4" fill="#fff" opacity=".85"/><circle cx="766" cy="80" r="1.4" fill="#fff" opacity=".85"/><circle cx="186" cy="113" r="1.9" fill="#fff" opacity=".85"/><circle cx="471" cy="125" r="1.2" fill="#fff" opacity=".85"/><circle cx="335" cy="168" r="2.0" fill="#fff" opacity=".85"/><circle cx="762" cy="296" r="1.9" fill="#fff" opacity=".85"/><circle cx="494" cy="290" r="1.3" fill="#fff" opacity=".85"/><circle cx="720" cy="332" r="2.4" fill="#fff" opacity=".85"/><circle cx="638" cy="177" r="1.8" fill="#fff" opacity=".85"/><circle cx="83" cy="274" r="1.3" fill="#fff" opacity=".85"/><circle cx="54" cy="104" r="1.4" fill="#fff" opacity=".85"/><circle cx="272" cy="41" r="1.2" fill="#fff" opacity=".85"/><circle cx="121" cy="61" r="1.7" fill="#fff" opacity=".85"/><circle cx="20" cy="370" r="2.1" fill="#fff" opacity=".85"/><circle cx="119" cy="121" r="1.7" fill="#fff" opacity=".85"/><circle cx="291" cy="69" r="2.4" fill="#fff" opacity=".85"/><circle cx="794" cy="206" r="1.9" fill="#fff" opacity=".85"/><circle cx="69" cy="61" r="1.7" fill="#fff" opacity=".85"/><circle cx="212" cy="352" r="1.4" fill="#fff" opacity=".85"/><circle cx="18" cy="400" r="1.9" fill="#fff" opacity=".85"/><circle cx="117" cy="237" r="1.2" fill="#fff" opacity=".85"/><line x1="422" y1="411" x2="419" y2="422" stroke="#d6eaf8" stroke-width="1.4" opacity=".7"/><circle cx="691" cy="298" r="1.6" fill="#fff" opacity=".85"/><circle cx="293" cy="87" r="2.3" fill="#fff" opacity=".85"/><circle cx="426" cy="332" r="1.7" fill="#fff" opacity=".85"/><circle cx="178" cy="345" r="2.6" fill="#fff" opacity=".85"/><circle cx="682" cy="342" r="2.3" fill="#fff" opacity=".85"/><circle cx="592" cy="111" r="1.9" fill="#fff" opacity=".85"/><circle cx="284" cy="32" r="1.2" fill="#fff" opacity=".85"/><circle cx="224" cy="124" r="2.2" fill="#fff" opacity=".85"/><circle cx="765" cy="199" r="2.5" fill="#fff" opacity=".85"/><circle cx="790" cy="402" r="1.7" fill="#fff" opacity=".85"/><circle cx="176" cy="111" r="1.5" fill="#fff" opacity=".85"/><circle cx="163" cy="270" r="2.5" fill="#fff" opacity=".85"/><circle cx="672" cy="212" r="2.1" fill="#fff" opacity=".85"/><circle cx="640" cy="54" r="2.1" fill="#fff" opacity=".85"/><circle cx="728" cy="333" r="2.3" fill="#fff" opacity=".85"/><circle cx="382" cy="91" r="2.3" fill="#fff" opacity=".85"/><circle cx="266" cy="340" r="2.6" fill="#fff" opacity=".85"/><circle cx="317" cy="181" r="2.5" fill="#fff" opacity=".85"/><circle cx="580" cy="88" r="1.4" fill="#fff" opacity=".85"/><circle cx="121" cy="382" r="2.3" fill="#fff" opacity=".85"/><circle cx="117" cy="351" r="2.6" fill="#fff" opacity=".85"/><circle cx="526" cy="160" r="2.0" fill="#fff" opacity=".85"/><circle cx="105" cy="26" r="2.6" fill="#fff" opacity=".85"/><circle cx="520" cy="231" r="2.5" fill="#fff" opacity=".85"/><circle cx="347" cy="369" r="2.4" fill="#fff" opacity=".85"/><circle cx="169" cy="121" r="1.6" fill="#fff" opacity=".85"/><circle cx="192" cy="255" r="1.6" fill="#fff" opacity=".85"/><circle cx="335" cy="72" r="2.5" fill="#fff" opacity=".85"/><circle cx="283" cy="203" r="2.0" fill="#fff" opacity=".85"/><circle cx="723" cy="188" r="2.5" fill="#fff" opacity=".85"/><circle cx="401" cy="233" r="1.9" fill="#fff" opacity=".85"/><circle cx="15" cy="196" r="1.5" fill="#fff" opacity=".85"/><circle cx="3" cy="340" r="1.4" fill="#fff" opacity=".85"/><circle cx="379" cy="310" r="2.0" fill="#fff" opacity=".85"/><circle cx="261" cy="227" r="2.0" fill="#fff" opacity=".85"/><circle cx="627" cy="62" r="2.0" fill="#fff" opacity=".85"/><circle cx="199" cy="131" r="2.3" fill="#fff" opacity=".85"/><circle cx="406" cy="245" r="2.3" fill="#fff" opacity=".85"/><circle cx="730" cy="197" r="2.1" fill="#fff" opacity=".85"/><circle cx="404" cy="225" r="2.2" fill="#fff" opacity=".85"/><circle cx="362" cy="233" r="1.9" fill="#fff" opacity=".85"/><circle cx="753" cy="300" r="2.4" fill="#fff" opacity=".85"/><circle cx="754" cy="124" r="2.0" fill="#fff" opacity=".85"/><circle cx="755" cy="356" r="1.4" fill="#fff" opacity=".85"/><circle cx="97" cy="197" r="1.3" fill="#fff" opacity=".85"/><circle cx="193" cy="49" r="2.1" fill="#fff" opacity=".85"/><circle cx="627" cy="379" r="1.4" fill="#fff" opacity=".85"/><circle cx="573" cy="284" r="1.4" fill="#fff" opacity=".85"/><line x1="706" y1="407" x2="703" y2="418" stroke="#d6eaf8" stroke-width="1.4" opacity=".7"/><circle cx="176" cy="401" r="1.8" fill="#fff" opacity=".85"/><line x1="390" y1="416" x2="387" y2="427" stroke="#d6eaf8" stroke-width="1.4" opacity=".7"/><circle cx="666" cy="85" r="1.8" fill="#fff" opacity=".85"/><circle cx="412" cy="156" r="1.5" fill="#fff" opacity=".85"/><circle cx="255" cy="309" r="1.2" fill="#fff" opacity=".85"/><circle cx="443" cy="196" r="1.2" fill="#fff" opacity=".85"/><circle cx="265" cy="270" r="1.9" fill="#fff" opacity=".85"/><line x1="51" y1="414" x2="48" y2="425" stroke="#d6eaf8" stroke-width="1.4" opacity=".7"/><line x1="631" y1="409" x2="628" y2="420" stroke="#d6eaf8" stroke-width="1.4" opacity=".7"/><circle cx="84" cy="126" r="1.3" fill="#fff" opacity=".85"/><circle cx="623" cy="128" r="1.4" fill="#fff" opacity=".85"/><circle cx="338" cy="385" r="2.3" fill="#fff" opacity=".85"/><circle cx="207" cy="80" r="2.5" fill="#fff" opacity=".85"/><circle cx="456" cy="300" r="1.3" fill="#fff" opacity=".85"/><circle cx="46" cy="295" r="1.8" fill="#fff" opacity=".85"/><circle cx="58" cy="395" r="2.1" fill="#fff" opacity=".85"/><circle cx="641" cy="53" r="2.4" fill="#fff" opacity=".85"/><circle cx="53" cy="365" r="1.8" fill="#fff" opacity=".85"/><circle cx="271" cy="241" r="2.5" fill="#fff" opacity=".85"/><circle cx="214" cy="72" r="1.9" fill="#fff" opacity=".85"/><circle cx="191" cy="64" r="1.4" fill="#fff" opacity=".85"/><circle cx="40" cy="101" r="1.6" fill="#fff" opacity=".85"/><circle cx="244" cy="324" r="1.6" fill="#fff" opacity=".85"/><circle cx="400" cy="91" r="1.7" fill="#fff" opacity=".85"/><circle cx="15" cy="120" r="1.2" fill="#fff" opacity=".85"/><circle cx="586" cy="240" r="1.5" fill="#fff" opacity=".85"/><circle cx="380" cy="394" r="1.3" fill="#fff" opacity=".85"/><circle cx="655" cy="193" r="1.9" fill="#fff" opacity=".85"/><circle cx="668" cy="177" r="1.9" fill="#fff" opacity=".85"/><line x1="550" y1="413" x2="547" y2="424" stroke="#d6eaf8" stroke-width="1.4" opacity=".7"/><circle cx="274" cy="353" r="2.2" fill="#fff" opacity=".85"/><circle cx="509" cy="182" r="1.7" fill="#fff" opacity=".85"/><circle cx="44" cy="72" r="1.3" fill="#fff" opacity=".85"/><circle cx="593" cy="122" r="1.4" fill="#fff" opacity=".85"/><circle cx="68" cy="357" r="2.4" fill="#fff" opacity=".85"/><circle cx="536" cy="133" r="1.5" fill="#fff" opacity=".85"/><circle cx="234" cy="204" r="1.4" fill="#fff" opacity=".85"/>
+<circle cx="70" cy="414.3" r="7" fill="#f5b041" stroke="#fff" stroke-width="2"/><text x="70" y="438.3" text-anchor="middle" class="lbl">Trout Lake</text><line x1="282" y1="333.3" x2="296" y2="323.3" stroke="#1b2f45" stroke-width="1.5"/><circle cx="282" cy="333.3" r="5" fill="#2471a3" stroke="#fff" stroke-width="2"/><text x="300" y="327.3" class="lbl sm site">Surprise Lakes · 7" deep</text><line x1="291" y1="326.3" x2="305" y2="286.3" stroke="#1b2f45" stroke-width="1.5"/><circle cx="291" cy="326.3" r="5" fill="#2471a3" stroke="#fff" stroke-width="2"/><text x="309" y="290.3" class="lbl sm site">Potato Hill · 27" deep</text>
+<line x1="0" x2="800" y1="405.7" y2="405.7" stroke="#1f618d" stroke-width="3"/><text x="24" y="410.7" class="pill" stroke="#1f618d">Snow level today · 2,200 ft</text><line x1="0" x2="800" y1="443.9" y2="443.9" stroke="#7d3c98" stroke-width="3" stroke-dasharray="10 6"/><text x="24" y="448.9" class="pill" stroke="#7d3c98">Tomorrow · 1,100 ft</text>
+</svg><div class="chips"><span class="chip">❄️ Today in town: 10"</span><span class="chip">❄️ Tomorrow in town: 92"</span><span class="chip">🏔️ Surprise Lakes: 7" deep · 49% of normal</span><span class="chip">🏔️ Potato Hill: 27" deep · +4" new · 73% of normal</span></div></div><div class="card"><h2>Burning &amp; air</h2><div class="tiles"><div class="tile poor"><div class="big">🌫️</div><b>Today</b><small>Don't burn</small><small>Inversion</small></div><div class="tile poor"><div class="big">🌫️</div><b>Tomorrow</b><small>Don't burn</small><small>Inversion</small></div><div class="tile good"><div class="big">💨</div><b>Monday</b><small>Burn OK</small><small>Best 1pm–4pm</small></div></div><p class="note">Check current burn restrictions before burning.</p></div><div class="card"><h2>Today vs the record books · December 19</h2><div class="bar"><div class="mk today" style="left:84%">today 39°<i></i></div><div class="tick" style="left:79%"></div></div><div class="legend"><span>🥶 Record low<b>-12°</b><small>1924</small></span><span>Normal high<b>36°</b><small>1991–2020</small></span><span>🔥 Record high<b>49°</b><small>1936</small></span></div><p class="note">Temperatures on this date since 1909. <a href="records.html">Every day of the year →</a></p></div><div class="card" id="why"><h2>Built for Trout Lake</h2><div class="why">
+ <div><span class="big">🏔️</span><b>Made for the valley</b>
+  <small>Big apps forecast a smoothed-out grid. We start there, then add what's measured right here.</small></div>
+ <div><span class="big">🔥</span><b>What locals ask</b>
+  <small>Burn days and inversions, the snow line on Adams, snow depth up high. Stuff big apps skip.</small></div>
+ <div><span class="big">✅</span><b>We show our misses</b>
+  <small>Every day we check yesterday's forecast against what really happened, right on the page.</small></div>
+</div></div><div class="safety">
+<b>⚠️ Estimates only, not an official forecast.</b> Weather can change fast, especially on
+Mount Adams. Before heading out or making safety decisions, check the
+<a href="https://forecast.weather.gov/MapClick.php?lat=45.9993&lon=-121.5281">National Weather Service</a> and its warnings.
+In an emergency, call 911. <a href="terms.html">Terms of use</a></div><details><summary>More detail</summary>
+<div class="card"><h2>Today's Floorcast, written out</h2><p>Good morning, Trout Lake. It&#x27;s Saturday, December nineteenth, and here&#x27;s your Floorcast for Saturday.<br><br>First, a Winter Storm Warning is in effect until four o&#x27;clock Sunday afternoon. Please follow the National Weather Service warnings.<br><br>This afternoon brings patchy fog, then rain and snow. It&#x27;s thirty-seven now, and we&#x27;ll fall to thirty-four. Tonight, freezing fog and snow, with a low near twenty-seven and eight to twelve inches possible. Sunday adds ten to sixteen more, with a high near thirty-three. Snow will reach right down to the valley floor, so expect the road to Glenwood to fill in. Monday brings two to four more inches, with gusty west wind.<br><br>Mount Adams will be hiding behind the clouds. Up at Potato Hill, snow is twenty-seven inches deep, four of it new, which is seventy-three percent of normal. Surprise Lakes sits at seven inches, forty-nine percent of normal.<br><br>Air and smoke: an inversion is likely today and Sunday, so smoke will sit in the valley. Both are poor burning days. Monday mixes well, with the best window from one to four in the afternoon.<br><br>On this day, we hit forty-nine in 1936, and minus twelve in 1924.<br><br>That&#x27;s the weather from the valley floor. Have a good one, neighbours.</p></div>
+<div class="card"><h2>Forecast</h2><table><tr><td><b>This Afternoon</b></td><td>Patchy fog and rain and snow likely. Mostly cloudy. High near 39, with temperatures falling to around 34 in the afternoon. West wind around 5 mph. Chance of precipitation is 60%. New snow accumulation of less than half an inch possible.</td></tr><tr><td><b>Tonight</b></td><td>Rain and snow likely before 7pm, then areas of fog and rain and snow likely between 7pm and 10pm, then areas of freezing fog and patchy fog and rain and snow. Cloudy. Low around 27, with temperatures rising to around 29 overnight. Southwest wind 0 to 3 mph. Chance of precipitation is 100%. New snow accumulation of 8 to 12 inches possible.</td></tr><tr><td><b>Sunday</b></td><td>Snow and patchy freezing fog before 1pm, then rain and snow. Cloudy. High near 33, with temperatures falling to around 31 in the afternoon. Southeast wind 3 to 7 mph, with gusts as high as 18 mph. Chance of precipitation is 100%. New snow accumulation of 10 to 16 inches possible.</td></tr><tr><td><b>Sunday Night</b></td><td>Rain and snow. Mostly cloudy, with a low around 25. West wind 3 to 13 mph, with gusts as high as 37 mph. Chance of precipitation is 100%. New snow accumulation of 3 to 5 inches possible.</td></tr><tr><td><b>Monday</b></td><td>Snow. Mostly cloudy, with a high near 32. West wind 7 to 12 mph, with gusts as high as 33 mph. Chance of precipitation is 90%. New snow accumulation of 2 to 4 inches possible.</td></tr><tr><td><b>Monday Night</b></td><td>Snow likely before 10pm. Partly cloudy, with a low around 21. Chance of precipitation is 60%. New snow accumulation of less than half an inch possible.</td></tr></table></div>
+<div class="card"><h2 style='margin-top:1rem'>Mountain snow sites (SNOTEL)</h2><table><tr><th>Site</th><th>Elevation</th><th>Snow depth</th><th>New (24h)</th><th>7-day change</th><th>Snowpack vs normal</th><th>Temp</th></tr><tr><td>Surprise Lakes</td><td>4,280 ft</td><td>7"</td><td>0"</td><td>–</td><td>49%</td><td>33°</td></tr><tr><td>Potato Hill</td><td>4,480 ft</td><td>27"</td><td>4"</td><td>+9"</td><td>73%</td><td>31°</td></tr></table></div><section><h2>All-time Trout Lake records</h2><div class="grid">
+ <div class="stat hot"><small>Hottest</small><b>109°F</b><small>Jun 30, 2021</small></div>
+ <div class="stat cold"><small>Coldest</small><b>-42°F</b><small>Dec 7, 2000</small></div>
+ <div class="stat cold"><small>Snowiest day</small><b>48.0"</b><small>Feb 14, 2019</small></div>
+ <div class="stat "><small>Wettest day</small><b>7.20"</b><small>Dec 23, 1934</small></div>
+</div><p class="note">Since November 1909.</p></section>
+
+<p class="note">Forecasts: National Weather Service and neighbourhood stations. Snow: USDA SNOTEL.
+Records: NOAA, Mount Adams Ranger Station, Trout Lake (1,950 ft). The presenter is AI-generated.</p>
+</details></div></body></html>
