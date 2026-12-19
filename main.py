@@ -1,0 +1,56 @@
+"""Daily run: weather -> script -> video -> web page.
+
+  python main.py              full run (needs ANTHROPIC_API_KEY and HEYGEN_API_KEY)
+  python main.py --no-video   weather + script only, free apart from the script
+  python main.py --sample     uses sample_data.json instead of live weather (for testing)
+"""
+
+import argparse
+import json
+import os
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+import config
+import records
+import scorecard
+import webpage
+import weather
+from script_writer import write_script
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--no-video", action="store_true")
+    ap.add_argument("--sample", action="store_true")
+    args = ap.parse_args()
+
+    today = datetime.now(ZoneInfo("America/Los_Angeles")).date()
+
+    data = json.load(open("sample_data.json")) if args.sample else weather.gather(today)
+    print("Weather gathered.")
+
+    recs = records.load()
+    data["on_this_day"] = records.on_this_day(recs, today, data["forecast"])
+
+    items = webpage.load_items()
+    data["yesterday_check"] = scorecard.check(items, today)
+    predicted = scorecard.prediction(data, today)
+
+    script = write_script(data)
+    print("\n--- SCRIPT ---\n" + script + "\n--------------\n")
+
+    video_file = None
+    if not args.no_video:
+        from video import make_video
+        os.makedirs(config.SITE_DIR, exist_ok=True)
+        video_file = f"forecast-{today.isoformat()}.mp4"
+        make_video(script, os.path.join(config.SITE_DIR, video_file))
+        print(f"Video saved: {video_file}")
+
+    webpage.add_forecast(today, script, video_file, data, recs, items, predicted)
+    print("Web page updated.")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,86 @@
+"""Pull the forecast for Trout Lake from the National Weather Service,
+plus current readings from any neighbourhood stations."""
+
+import os
+import requests
+
+import air
+import snow
+import config
+
+NWS = "https://api.weather.gov"
+
+
+def _get(url, **kw):
+    r = requests.get(url, headers={"User-Agent": config.USER_AGENT,
+                                   "Accept": "application/geo+json"},
+                     timeout=30, **kw)
+    r.raise_for_status()
+    return r.json()
+
+
+def nws_forecast():
+    """Returns the next few forecast periods, today's hourly temps and any alerts."""
+    point = _get(f"{NWS}/points/{config.LAT},{config.LON}")["properties"]
+    periods = _get(point["forecast"])["properties"]["periods"][:6]
+    hourly = _get(point["forecastHourly"])["properties"]["periods"][:24]
+    grid = _get(point["forecastGridData"])["properties"]
+    alerts = _get(f"{NWS}/alerts/active", params={
+        "point": f"{config.LAT},{config.LON}"})["features"]
+
+    return {
+        "periods": [{
+            "name": p["name"],
+            "is_daytime": p["isDaytime"],
+            "short": p.get("shortForecast"),
+            "temp": p["temperature"],
+            "unit": p["temperatureUnit"],
+            "wind": f'{p["windSpeed"]} {p["windDirection"]}',
+            "rain_chance": (p.get("probabilityOfPrecipitation") or {}).get("value"),
+            "detail": p["detailedForecast"],
+        } for p in periods],
+        "temp_now": hourly[0]["temperature"],
+        "overnight_low_hourly": min(h["temperature"] for h in hourly),
+        "_grid": grid,
+        "alerts": [{"event": a["properties"]["event"],
+                    "headline": a["properties"]["headline"]} for a in alerts],
+    }
+
+
+def local_stations():
+    """Current conditions from neighbours' Weather Underground stations.
+    Needs WU_API_KEY (free to anyone who owns a station on Weather Underground)."""
+    key = os.environ.get("WU_API_KEY")
+    if not key or not config.WU_STATION_IDS:
+        return []
+    out = []
+    for sid in config.WU_STATION_IDS:
+        try:
+            obs = requests.get(
+                "https://api.weather.com/v2/pws/observations/current",
+                params={"stationId": sid, "format": "json",
+                        "units": "e", "apiKey": key},
+                timeout=20).json()["observations"][0]
+            out.append({
+                "station": sid,
+                "neighbourhood": obs.get("neighborhood"),
+                "temp_f": obs["imperial"]["temp"],
+                "wind_mph": obs["imperial"]["windSpeed"],
+                "rain_today_in": obs["imperial"]["precipTotal"],
+                "humidity": obs["humidity"],
+            })
+        except Exception as e:          # one bad station shouldn't stop the show
+            print(f"Skipping station {sid}: {e}")
+    return out
+
+
+def gather(today):
+    forecast = nws_forecast()
+    stations = local_stations()
+    grid = forecast.pop("_grid")
+    # Town temperature: neighbours' stations if we have them, else the forecast.
+    town_temp = (sum(s["temp_f"] for s in stations) / len(stations)
+                 if stations else forecast["temp_now"])
+    return {"forecast": forecast, "stations": stations,
+            "air": {"outlook": air.outlook(grid, today), "live": air.live_check(stations)},
+            "snow": snow.gather(grid, today, town_temp)}
