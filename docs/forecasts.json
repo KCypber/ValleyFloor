@@ -1,7 +1,7 @@
 [
   {
     "date": "2026-12-19",
-    "script": "Good morning, Trout Lake. It's Saturday, December nineteenth, and here's your Floorcast for Saturday.\n\nFirst, a Winter Storm Warning is in effect until four o'clock Sunday afternoon. Please follow the National Weather Service warnings.\n\nThis afternoon brings patchy fog, then rain and snow. It's thirty-seven now, and we'll fall to thirty-four. Tonight, freezing fog and snow, with a low near twenty-seven and eight to twelve inches possible. Sunday adds ten to sixteen more, with a high near thirty-three. Snow will reach right down to the valley floor, so expect the road to Glenwood to fill in. Monday brings two to four more inches, with gusty west wind.\n\nMount Adams will be hiding behind the clouds. Up at Potato Hill, snow is twenty-seven inches deep, four of it new, which is seventy-three percent of normal. Surprise Lakes sits at seven inches, forty-nine percent of normal.\n\nAir and smoke: an inversion is likely today and Sunday, so smoke will sit in the valley. Both are poor burning days. Monday mixes well, with the best window from one to four in the afternoon.\n\nOn this day, we hit forty-nine in 1936, and minus twelve in 1924.\n\nThat's the weather from the valley floor. Have a good one, neighbours.",
+    "script": "Good afternoon, neighbours. Here's your Floorcast for Saturday, December nineteenth.\n\nFirst, a Winter Storm Warning is in effect until four o'clock Sunday afternoon. Please follow National Weather Service warnings and decide for yourself about travel, including the road to Glenwood.\n\nIt's thirty-seven degrees now. This afternoon brings patchy fog and a rain and snow mix, with a high near thirty-nine. Snow level sits between about two thousand and three and a half thousand feet, so expect around an inch and a half in town. Tonight turns snowy with freezing fog, a low near twenty-seven, and eight to twelve inches possible.\n\nSunday stays heavy, with snow and rain. The snow level drops to around one to two thousand feet, and we could see about fifteen inches in town. Monday brings lighter snow, two to four inches.\n\nAir and smoke: an inversion is likely today and tomorrow, so smoke will sit in the valley. Monday mixes well, with the best burning window from one to four.\n\nOn the mountain, Potato Hill has twenty-seven inches, seventy-three percent of normal. Surprise Lakes has seven inches, forty-nine percent.\n\nOn this day, in 1936, we hit forty-nine degrees.\n\nThat's the weather from the valley floor. Have a good one, neighbours.",
     "headline": "This Afternoon: 39\u00b0F",
     "alerts": [
       "Winter Storm Warning"
@@ -9,7 +9,7 @@
     "predicted": {
       "high": 39,
       "low": 27,
-      "snow_in": 9.8
+      "snow_in": 1.6
     }
   }
 ]
