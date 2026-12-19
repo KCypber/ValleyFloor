@@ -48,7 +48,7 @@ def write_script(data):
     client = anthropic.Anthropic()                  # reads ANTHROPIC_API_KEY
     msg = client.messages.create(
         model=config.CLAUDE_MODEL,
-        max_tokens=1000,
+        max_tokens=4000,
         messages=[{"role": "user", "content": build_prompt(data)}],
     )
         return "".join(b.text for b in msg.content if b.type == "text").strip()
