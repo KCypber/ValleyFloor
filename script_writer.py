@@ -51,4 +51,4 @@ def write_script(data):
         max_tokens=1000,
         messages=[{"role": "user", "content": build_prompt(data)}],
     )
-    return msg.content[0].text.strip()
+        return "".join(b.text for b in msg.content if b.type == "text").strip()
