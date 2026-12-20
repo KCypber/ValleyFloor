@@ -17,8 +17,20 @@ SCRIPT = ("Good afternoon, Trout Lake. This is a quick test of your Floorcast. "
 
 def find_looks(needle_id, name="chester"):
     """Search the avatar looks for ones belonging to the given avatar ID or name."""
+    # Quick tries: filter by group, or fetch the avatar group directly.
+    for url, params in ((f"{API}/v3/avatars/looks", {"group_id": needle_id, "limit": 50}),
+                        (f"{API}/v3/avatars/{needle_id}/looks", {"limit": 50}),
+                        (f"{API}/v3/avatars/{needle_id}", {})):
+        r = requests.get(url, headers=_headers(), params=params, timeout=30)
+        print("try", url.replace(API, ""), params, r.status_code, r.text[:300])
+        if r.status_code == 200:
+            d = r.json().get("data", r.json())
+            items = d if isinstance(d, list) else (d.get("looks") or [])
+            found = [i for i in items if needle_id in json.dumps(i).lower()]
+            if found:
+                return found
     hits, token = [], None
-    for _ in range(40):
+    for _ in range(400):
         params = {"limit": 50}
         if token:
             params["token"] = token
