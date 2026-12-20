@@ -45,6 +45,14 @@ PHOTO_BOTTOM_FT = 1500    # elevation at the bottom edge
 # Satellite picture: NOAA's GOES-West, Pacific Northwest view, GeoColor (true colour by day,
 # infrared clouds at night). Free, public domain, updates every few minutes.
 SATELLITE_IMAGE = "https://cdn.star.nesdis.noaa.gov/GOES18/ABI/SECTOR/pnw/GEOCOLOR/1200x1200.jpg"
+# Zoomed satellite loop (satellite.py). Box and Trout Lake position are in pixels of
+# NOAA's 1200x1200 Pacific Northwest picture.
+SAT_CROP = (0, 0, 1200, 1200)          # x0, y0, x1, y1 (set after calibration)
+SAT_TROUT_LAKE_XY = (600, 600)
+SAT_FRAMES = 18                        # frames in the loop
+SAT_FRAME_STEP = 2                     # take every 2nd frame (frames come every 5 min)
+SAT_FRAME_MS = 180                     # how long each frame shows
+SAT_OUT_PX = 720                       # size of the saved loop
 SATELLITE_LOOP_PAGE = ("https://www.star.nesdis.noaa.gov/GOES/sector_band.php"
                        "?sat=G18&sector=pnw&band=GEOCOLOR&length=12")
 

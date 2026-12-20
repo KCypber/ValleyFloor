@@ -1,0 +1,25 @@
+name: Satellite calibration (one-off)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  calibrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python satellite.py --calibrate
+      - run: |
+          git config user.name "forecast-bot"
+          git config user.email "forecast-bot@users.noreply.github.com"
+          git pull --rebase
+          git add -f docs/sat-calibrate.jpg
+          git commit -m "Satellite calibration frame" || echo "No changes"
+          git push
