@@ -320,11 +320,12 @@ def _records_bar(data):
 def _why():
     return """<div class="card" id="why"><h2>Built for Trout Lake</h2><div class="why">
  <div><span class="big">🏔️</span><b>Made for the valley</b>
-  <small>Big apps forecast a smoothed-out grid. We start there, then add what's measured right here.</small></div>
- <div><span class="big">🔥</span><b>What locals ask</b>
-  <small>Burn days and inversions, the snow line on Adams, snow depth up high. Stuff big apps skip.</small></div>
- <div><span class="big">✅</span><b>We show our misses</b>
-  <small>Every day we check yesterday's forecast against what really happened, right on the page.</small></div>
+  <small>Six major forecast models, from NOAA to Europe to Google, checked every day against
+  real readings on the ground here. We learn which ones get the valley right.</small></div>
+ <div><span class="big">🔥</span><b>What locals need</b>
+  <small>Burn days and inversions, the snow line on Adams, Sno-Park conditions.</small></div>
+ <div><span class="big">✅</span><b>We show our work</b>
+  <small>Yesterday's forecast next to what actually happened, every day.</small></div>
 </div></div>"""
 
 
