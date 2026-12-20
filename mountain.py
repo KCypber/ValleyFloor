@@ -4,11 +4,15 @@ Default: a drawn Mount Adams, seen from Trout Lake, with forest, rock and snow, 
 snow painted down to the forecast snow level, horizontal elevation lines, the town
 and the SNOTEL snow sites marked, and falling snow or rain when it's stormy.
 
-Photo mode: set MOUNTAIN_PHOTO in config.py to your own photo of Adams (put it in docs/)
-and tell it which elevations sit at the top and bottom of the photo. The elevation
-lines, snow level and labels are then drawn over the photo.
+Picture mode (the default now): MOUNTAIN_PHOTO in config.py points to the Mount Adams
+illustration in assets/. Its traced outline (assets/adams.json) lets the day's snow be
+painted onto the mountain only, down to the snow level. Heights use a straight scale set
+by PHOTO_TOP_FT / PHOTO_BOTTOM_FT, lined up so the summit sits at 12,276 ft. It's an
+approximation: a picture has perspective, so the lines are a guide, not a survey.
+To go back to the drawn mountain, set MOUNTAIN_PHOTO = "".
 """
 
+import json
 import random
 from html import escape
 
@@ -32,8 +36,11 @@ _PHOTO = False      # set while drawing over a photo: then heights use a straigh
 def y(ft, top=None, bottom=None):
     """Elevation to picture height. For the drawing, the lower slopes (where the snow
     level usually sits) get more room than the summit. For a photo it's a straight scale."""
+    if _PHOTO:
+        top, bottom = config.PHOTO_TOP_FT, config.PHOTO_BOTTOM_FT
+        return (top - ft) / (top - bottom) * H
     h = H - 60
-    if (_PHOTO and top is not None) or config.MOUNTAIN_TRUE_SCALE:
+    if config.MOUNTAIN_TRUE_SCALE:
         top, bottom = (top, bottom) if _PHOTO else (TOP_FT, BOTTOM_FT)
         return 30 + (top - ft) / (top - bottom) * h
     if ft <= BREAK_FT:
@@ -59,11 +66,11 @@ def _condition(data):
 
 def _lines(top, bottom, label_x):
     out = ""
-    step = 2000 if _PHOTO else 1000
+    step = 1000
     ft = (bottom // step + 1) * step
-    while ft < top:
+    while ft < min(top, 13000):
         yy = y(ft, top, bottom)
-        label = not (step == 1000 and ft % 2000 and (config.MOUNTAIN_TRUE_SCALE or ft >= BREAK_FT))
+        label = not (ft % 2000 and (_PHOTO or config.MOUNTAIN_TRUE_SCALE or ft >= BREAK_FT))
         out += (f'<line x1="0" x2="{W}" y1="{yy:.1f}" y2="{yy:.1f}" stroke="#fff" '
                 f'stroke-opacity="{".35" if label else ".18"}" stroke-dasharray="4 6"/>')
         if label:
@@ -85,7 +92,8 @@ def _precip(level_ft, snow_text, rain_text):
     out = ""
     for _ in range(140):
         x, yy = rnd.uniform(0, W), rnd.uniform(20, H - 40)
-        ft = TOP_FT - (yy - 30) / (H - 60) * (TOP_FT - BOTTOM_FT)
+        ft = (config.PHOTO_TOP_FT - yy / H * (config.PHOTO_TOP_FT - config.PHOTO_BOTTOM_FT) if _PHOTO
+              else TOP_FT - (yy - 30) / (H - 60) * (TOP_FT - BOTTOM_FT))
         snowing_here = ft >= level_ft if level_ft else snow_text
         if snowing_here and (snow_text or level_ft):
             out += f'<circle cx="{x:.0f}" cy="{yy:.0f}" r="{rnd.uniform(1.2, 2.6):.1f}" fill="#fff" opacity=".85"/>'
@@ -101,18 +109,33 @@ def svg(data):
     today, tomorrow = fc.get("Today"), fc.get("Tomorrow")
     level = today["lowest_ft"] if today else (sn.get("observed") or {}).get("snow_level_ft")
     wet, snow_text, rain_text = _condition(data)
-    global _PHOTO
+    global _PHOTO, H
     photo = getattr(config, "MOUNTAIN_PHOTO", "")
     _PHOTO = bool(photo)
 
     if photo:
+        # The picture, with today's snow painted onto the mountain (inside its traced outline)
+        # down to the snow level.
+        shape = json.load(open(config.MOUNTAIN_OUTLINE))
+        H = shape["height"]
         top, bottom = config.PHOTO_TOP_FT, config.PHOTO_BOTTOM_FT
-        scene = (f'<image href="{escape(photo)}" x="0" y="0" width="{W}" height="{H}" '
-                 f'preserveAspectRatio="xMidYMid slice"/>')
-        if level:
-            scene += (f'<rect x="0" y="0" width="{W}" height="{y(level, top, bottom):.1f}" '
-                      f'fill="#fff" opacity=".18"/>')
+        outline = "M" + " L".join(f"{x},{yy}" for x, yy in shape["outline"]) + f" L{W},{H} L0,{H} Z"
+        sx, sy = shape["summit"]
+        snow_y = y(level) if level else y(SUMMIT_FT - 600)
+        storm = f'<rect width="{W}" height="{H}" fill="#5d6d7e" opacity=".28"/>' if wet else ""
+        scene = f"""
+<defs>
+ <clipPath id="mtn"><path d="{outline}"/></clipPath>
+ <linearGradient id="snowfade" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".93" stop-color="#f4f8fb" stop-opacity=".68"/>
+  <stop offset="1" stop-color="#f4f8fb" stop-opacity="0"/></linearGradient>
+</defs>
+<image href="{escape(photo)}" x="0" y="0" width="{W}" height="{H}" preserveAspectRatio="none"/>
+{storm}
+<rect x="0" y="0" width="{W}" height="{snow_y + 10:.1f}" fill="url(#snowfade)" clip-path="url(#mtn)"/>
+<text x="{sx}" y="{sy - 12:.1f}" text-anchor="middle" class="lbl">Mount Adams · 12,276 ft</text>"""
     else:
+        H = 460
         top, bottom = TOP_FT, BOTTOM_FT
         path = "M0,{H} ".format(H=H) + " ".join(f"L{x},{y(e):.1f}" for x, e in PROFILE) + f" L{W},{H} Z"
         sky = "#7f8c8d,#bdc3c7" if wet else "#5dade2,#d6eaf8"
@@ -138,14 +161,15 @@ def svg(data):
 
     marks = ""
     # Trout Lake
-    tx, ty = 70, y(config.TOWN_ELEVATION_FT, top, bottom)
+    tx, ty = (600 if photo else 70), y(config.TOWN_ELEVATION_FT, top, bottom)
+    label_y = ty - 14 if photo else ty + 24
     marks += (f'<circle cx="{tx}" cy="{ty:.1f}" r="7" fill="#f5b041" stroke="#fff" stroke-width="2"/>'
-              f'<text x="{tx}" y="{ty + 24:.1f}" text-anchor="middle" class="lbl">{escape(config.TOWN)}</text>')
+              f'<text x="{tx}" y="{label_y:.1f}" text-anchor="middle" class="lbl">{escape(config.TOWN)}</text>')
     # SNOTEL sites
     for i, s in enumerate(sorted(sn.get("snotel", []), key=lambda s: s.get("elevation_ft") or 0)):
         if not s.get("elevation_ft"):
             continue
-        sx = _left_slope_x(s["elevation_ft"]) if not photo else 200
+        sx = _left_slope_x(s["elevation_ft"]) if not photo else 230
         sy = y(s["elevation_ft"], top, bottom)
         depth = f' · {s["snow_depth_in"]:.0f}" deep' if s.get("snow_depth_in") is not None else ""
         ly = sy - 14 - i * 30
@@ -153,6 +177,17 @@ def svg(data):
                   f'<circle cx="{sx:.0f}" cy="{sy:.1f}" r="5" fill="#2471a3" stroke="#fff" stroke-width="2"/>'
                   f'<text x="{sx + 18:.0f}" y="{ly + 8:.1f}" class="lbl sm site">'
                   f'{escape(s["name"])}{depth}</text>')
+
+    # Sno-Parks: small markers at their elevations (drawn last so lines don't cover them)
+    parks = ""
+    for name, elev, px in getattr(config, "SNO_PARKS", []):
+        py = y(elev, top, bottom)
+        if not photo:
+            px = _left_slope_x(elev) - 40 if px < 400 else px
+        parks += (f'<rect x="{px - 5}" y="{py - 5:.1f}" width="10" height="10" rx="2" fill="#16a085" '
+                  f'stroke="#fff" stroke-width="2" transform="rotate(45 {px} {py:.1f})"/>'
+                  f'<text x="{px}" y="{py - 11:.1f}" text-anchor="middle" class="lbl parklbl">'
+                  f'{escape(name)} {elev:,}\'</text>')
 
     levels = ""
     if today:
@@ -170,10 +205,12 @@ def svg(data):
  .lbl{{font:700 14px system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:#0006;stroke-width:3px}}
  .sm{{font-size:12px}}
  .site{{fill:#1b2f45;stroke:#fff;stroke-width:4px}}
+ .parklbl{{font-size:11px}}
  .pill{{font:700 14px system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke-width:14px;
         stroke-linejoin:round}}
  @media (max-width:600px){{
   .el{{font-size:22px}} .lbl{{font-size:26px}} .sm{{font-size:22px}} .pill{{font-size:25px;stroke-width:20px}}
+  .parklbl{{display:none}}
  }}
 </style>
 {scene}
@@ -182,4 +219,5 @@ def svg(data):
 {precip}
 {marks}
 {levels}
+{parks}
 </svg>"""

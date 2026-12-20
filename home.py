@@ -41,6 +41,22 @@ video{width:100%;border-radius:14px;margin-top:14px;background:#000;display:bloc
 .tile .big{font-size:40px;line-height:1.1} .tile b{display:block;font-size:1rem;margin-top:4px}
 .tile small{display:block;opacity:.9;font-size:.8rem;margin-top:2px}
 .good{background:#27ae60} .fair{background:#e67e22} .poor{background:#c0392b} .unknown{background:#95a5a6}
+.aqi{display:flex;gap:14px;align-items:center}
+.aqibig{border-radius:16px;padding:10px 16px;text-align:center;min-width:96px}
+.aqibig small{display:block;font-weight:700;font-size:.75rem;text-transform:uppercase;opacity:.9}
+.aqibig b{font-size:44px;line-height:1}
+.aqiname{font-size:1.3rem;font-weight:800} .aqi small{color:#5d6d7e} .aqi .aqibig small{color:inherit}
+.aqdays{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.aqdays>small{color:#5d6d7e;margin-right:4px}
+.aqd{border-radius:999px;padding:4px 10px;font-weight:600;font-size:.85rem}
+.aqd b{margin-left:6px}
+.sat{width:100%;display:block;border-radius:14px;background:#1b2f45;aspect-ratio:1/1;object-fit:cover}
+.parks{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.park{background:#eef2f5;border-radius:12px;padding:8px 10px}
+.park b{display:block} .park small{display:block;color:#5d6d7e} .park span{font-weight:600}
+.tips{display:grid;gap:8px}
+.tip{display:flex;gap:10px;align-items:center;background:#eef2f5;border-radius:14px;padding:10px 12px}
+.tip span{font-size:28px} .tip b{display:block} .tip small{color:#5d6d7e}
 .score{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .sc{border-radius:14px;padding:10px;background:#eef2f5;text-align:center}
 .sc .v{font-size:28px} .sc b{display:block} .sc small{color:#5d6d7e}
@@ -65,6 +81,41 @@ th,td{padding:6px;border-bottom:1px solid #e5e8e8;text-align:left} th{background
 @media(max-width:520px){.why{grid-template-columns:1fr}.why div{display:grid;grid-template-columns:44px 1fr;
  text-align:left;align-items:center;column-gap:8px}.why .big{grid-row:span 2;font-size:30px}.why b{margin:0}}
 @media(max-width:520px){.icon,.temp{font-size:54px}.tile .big{font-size:30px}}
+.castext{background:#ffffff14;border-radius:14px;padding:12px 14px;margin-top:8px;line-height:1.55;
+         max-height:320px;overflow:auto}
+
+/* Collage layout on wide screens: one big window top-left, smaller ones around it. */
+@media(min-width:1000px){
+ .wrap.collage{max-width:1320px;padding:18px;display:grid;gap:16px;
+   grid-template-columns:repeat(4,1fr);align-items:stretch;
+   grid-template-areas:
+     "hero hero hero air"
+     "mtn  mtn  sat  air"
+     "mtn  mtn  sat  score"
+     "rec  rec  why  why"
+     "note note note note"
+     "more more more more"}
+ .w-hero{grid-area:hero} .w-air{grid-area:air} .w-mtn{grid-area:mtn} .w-sat{grid-area:sat}
+ .w-score{grid-area:score} .w-rec{grid-area:rec} .w-why{grid-area:why} .w-note{grid-area:note}
+ .w-more{grid-area:more}
+ .collage.nosat{grid-template-areas:
+     "hero hero hero air" "mtn mtn mtn air" "mtn mtn mtn score" "rec rec why why"
+     "note note note note" "more more more more"}
+ .collage.nosat .w-sat{display:none}
+ .collage video{aspect-ratio:16/9;object-fit:cover}
+ .collage .castext{max-height:none;font-size:1.05rem}
+ .collage>section{display:flex;flex-direction:column;min-width:0}
+ .collage>section>.card,.collage>section>.hero,.collage>section>.safety{margin:0;flex:1}
+ .collage .hero{border-radius:22px;padding:26px 28px}
+ .collage .icon,.collage .temp{font-size:96px} .collage .temp small{font-size:36px}
+ .collage .cond{font-size:1.5rem}
+ .collage .why{grid-template-columns:repeat(3,1fr)}
+ .collage .w-hero .hero{display:flex;flex-direction:column}
+ .collage .tiles{grid-template-columns:repeat(3,1fr)}
+ .collage .w-sat .card{flex:1}
+ .collage .w-score .score{grid-template-columns:1fr}
+ .collage .w-more details{margin:0}
+}
 """
 
 
@@ -78,7 +129,7 @@ def _icon(text):
     return "🌤️"
 
 
-def _hero(data, day, video_file):
+def _hero(data, day, video_file, script=""):
     periods = data["forecast"]["periods"]
     p = periods[0]
     low = next((q["temp"] for q in periods if q.get("is_daytime") is False), None)
@@ -87,7 +138,9 @@ def _hero(data, day, video_file):
                      for a in data["forecast"]["alerts"])
     video = (f'<div class="cast">Today\'s Floorcast</div>'
              f'<video controls playsinline preload="metadata" src="{video_file}"></video>'
-             if video_file else "")
+             if video_file else
+             (f'<div class="cast">Today\'s Floorcast</div><div class="castext">'
+              f'{esc(script).replace(chr(10), "<br>")}</div>' if script else ""))
     low_html = f" <small>/ {low}°</small>" if low is not None else ""
     return f"""<div class="hero">
  <div class="brand"><b>{esc(config.SITE_NAME.upper())}</b><span><a href="#why">About</a> · <a href="records.html">Records →</a></span></div>
@@ -117,19 +170,79 @@ def _mountain(data):
         if bits:
             chips += f'<span class="chip">🏔️ {esc(s["name"])}: {" · ".join(bits)}</span>'
     return (f'<div class="card"><h2>Snow on the mountain</h2>{mountain.svg(data)}'
-            f'<div class="chips">{chips}</div></div>')
+            f'<div class="chips">{chips}</div>{_sno_parks(sn)}</div>')
 
 
-AIR = {"good": ("💨", "Burn OK", "Smoke clears"), "fair": ("🌥️", "So-so", "Smoke lingers"),
-       "poor": ("🌫️", "Don't burn", "Inversion"), "unknown": ("❔", "No data", "")}
+def _sno_parks(sn):
+    parks = getattr(config, "SNO_PARKS", [])
+    today = next((f for f in sn.get("forecast", []) if f["day"] == "Today"), None)
+    if not parks or not today:
+        return ""
+    lo, hi = today["lowest_ft"], today["highest_ft"]
+    cells = ""
+    for name, elev, _ in parks:
+        if elev >= hi:
+            what = "❄️ Snow"
+        elif elev < lo - 300:
+            what = "🌧️ Rain"
+        else:
+            what = "🌨️ Mix"
+        cells += f'<div class="park"><b>{esc(name)}</b><small>{elev:,} ft</small><span>{what}</span></div>'
+    return (f'<h2 style="margin-top:14px">Sno-Parks · if it\'s falling today</h2>'
+            f'<div class="parks">{cells}</div>'
+            f'<p class="note">🅿️ A Washington Sno-Park permit is required in winter. '
+            f'<a href="{esc(config.SNO_PARK_INFO_URL)}">Permits and park updates →</a></p>')
+
+
+def _satellite():
+    if not getattr(config, "SATELLITE_IMAGE", ""):
+        return ""
+    img = esc(config.SATELLITE_IMAGE)
+    return f"""<div class="card"><h2>From space</h2>
+<a href="{esc(config.SATELLITE_LOOP_PAGE)}"><img class="sat" id="sat" src="{img}" loading="lazy"
+ alt="Latest GOES-West satellite picture of the Pacific Northwest"
+ onerror="this.closest('.card').style.display='none';var c=document.querySelector('.collage');if(c)c.classList.add('nosat')"></a>
+<p class="note">The latest view of the Pacific Northwest from NOAA's GOES-West satellite. True colour
+by day, infrared clouds at night. Updates every few minutes. <a href="{esc(config.SATELLITE_LOOP_PAGE)}">Watch the loop →</a></p>
+<script>(function(){{var i=document.getElementById('sat');if(i)i.src='{img}?t='+Date.now();}})();</script>
+</div>"""
+
+
+AIR = {"good": ("💨", "Smoke clears", ""), "fair": ("🌥️", "Smoke lingers", ""),
+       "poor": ("🌫️", "Inversion", "Smoke stays put"), "unknown": ("❔", "No data", "")}
+
+# Burning suggestions for today, by how well the air is mixing.
+# Most homes here heat with wood, so this is about burning smarter, not "don't burn".
+BURN_TIPS = {
+    "good": [("🔥", "Woodstoves", "Air's mixing well. Smoke should rise and clear."),
+             ("🍂", "Yard and slash piles", "Good day for it, if burning is allowed. Check restrictions first.")],
+    "fair": [("🔥", "Woodstoves", "Smoke may linger. Burn small, hot fires with dry wood."),
+             ("🍂", "Yard and slash piles", "Better to wait for a clearer day.")],
+    "poor": [("🔥", "Woodstoves", "Smoke will sit in the valley. Burn dry wood hot, and try not "
+                                  "to damp it down to smoulder overnight."),
+             ("🍂", "Yard and slash piles", "Hold off until the inversion breaks.")],
+}
+
+
+def _aqi(q):
+    if not q:
+        return ""
+    n = q["now"]
+    days = "".join(f'<span class="aqd" style="background:{d["colour"]};color:{d["text"]}">'
+                   f'{esc(d["day"])}<b>{d["worst_aqi"]}</b></span>' for d in q["days"])
+    return f"""<div class="aqi">
+ <div class="aqibig" style="background:{n["colour"]};color:{n["text"]}"><small>AQI now</small><b>{n["aqi"]}</b></div>
+ <div><div class="aqiname">{esc(n["name"])}</div><small>{esc(n["advice"])}</small></div></div>
+<div class="aqdays"><small>Worst hour each day</small>{days}</div>"""
 
 
 def _air(data):
     air = data.get("air") or {}
-    if not air.get("outlook"):
+    q = data.get("aqi")
+    if not air.get("outlook") and not q:
         return ""
     tiles = ""
-    for d in air["outlook"]:
+    for d in air.get("outlook", []):
         r = d["rating"] or "unknown"
         icon, word, sub = AIR[r]
         window = f'<small>Best {d["best_window"]}</small>' if d.get("best_window") else f"<small>{sub}</small>"
@@ -138,8 +251,22 @@ def _air(data):
     live = air.get("live")
     live_html = (f'<p class="chip" style="margin-top:10px">🌫️ {esc(live["note"])}</p>'
                  if live and live["inversion_now"] else "")
-    return (f'<div class="card"><h2>Burning &amp; air</h2><div class="tiles">{tiles}</div>{live_html}'
-            '<p class="note">Check current burn restrictions before burning.</p></div>')
+    today = air["outlook"][0].get("rating") if air.get("outlook") else None
+    tips = ""
+    for icon, who, text in BURN_TIPS.get(today, []):
+        tips += f'<div class="tip"><span>{icon}</span><div><b>{who}</b><small>{esc(text)}</small></div></div>'
+    window = air["outlook"][0].get("best_window") if air.get("outlook") else None
+    if window and today != "poor":
+        tips += (f'<div class="tip"><span>⏰</span><div><b>Best time to light up</b>'
+                 f'<small>{esc(window)}, when the air mixes most.</small></div></div>')
+    tips_html = f'<h2 style="margin-top:14px">Burning today</h2><div class="tips">{tips}</div>' if tips else ""
+    smoke = (f'<h2 style="margin-top:14px">Will smoke clear?</h2><div class="tiles">{tiles}</div>'
+             if tiles else "")
+    src = (f'<p class="note">AQI: {esc(q["source"])}. For measured readings, see '
+           '<a href="https://www.airnow.gov">AirNow</a>.</p>' if q else "")
+    return (f'<div class="card"><h2>Air quality</h2>{_aqi(q)}{src}{smoke}{live_html}'
+            f'{tips_html}<p class="note">Air quality burn bans usually don\'t apply to homes with no '
+            'other source of heat. Always check current burn restrictions.</p></div>')
 
 
 def _score(check):
@@ -201,17 +328,22 @@ def _detail(data, items, all_time_html, snotel_table):
 <div class="card"><h2>Forecast</h2><table>{periods}</table></div>
 {snotel_table}{all_time_html}
 {'<div class="card"><h2>Recent days</h2><table>' + past + '</table></div>' if past else ''}
-<p class="note">Forecasts: National Weather Service and neighbourhood stations. Snow: USDA SNOTEL.
+<p class="note">Forecasts: National Weather Service and neighbourhood stations. Snow: USDA SNOTEL. Satellite: NOAA GOES-West.
 Records: NOAA, {esc(config.RECORDS_STATION_NAME)}. The presenter is AI-generated.</p>
 </details>"""
 
 
 def render(data, day, items, video_file, all_time_html="", snotel_table=""):
-    body = (_hero(data, day, video_file) + _mountain(data) + _air(data)
-            + _score(data.get("yesterday_check")) + _records_bar(data) + _why()
-            + terms.notice() + _detail(data, items, all_time_html, snotel_table))
+    script = items[0]["script"] if items else ""
+    # Order here is the phone order (stacked); the collage on wide screens is set in CSS.
+    windows = [("hero", _hero(data, day, video_file, script)), ("mtn", _mountain(data)),
+               ("air", _air(data)), ("sat", _satellite()),
+               ("score", _score(data.get("yesterday_check"))), ("rec", _records_bar(data)),
+               ("why", _why()), ("note", terms.notice()),
+               ("more", _detail(data, items, all_time_html, snotel_table))]
+    body = "".join(f'<section class="w-{name}">{html}</section>' for name, html in windows if html)
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(config.SITE_NAME)} · {esc(config.TOWN)} weather</title><style>{CSS}</style></head>
-<body><div class="wrap">{body}</div></body></html>"""
+<body><div class="wrap collage">{body}</div></body></html>"""

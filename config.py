@@ -32,13 +32,32 @@ HILLSIDE_STATION = ""
 # NRCS map at nwcc-apps.sc.egov.usda.gov in the same format.
 SNOTEL_STATIONS = ["804:WA:SNTL", "702:WA:SNTL"]
 
-# Snow-level picture. Leave MOUNTAIN_PHOTO empty for the drawn Mount Adams.
-# To use your own photo: put it in docs/ (e.g. docs/adams.jpg), set MOUNTAIN_PHOTO =
+# Snow-level picture. Set MOUNTAIN_PHOTO = "" for the drawn Mount Adams instead.
+# To swap in another picture: put it in assets/, trace its outline into a .json like
+# assets/adams.json, and set the elevations at its top and bottom edges. Older note:
 # "adams.jpg", and set the elevations at the very top and bottom edges of the photo.
-MOUNTAIN_PHOTO = ""
+MOUNTAIN_PHOTO = "adams.jpg"          # served from docs/; copied from assets/ each run
+MOUNTAIN_OUTLINE = "assets/adams.json"  # traced outline of the mountain in that picture
 MOUNTAIN_TRUE_SCALE = True   # every 1,000 ft the same height. False stretches the lower slopes.
-PHOTO_TOP_FT = 13000
-PHOTO_BOTTOM_FT = 1500
+PHOTO_TOP_FT = 15660      # elevation at the top edge of the picture (summit lines up with 12,276 ft)
+PHOTO_BOTTOM_FT = 1500    # elevation at the bottom edge
+
+# Satellite picture: NOAA's GOES-West, Pacific Northwest view, GeoColor (true colour by day,
+# infrared clouds at night). Free, public domain, updates every few minutes.
+SATELLITE_IMAGE = "https://cdn.star.nesdis.noaa.gov/GOES18/ABI/SECTOR/pnw/GEOCOLOR/1200x1200.jpg"
+SATELLITE_LOOP_PAGE = ("https://www.star.nesdis.noaa.gov/GOES/sector_band.php"
+                       "?sat=G18&sector=pnw&band=GEOCOLOR&length=12")
+
+# Sno-Parks around Trout Lake: (name, elevation in ft, x position on the mountain picture).
+# Elevations from Washington State Parks (Flattop from the Columbian). x runs west to east.
+SNO_PARKS = [
+    ("Flattop", 2600, 130),
+    ("Atkisson", 2760, 300),
+    ("Pineside", 2800, 410),
+    ("Snow King", 3225, 505),
+    ("Smith Butte", 3850, 680),
+]
+SNO_PARK_INFO_URL = "https://parks.wa.gov/find-sno-parks"
 
 # Historical records come from NOAA's long-running station in Trout Lake.
 RECORDS_STATION_ID = "USC00455659"
@@ -54,7 +73,10 @@ PRESENTER_STYLE = (
     "the 'Floorcast' and opens with 'Here's your Floorcast for' and the day. Signs off with: "
     "'That's the weather from the valley floor. Have a good one, neighbours.'"
 )
-SCRIPT_SECONDS = 75                     # target length of the spoken script
+SCRIPT_SECONDS = 60                     # normal cap for the spoken script
+SCRIPT_SECONDS_BIG_DAY = 90             # allowed when there's something worth the extra time:
+                                        # weather alerts, a possible record, 6"+ of snow in town,
+                                        # or unhealthy air (AQI over 100)
 
 # Claude writes the script.
 CLAUDE_MODEL = "claude-sonnet-5-5"

@@ -5,6 +5,7 @@ Only today's video is published, which keeps hosting free."""
 
 import html
 import json
+import shutil
 import os
 from datetime import date, timedelta
 
@@ -53,7 +54,7 @@ def _page(title, body):
 {body}
 {terms.notice()}
 <p class="note">Forecasts: National Weather Service and neighbourhood stations.
-Records: NOAA, {esc(config.RECORDS_STATION_NAME)}. The presenter is AI-generated.</p>
+Records: NOAA, {esc(config.RECORDS_STATION_NAME)}. Satellite: NOAA GOES-West. The presenter is AI-generated.</p>
 </body></html>"""
 
 
@@ -101,6 +102,9 @@ def add_forecast(day, script, video_file, data, recs=None, items=None, predicted
                                      all_time_html=_all_time(recs),
                                      snotel_table=_snotel_table(data.get("snow"))))
     _write("terms.html", terms.page())
+    if config.MOUNTAIN_PHOTO:
+        shutil.copy(os.path.join("assets", config.MOUNTAIN_PHOTO),
+                    os.path.join(config.SITE_DIR, config.MOUNTAIN_PHOTO))
     if recs:
         _write("records.html", render_records(recs, day))
 

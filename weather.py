@@ -5,6 +5,7 @@ import os
 import requests
 
 import air
+import aqi
 import snow
 import config
 
@@ -81,6 +82,11 @@ def gather(today):
     # Town temperature: neighbours' stations if we have them, else the forecast.
     town_temp = (sum(s["temp_f"] for s in stations) / len(stations)
                  if stations else forecast["temp_now"])
-    return {"forecast": forecast, "stations": stations,
+    try:
+        air_quality = aqi.fetch(today)
+    except Exception as e:
+        print(f"Air quality unavailable today ({e}).")
+        air_quality = None
+    return {"forecast": forecast, "stations": stations, "aqi": air_quality,
             "air": {"outlook": air.outlook(grid, today), "live": air.live_check(stations)},
             "snow": snow.gather(grid, today, town_temp)}

@@ -8,15 +8,27 @@ import anthropic
 import config
 
 
+def big_day(data):
+    """True when there's extra content worth a longer Floorcast."""
+    fc = data.get("forecast", {})
+    snow = (data.get("snow") or {}).get("forecast") or []
+    aq = data.get("aqi") or {}
+    return bool(fc.get("alerts")
+                or (data.get("on_this_day") or {}).get("record_watch")
+                or any((f.get("town_snow_in") or 0) >= 6 for f in snow)
+                or any(d.get("worst_aqi", 0) > 100 for d in aq.get("days", [])))
+
+
 def build_prompt(data, today=None):
     today = today or date.today()
-    words = int(config.SCRIPT_SECONDS * 2.5)       # ~150 spoken words a minute
+    seconds = config.SCRIPT_SECONDS_BIG_DAY if big_day(data) else config.SCRIPT_SECONDS
+    words = int(seconds * 2.5)                     # ~150 spoken words a minute
     return f"""You are writing today's TV weather script for {config.TOWN}, {config.REGION}.
 Date: {today:%A, %B %-d, %Y}.
 Presenter: {config.PRESENTER_NAME}. Style: {config.PRESENTER_STYLE}
 
 Rules:
-- About {words} words, written to be spoken aloud. No headings, no stage directions, no emoji.
+- No more than {words} words (about {seconds} seconds). Shorter is fine; never pad. Written to be spoken aloud. No headings, no stage directions, no emoji.
 - Open with a greeting and the date, then today, tonight, and a quick look at the next day or two.
 - If there are weather alerts, lead with them clearly and calmly, and tell people to follow
   the National Weather Service warnings. Never tell anyone a trip, climb, drive or burn is
@@ -25,8 +37,12 @@ Rules:
   for what is happening right now, and say so in a natural way ("our station on the valley floor is reading...").
 - Always include a short "air and smoke" line from "air": is the air mixing well today, and
   is an inversion coming in the next two days? People use this to decide whether to burn
-  or be outside. If an inversion is likely, say so plainly and say which day. If there's a
-  best window for burning, give it. If "live" says there's an inversion right now, mention it.
+  or be outside. Most homes here heat with woodstoves, so frame it as burning smarter, not
+  "don't burn": when an inversion is likely, say so plainly and which day, and suggest
+  small hot fires with dry wood and holding off on yard or slash piles. If there's a best
+  window for lighting up, give it. If "live" says there's an inversion right now, mention it.
+- Use "aqi" (US Air Quality Index): give today's number and category in one short line.
+  If it's above 100 on any day, say which day and give its advice plainly.
 - Use "snow": when rain or snow is in the forecast, say where the snow level sits
   ("rain in town, snow above about 3,500 feet") and how much snow is expected in town.
   In winter, add a quick line on the mountain snowpack from the SNOTEL sites (depth,

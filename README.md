@@ -2,12 +2,16 @@
 
 A daily local weather forecast for Trout Lake, WA, read by an AI presenter (the daily video is the "Floorcast").
 
-The home page is built to be glanced at, not read: a big temperature and icon, the Floorcast
+The home page is built to be glanced at, not read. On a computer it's a collage: one big window top-left (today and the Floorcast), with smaller windows around it. On a phone the windows stack. a big temperature and icon, the Floorcast
 video, Mount Adams with today's snow level drawn on it, colour-coded burning-and-air tiles,
 quick ticks for how yesterday's forecast did, and one bar comparing today with the records.
 All the tables and full text are folded under "More detail".
 
-**Your own photo of Adams:** the snow-level picture is drawn by default. To use a real photo,
+**The Mount Adams picture:** the snow-level graphic uses the illustration in `assets/adams.jpg`,
+with its outline traced in `assets/adams.json` so each day's snow is painted onto the mountain
+only. Set `MOUNTAIN_PHOTO = ""` in `config.py` to use the simple drawn mountain instead.
+
+**Older note, for a different photo:** To use a real photo,
 put it in `docs/` (e.g. `docs/adams.jpg`), set `MOUNTAIN_PHOTO = "adams.jpg"` in `config.py`,
 and set `PHOTO_TOP_FT` / `PHOTO_BOTTOM_FT` to the elevations at the top and bottom edges of
 the photo. The elevation lines, snow level and labels are then drawn over it.
@@ -31,6 +35,16 @@ service's mixing height and transport wind (the numbers fire crews use for smoke
 gives the best window for burning. The cut-offs in `config.py` are starting values to
 tune. Set `VALLEY_STATION` and `HILLSIDE_STATION` to two neighbourhood stations to spot
 an inversion live (the hill being warmer than the valley).
+
+**Air quality (AQI)**: a big colour-coded US AQI number for right now, plus the worst hour of
+each of the next three days, with the EPA's plain advice. It comes free from Open-Meteo's
+air quality service (the CAMS model; free for non-commercial use, no key). It's a model
+estimate, not a monitor in town, so the page says so and links to AirNow for measured readings.
+
+**Sno-Parks**: Flattop, Atkisson, Pineside, Snow King and Smith Butte are marked on the
+Mount Adams picture at their elevations, and a strip underneath says whether each one gets
+snow, rain or a mix today if it's falling, with the Sno-Park permit reminder. Edit the list
+in `SNO_PARKS` in `config.py`.
 
 **Snow level and SNOTEL**: the page shows where rain turns to snow today and tomorrow
 (from the weather service), plus a "right now" estimate worked out from the temperature in
