@@ -13,6 +13,7 @@ To go back to the drawn mountain, set MOUNTAIN_PHOTO = "".
 """
 
 import json
+import os
 import random
 from html import escape
 
@@ -111,6 +112,10 @@ def svg(data):
     wet, snow_text, rain_text = _condition(data)
     global _PHOTO, H
     photo = getattr(config, "MOUNTAIN_PHOTO", "")
+    if photo and not (os.path.exists(os.path.join("assets", photo))
+                      and os.path.exists(config.MOUNTAIN_OUTLINE)):
+        print(f"Mountain picture or outline missing from assets/, using the drawn mountain.")
+        photo = ""
     _PHOTO = bool(photo)
 
     if photo:

@@ -102,7 +102,7 @@ def add_forecast(day, script, video_file, data, recs=None, items=None, predicted
                                      all_time_html=_all_time(recs),
                                      snotel_table=_snotel_table(data.get("snow"))))
     _write("terms.html", terms.page())
-    if config.MOUNTAIN_PHOTO:
+    if config.MOUNTAIN_PHOTO and os.path.exists(os.path.join("assets", config.MOUNTAIN_PHOTO)):
         shutil.copy(os.path.join("assets", config.MOUNTAIN_PHOTO),
                     os.path.join(config.SITE_DIR, config.MOUNTAIN_PHOTO))
     if recs:

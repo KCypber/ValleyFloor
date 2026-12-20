@@ -6,6 +6,7 @@
 """
 
 import argparse
+import sys
 import json
 import os
 from datetime import datetime
@@ -20,6 +21,8 @@ from script_writer import write_script
 
 
 def main():
+    # Print each line straight away, so error messages show up in the right place in the log.
+    sys.stdout.reconfigure(line_buffering=True)
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-video", action="store_true")
     ap.add_argument("--sample", action="store_true")
