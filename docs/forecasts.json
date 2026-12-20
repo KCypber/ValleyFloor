@@ -1,7 +1,7 @@
 [
   {
     "date": "2026-12-20",
-    "script": "Here's your Floorcast for Sunday, December twentieth. Hello, Trout Lake!\n\nFirst, the important bit. A Winter Storm Warning is in effect until ten tomorrow morning. Please follow the National Weather Service warnings, and decide for yourselves what's wise today. Mount Adams will be hiding in cloud, and the road to Glenwood will be seeing plenty of snow.\n\nThis afternoon it's snow, with a high near thirty-two. The snow level sits around fifteen hundred to two thousand feet, so it's all snow in town, with six to ten inches possible. Tonight brings three to seven more, patchy freezing fog, and gusts up to forty miles an hour. The low is around twenty-five. Frost on the fields? Buried.\n\nMonday stays snowy, two to four inches, with the temperature easing from thirty-two to thirty. Tuesday turns mostly sunny and a touch milder, near thirty-four, with just a slight chance of a flurry.\n\nAir and smoke: an inversion is likely today, so smoke will sit in the valley. Hold off on yard and slash piles. Monday and Tuesday look fair. If you're lighting the stove, Monday ten to four or Tuesday one to four is your best window. Small, hot fires with dry wood burn cleanest. Our air quality index is two, which is Good.\n\nUp high, Potato Hill has thirty-three inches, six of it new, at seventy-three percent of normal. Surprise Lakes has seven inches, at fifty-five percent.\n\nOn this day, the record low was minus six, back in nineteen eighty-four.\n\nThat's the weather from the valley floor. Have a good one, neighbours.",
+    "script": "Hello, Trout Lake! Here's your Floorcast for Sunday, December twentieth.\n\nFirst, a Winter Storm Warning is in effect until ten tomorrow morning. Please follow the National Weather Service warnings, and keep an eye on the road to Glenwood and conditions up on Mount Adams.\n\nIt's thirty-two degrees right now. Snow this afternoon, with a high near thirty-two. The snow level sits around fifteen hundred to two thousand feet, so the valley floor is in the white stuff. We could see about eight or nine inches in town today. Tonight brings more snow, patchy freezing fog, a low near twenty-five, and gusts up to forty miles an hour.\n\nMonday keeps the snow going, with two to four more inches and a high near thirty-two. The snow level drops very low, so it's snow right down the valley. The models agree, so confidence is high. Monday night is a low of twenty-three with a little more snow. Tuesday turns mostly sunny, with a high near thirty-four.\n\nAir and smoke: today we've got an inversion, so smoke will sit in the valley. Hold off on yard or slash piles, and if you're running the woodstove, go for small, hot fires with dry wood. Mixing improves Monday, with the best window from ten to four, and Tuesday from one to four. Air quality is good, an AQI of two.\n\nOn this day, the record high is fifty, back in 1965, and the record low is minus six, in 1984.\n\nThat's the weather from the valley floor. Have a good one, neighbours.",
     "headline": "This Afternoon: 32\u00b0F",
     "alerts": [
       "Winter Storm Warning"
@@ -9,7 +9,7 @@
     "predicted": {
       "high": 32,
       "low": 25,
-      "snow_in": 11.0
+      "snow_in": 8.6
     }
   },
   {
