@@ -47,8 +47,8 @@ PHOTO_BOTTOM_FT = 1500    # elevation at the bottom edge
 SATELLITE_IMAGE = "https://cdn.star.nesdis.noaa.gov/GOES18/ABI/SECTOR/pnw/GEOCOLOR/1200x1200.jpg"
 # Zoomed satellite loop (satellite.py). Box and Trout Lake position are in pixels of
 # NOAA's 1200x1200 Pacific Northwest picture.
-SAT_CROP = (0, 0, 1200, 1200)          # x0, y0, x1, y1 (set after calibration)
-SAT_TROUT_LAKE_XY = (600, 600)
+SAT_CROP = (212, 141, 452, 381)        # x0, y0, x1, y1: Puget Sound to the Gorge, Portland to Yakima
+SAT_TROUT_LAKE_XY = (332, 261)         # calibrated against the WA/OR border and city lights
 SAT_FRAMES = 18                        # frames in the loop
 SAT_FRAME_STEP = 2                     # take every 2nd frame (frames come every 5 min)
 SAT_FRAME_MS = 180                     # how long each frame shows

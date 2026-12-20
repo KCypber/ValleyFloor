@@ -197,14 +197,19 @@ def _sno_parks(sn):
 def _satellite():
     if not getattr(config, "SATELLITE_IMAGE", ""):
         return ""
-    img = esc(config.SATELLITE_IMAGE)
-    return f"""<div class="card"><h2>From space</h2>
-<a href="{esc(config.SATELLITE_LOOP_PAGE)}"><img class="sat" id="sat" src="{img}" loading="lazy"
- alt="Latest GOES-West satellite picture of the Pacific Northwest"
- onerror="this.closest('.card').style.display='none';var c=document.querySelector('.collage');if(c)c.classList.add('nosat')"></a>
-<p class="note">The latest view of the Pacific Northwest from NOAA's GOES-West satellite. True colour
-by day, infrared clouds at night. Updates every few minutes. <a href="{esc(config.SATELLITE_LOOP_PAGE)}">Watch the loop →</a></p>
-<script>(function(){{var i=document.getElementById('sat');if(i)i.src='{img}?t='+Date.now();}})();</script>
+    still = esc(config.SATELLITE_IMAGE)
+    loop = esc(config.SATELLITE_LOOP_PAGE)
+    return f"""<div class="card"><h2>From space · last 3 hours</h2>
+<a href="{loop}"><img class="sat" id="sat" src="sat-loop.webp" loading="lazy"
+ alt="Satellite loop of the last few hours over Mount Adams and the Columbia River Gorge"></a>
+<p class="note">NOAA's GOES-West satellite, zoomed in on Mount Adams and the Gorge, updated every
+20 minutes. The orange dot is Trout Lake; the white line is the Columbia River. True colour by day,
+infrared clouds and city lights at night. <a href="{loop}">Wider view →</a></p>
+<script>(function(){{var i=document.getElementById('sat');if(!i)return;var t=Date.now();
+i.src='sat-loop.webp?t='+t;i.onerror=function(){{
+ if(!i.dataset.f){{i.dataset.f=1;i.src='{still}?t='+t;return;}}
+ i.closest('.card').style.display='none';var c=document.querySelector('.collage');
+ if(c)c.classList.add('nosat');}};}})();</script>
 </div>"""
 
 

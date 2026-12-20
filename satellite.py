@@ -20,17 +20,20 @@ from PIL import Image, ImageDraw
 import config
 
 BASE = "https://cdn.star.nesdis.noaa.gov/GOES18/ABI/SECTOR/pnw/GEOCOLOR/"
-SIZE = "1200x1200"
 HEADERS = {"User-Agent": config.USER_AGENT}
 
 
 def frame_urls():
-    """Newest frames, oldest first, from NOAA's file listing."""
+    """Newest frames, oldest first, from NOAA's file listing. Uses the sharper 2400px
+    pictures when NOAA has them, otherwise 1200px. Returns (urls, scale vs 1200px)."""
     html = requests.get(BASE, headers=HEADERS, timeout=60).text
-    names = sorted(set(re.findall(rf"\d{{11}}_GOES18-ABI-pnw-GEOCOLOR-{SIZE}\.jpg", html)))
-    step = config.SAT_FRAME_STEP
-    picked = names[-config.SAT_FRAMES * step::step]
-    return [BASE + n for n in picked]
+    for size, scale in (("2400x2400", 2), ("1200x1200", 1)):
+        names = sorted(set(re.findall(rf"\d{{11}}_GOES18-ABI-pnw-GEOCOLOR-{size}\.jpg", html)))
+        if names:
+            step = config.SAT_FRAME_STEP
+            picked = names[-config.SAT_FRAMES * step::step]
+            return [BASE + n for n in picked], scale
+    return [], 1
 
 
 def get(url):
@@ -39,11 +42,11 @@ def get(url):
     return Image.open(io.BytesIO(r.content)).convert("RGB")
 
 
-def crop(img):
-    x0, y0, x1, y1 = config.SAT_CROP
+def crop(img, scale=1):
+    x0, y0, x1, y1 = (v * scale for v in config.SAT_CROP)
     out = img.crop((x0, y0, x1, y1)).resize((config.SAT_OUT_PX, config.SAT_OUT_PX),
                                             Image.LANCZOS)
-    tx, ty = config.SAT_TROUT_LAKE_XY
+    tx, ty = (v * scale for v in config.SAT_TROUT_LAKE_XY)
     s = config.SAT_OUT_PX / (x1 - x0)
     px, py = (tx - x0) * s, (ty - y0) * s
     d = ImageDraw.Draw(out)
@@ -55,13 +58,13 @@ def crop(img):
 def main():
     os.makedirs(config.SITE_DIR, exist_ok=True)
     if "--calibrate" in sys.argv:
-        get(BASE + SIZE + ".jpg").save(os.path.join(config.SITE_DIR, "sat-calibrate.jpg"),
+        get(BASE + "1200x1200.jpg").save(os.path.join(config.SITE_DIR, "sat-calibrate.jpg"),
                                        quality=90)
         print("Saved calibration frame.")
         return
     try:
-        urls = frame_urls()
-        frames = [crop(get(u)) for u in urls]
+        urls, scale = frame_urls()
+        frames = [crop(get(u), scale) for u in urls]
     except Exception as e:
         print(f"Satellite frames unavailable ({e}).")
         return
