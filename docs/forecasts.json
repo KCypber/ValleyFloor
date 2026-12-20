@@ -1,7 +1,7 @@
 [
   {
     "date": "2026-12-20",
-    "script": "Here's your Floorcast for Sunday, December twentieth. Hello, Trout Lake, it's Skye.\n\nFirst, a Winter Storm Warning is in effect until ten Monday morning. Please follow the National Weather Service warnings, and make your own call about getting out.\n\nThis afternoon brings snow, with a high near thirty-two. The snow level sits around fifteen hundred to two thousand feet, so it's snow right down on the valley floor, about eight to nine inches in town today. Tonight, more snow, then patchy freezing fog, with a low around twenty-five. Southwest gusts could reach forty miles an hour, and another three to seven inches is possible. Expect Mount Adams to stay hidden.\n\nMonday: more snow, two to four inches, high thirty-two, falling to thirty. The models disagree a bit, with highs from thirty-one to thirty-six and snow from two to about four inches, so it's a tough call. Tuesday looks mostly sunny, high thirty-four, with a slight chance of a flurry.\n\nAir and smoke: an inversion is likely today, so smoke will sit in the valley. Hold off on yard or slash piles. If you're heating with wood, keep fires small and hot with dry wood. Monday and Tuesday mix a little better. Monday's best window is ten to four, Tuesday's is one to four. Our air quality is one right now, Good.\n\nOn the mountain, Potato Hill has thirty-three inches, with six new, seventy-three percent of normal. Surprise Lakes has seven inches, fifty-five percent of normal.\n\nOn this day, the record high was fifty in 1965, and the record low was minus six in 1984.\n\nThat's the weather from the valley floor. Have a good one, neighbours.",
+    "script": "Hello, neighbours, Skye here. Here's your Floorcast for Sunday, December twentieth.\n\nFirst, a Winter Storm Warning is in effect until ten tomorrow morning from the Weather Service in Pendleton. Please follow their warnings.\n\nToday is snow all afternoon, and it's thirty-two degrees right now. The snow level sits around fifteen hundred feet, below town, so the valley floor gets about eleven inches. Tonight brings snow and patchy freezing fog, a low near twenty-five, and southwest gusts up to forty. The road to Glenwood and the mountain will be properly wintry, so that call is yours.\n\nMonday brings more snow, two to four inches, and a high of thirty-two. The models disagree a little, with highs from thirty-one to thirty-six. Tuesday looks mostly sunny with a slight chance of a flurry, and a high near thirty-four.\n\nAir and smoke: an inversion is likely today, so smoke will sit in the valley and it's not a good day to burn. Monday and Tuesday mixing is so-so. Your best windows are ten to four Monday and one to four Tuesday. Burn smart with small, hot fires and dry wood, and hold off on yard or slash piles. Air quality is Good, an AQI of two.\n\nOn the mountain, Potato Hill has thirty-three inches, six of them new, at seventy-three percent of normal. Surprise Lakes has seven inches, fifty-five percent of normal.\n\nOn this day, the record high is fifty, set in 1965, and the record low is minus six, from 1984.\n\nThat's the weather from the valley floor. Have a good one, neighbours.",
     "headline": "This Afternoon: 32\u00b0F",
     "alerts": [
       "Winter Storm Warning"
@@ -9,7 +9,7 @@
     "predicted": {
       "high": 32,
       "low": 25,
-      "snow_in": 8.6
+      "snow_in": 11.0
     }
   },
   {
