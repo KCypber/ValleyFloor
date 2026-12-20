@@ -20,7 +20,7 @@ def _data(r):
     return j.get("data", j)
 
 
-def make_video(script, out_path, timeout_min=30):
+def make_video(script, out_path, timeout_min=30, engine=None):
     body = {
         "type": "avatar",
         "avatar_id": config.HEYGEN_AVATAR_ID,
@@ -29,6 +29,9 @@ def make_video(script, out_path, timeout_min=30):
         "resolution": "720p",
         "aspect_ratio": "16:9",
     }
+    engine = engine or config.HEYGEN_ENGINE
+    if engine:
+        body["engine"] = {"type": engine}
     if config.HEYGEN_BACKGROUND:
         body["background"] = {"type": "color", "value": config.HEYGEN_BACKGROUND}
     r = requests.post(f"{API}/v3/videos", json=body, headers=_headers(), timeout=60)

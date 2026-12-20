@@ -102,6 +102,7 @@ CLAUDE_MODEL = "claude-sonnet-5-5"
 HEYGEN_AVATAR_ID = "ff954e3f752640d9b1ef8fe81e60c458"   # Chester
 HEYGEN_VOICE_ID = "8807de164201496482502ea08a26fd9c"
 HEYGEN_BACKGROUND = ""                  # empty keeps the avatar's own scene (Chester's porch)
+HEYGEN_ENGINE = ""      # "" = HeyGen's default (Avatar IV); "avatar_iii" is the cheaper engine
 # Video days (Monday = 0). Friday's covers the weekend. Other days get the written Floorcast.
 VIDEO_DAYS = (0, 2, 4)
 
