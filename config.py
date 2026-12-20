@@ -99,9 +99,11 @@ SCRIPT_SECONDS_BIG_DAY = 90             # allowed when there's something worth t
 CLAUDE_MODEL = "claude-sonnet-5-5"
 
 # HeyGen presenter. Pick a stock avatar and voice in HeyGen and paste their IDs.
-HEYGEN_AVATAR_ID = "REPLACE_WITH_AVATAR_ID"
-HEYGEN_VOICE_ID = "REPLACE_WITH_VOICE_ID"
-HEYGEN_BACKGROUND = "#1f3b57"           # plain studio-blue backdrop
+HEYGEN_AVATAR_ID = "ff954e3f752640d9b1ef8fe81e60c458"   # Chester
+HEYGEN_VOICE_ID = "8807de164201496482502ea08a26fd9c"
+HEYGEN_BACKGROUND = ""                  # empty keeps the avatar's own scene (Chester's porch)
+# Video days (Monday = 0). Friday's covers the weekend. Other days get the written Floorcast.
+VIDEO_DAYS = (0, 2, 4)
 
 # Where the finished site goes (served by GitHub Pages from /docs).
 SITE_DIR = "docs"

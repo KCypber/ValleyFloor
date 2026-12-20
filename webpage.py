@@ -84,7 +84,8 @@ def load_items():
     return json.load(open(INDEX)) if os.path.exists(INDEX) else []
 
 
-def add_forecast(day, script, video_file, data, recs=None, items=None, predicted=None):
+def add_forecast(day, script, video_file, data, recs=None, items=None, predicted=None,
+                 video_url=None):
     os.makedirs(config.SITE_DIR, exist_ok=True)
     items = load_items() if items is None else items
     items = [i for i in items if i["date"] != day.isoformat()]
@@ -93,7 +94,7 @@ def add_forecast(day, script, video_file, data, recs=None, items=None, predicted
                      "script": script,
                      "headline": f'{p["name"]}: {p["temp"]}°{p["unit"]}',
                      "alerts": [a["event"] for a in data["forecast"]["alerts"]],
-                     "predicted": predicted})
+                     "predicted": predicted, "video_url": video_url})
     cutoff = (day - timedelta(days=config.KEEP_DAYS)).isoformat()
     items = [i for i in items if i["date"] >= cutoff]
     json.dump(items, open(INDEX, "w"), indent=2)

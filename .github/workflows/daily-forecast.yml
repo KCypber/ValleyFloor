@@ -5,6 +5,11 @@ on:
     # 12:00 UTC = 4am Pacific in winter, 5am in summer. GitHub can start a few minutes late.
     - cron: "0 12 * * *"
   workflow_dispatch:        # adds a "Run workflow" button for testing by hand
+    inputs:
+      make_video:
+        description: "Make a video now, even if today isn't a video day"
+        type: boolean
+        default: false
 
 permissions:
   contents: write           # save the forecast history back to the repo
@@ -38,12 +43,13 @@ jobs:
           PURPLEAIR_API_KEY: ${{ secrets.PURPLEAIR_API_KEY }}
           GOOGLE_WEATHER_API_KEY: ${{ secrets.GOOGLE_WEATHER_API_KEY }}
         # Set a repository variable NO_VIDEO=true to run script-only (free) while testing.
-        run: python main.py ${{ vars.NO_VIDEO == 'true' && '--no-video' || '' }}
+        run: python main.py ${{ vars.NO_VIDEO == 'true' && '--no-video' || '' }} ${{ inputs.make_video && '--force-video' || '' }}
 
       - name: Save forecast history
         run: |
           git config user.name "forecast-bot"
           git config user.email "forecast-bot@users.noreply.github.com"
+          git pull --rebase -q || true
           git add docs   # videos are excluded by .gitignore
           git commit -m "Forecast for $(TZ=America/Los_Angeles date +%F)" || echo "No changes"
           git push

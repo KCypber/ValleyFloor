@@ -26,6 +26,7 @@ def main():
     sys.stdout.reconfigure(line_buffering=True)
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-video", action="store_true")
+    ap.add_argument("--force-video", action="store_true", help="make a video even on a non-video day")
     ap.add_argument("--sample", action="store_true")
     args = ap.parse_args()
 
@@ -45,18 +46,22 @@ def main():
     except Exception as e:
         print(f"Model comparison skipped ({e}).")
 
+    if today.weekday() == 4:
+        data["weekend_edition"] = True
     script = write_script(data)
     print("\n--- SCRIPT ---\n" + script + "\n--------------\n")
 
-    video_file = None
-    if not args.no_video:
+    video_file = video_url = None
+    video_day = today.weekday() in config.VIDEO_DAYS or args.force_video
+    if video_day and not args.no_video:
         from video import make_video
         os.makedirs(config.SITE_DIR, exist_ok=True)
         video_file = f"forecast-{today.isoformat()}.mp4"
-        make_video(script, os.path.join(config.SITE_DIR, video_file))
+        _, video_url = make_video(script, os.path.join(config.SITE_DIR, video_file))
         print(f"Video saved: {video_file}")
 
-    webpage.add_forecast(today, script, video_file, data, recs, items, predicted)
+    webpage.add_forecast(today, script, video_file, data, recs, items, predicted,
+                         video_url=video_url)
     print("Web page updated.")
 
 

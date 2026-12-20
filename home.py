@@ -129,16 +129,32 @@ def _icon(text):
     return "🌤️"
 
 
-def _hero(data, day, video_file, script=""):
+def _latest_video(items, day):
+    """Today's video, or the most recent one from the last few days (videos run
+    Monday, Wednesday and Friday). HeyGen keeps each video link for about a week."""
+    for i in items:
+        d = date.fromisoformat(i["date"])
+        if i.get("video_url") and 0 <= (day - d).days <= 4:
+            if d == day:
+                label = "Today's weekend Floorcast" if d.weekday() == 4 else "Today's Floorcast"
+            else:
+                label = (f"{d:%A}'s weekend Floorcast" if d.weekday() == 4
+                         else f"{d:%A}'s Floorcast")
+            return i["video_url"], label
+    return None, None
+
+
+def _hero(data, day, video_file, script="", items=None):
     periods = data["forecast"]["periods"]
     p = periods[0]
     low = next((q["temp"] for q in periods if q.get("is_daytime") is False), None)
     short = p.get("short") or (p.get("detail") or "").split(".")[0]
     alerts = "".join(f'<div class="alertbar">⚠ {esc(a["event"])}</div>'
                      for a in data["forecast"]["alerts"])
-    video = (f'<div class="cast">Today\'s Floorcast</div>'
-             f'<video controls playsinline preload="metadata" src="{video_file}"></video>'
-             if video_file else
+    vurl, vlabel = _latest_video(items or [], day)
+    video = (f'<div class="cast">{esc(vlabel)}</div>'
+             f'<video controls playsinline preload="metadata" src="{esc(vurl)}"></video>'
+             if vurl else
              (f'<div class="cast">Today\'s Floorcast</div><div class="castext">'
               f'{esc(script).replace(chr(10), "<br>")}</div>' if script else ""))
     low_html = f" <small>/ {low}°</small>" if low is not None else ""
@@ -390,7 +406,7 @@ Records: NOAA, {esc(config.RECORDS_STATION_NAME)}. The presenter is AI-generated
 def render(data, day, items, video_file, all_time_html="", snotel_table=""):
     script = items[0]["script"] if items else ""
     # Order here is the phone order (stacked); the collage on wide screens is set in CSS.
-    windows = [("hero", _hero(data, day, video_file, script)), ("mtn", _mountain(data)),
+    windows = [("hero", _hero(data, day, video_file, script, items)), ("mtn", _mountain(data)),
                ("air", _air(data)), ("sat", _satellite()),
                ("score", _score(data.get("yesterday_check"))), ("models", _models(data.get("models"))),
                ("rec", _records_bar(data)),

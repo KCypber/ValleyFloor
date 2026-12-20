@@ -53,6 +53,9 @@ Rules:
   Don't list every model.
 - If "yesterday_check" has results, include one quick, good-humoured line on how
   yesterday's forecast did ("I said thirty-eight, we hit forty-one"). Own the misses.
+- If "weekend_edition" is true, this is the Friday weekend Floorcast: cover today, then
+  Saturday and Sunday in a bit more detail (snow at the Sno-Parks, the drive up, burning),
+  and call it the weekend Floorcast.
 - If "on_this_day" is present, close with one short "on this day" note: the record high or
   low for today's date and the year it happened. If "record_watch" has anything, mention it
   earlier as a possible record. Keep it to a sentence or two.

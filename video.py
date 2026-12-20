@@ -24,10 +24,11 @@ def make_video(script, out_path, timeout_min=30):
             "voice": {"type": "text",
                       "voice_id": config.HEYGEN_VOICE_ID,
                       "input_text": script},
-            "background": {"type": "color", "value": config.HEYGEN_BACKGROUND},
         }],
         "dimension": {"width": 1280, "height": 720},
     }
+    if config.HEYGEN_BACKGROUND:
+        body["video_inputs"][0]["background"] = {"type": "color", "value": config.HEYGEN_BACKGROUND}
     r = requests.post(f"{API}/v2/video/generate", json=body,
                       headers=_headers(), timeout=60)
     r.raise_for_status()
@@ -46,7 +47,7 @@ def make_video(script, out_path, timeout_min=30):
                 with open(out_path, "wb") as f:
                     for chunk in v.iter_content(1 << 20):
                         f.write(chunk)
-            return out_path
+            return out_path, s["video_url"]
         if s["status"] == "failed":
             raise RuntimeError(f"HeyGen failed: {s.get('error')}")
         print(f"  ...{s['status']}")
