@@ -60,6 +60,8 @@ SAT_FRAMES = 18                        # frames in the loop
 SAT_FRAME_STEP = 2                     # take every 2nd frame (frames come every 5 min)
 SAT_FRAME_MS = 180                     # how long each frame shows
 SAT_OUT_PX = 720                       # size of the saved loop
+# Daily NASA picture of Adams (nasa.py): south, west, north, east
+SPACE_BOX = (45.80, -121.95, 46.40, -121.05)
 SATELLITE_LOOP_PAGE = ("https://www.star.nesdis.noaa.gov/GOES/sector_band.php"
                        "?sat=G18&sector=pnw&band=GEOCOLOR&length=12")
 

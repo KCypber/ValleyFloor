@@ -202,7 +202,12 @@ def _satellite():
     return f"""<div class="card"><h2>From space · last 3 hours</h2>
 <a href="{loop}"><img class="sat" id="sat" src="sat-loop.webp" loading="lazy"
  alt="Satellite loop of the last few hours over Mount Adams and the Columbia River Gorge"></a>
-<p class="note">NOAA's GOES-West satellite, zoomed in on Mount Adams and the Gorge, updated every
+<div id="nasa" style="margin-top:12px"><img class="sat" src="space-snow.jpg" loading="lazy"
+ style="aspect-ratio:auto" alt="Latest NASA satellite picture of Mount Adams and Trout Lake"
+ onerror="document.getElementById('nasa').style.display='none'">
+<p class="note">Sharper picture from NASA, taken once a day. On a clear day you can see the
+snow line on Adams. Cloudy days just show the tops of the clouds.</p></div>
+<p class="note">The loop above: NOAA's GOES-West satellite, zoomed in on Mount Adams and the Gorge, updated every
 20 minutes. The orange dot is Trout Lake; the white line is the Columbia River. True colour by day,
 infrared clouds and city lights at night. <a href="{loop}">Wider view →</a></p>
 <script>(function(){{var i=document.getElementById('sat');if(!i)return;var t=Date.now();

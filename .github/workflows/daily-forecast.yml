@@ -48,8 +48,10 @@ jobs:
           git commit -m "Forecast for $(TZ=America/Los_Angeles date +%F)" || echo "No changes"
           git push
 
-      - name: Satellite loop
-        run: python satellite.py
+      - name: Satellite loop and NASA picture
+        run: |
+          python satellite.py
+          python nasa.py
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

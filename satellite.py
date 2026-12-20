@@ -15,7 +15,7 @@ import re
 import sys
 
 import requests
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 import config
 
@@ -46,6 +46,7 @@ def crop(img, scale=1):
     x0, y0, x1, y1 = (v * scale for v in config.SAT_CROP)
     out = img.crop((x0, y0, x1, y1)).resize((config.SAT_OUT_PX, config.SAT_OUT_PX),
                                             Image.LANCZOS)
+    out = out.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
     tx, ty = (v * scale for v in config.SAT_TROUT_LAKE_XY)
     s = config.SAT_OUT_PX / (x1 - x0)
     px, py = (tx - x0) * s, (ty - y0) * s
@@ -64,6 +65,7 @@ def main():
         return
     try:
         urls, scale = frame_urls()
+        print(f"Using {1200 * scale}px NOAA frames.")
         frames = [crop(get(u), scale) for u in urls]
     except Exception as e:
         print(f"Satellite frames unavailable ({e}).")
