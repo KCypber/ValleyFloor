@@ -1,15 +1,15 @@
 [
   {
     "date": "2026-12-20",
-    "script": "Good morning, Trout Lake! Here's your Floorcast for Sunday, December twentieth.\n\nFirst, the important bit. A Winter Storm Warning from the National Weather Service in Pendleton runs until four this afternoon. Please follow their warnings and updates.\n\nToday brings freezing fog, with rain and snow turning mostly to snow. It's about twenty-nine right now, with a high near thirty-two. The snow level sits around one thousand to two thousand feet, so we're right on the line, and about fourteen inches could pile up in town. Mount Adams will be hiding behind the curtain, and the road to Glenwood will likely be snowy. I'll leave the travel decisions to you.\n\nTonight, three to seven more inches, a low of twenty-four, and northwest gusts up to thirty-seven.\n\nAir and smoke: an inversion is likely today, so smoke will sit in the valley. Our air quality index is thirty, Good. If you're lighting the stove, burn smarter: small, hot fires with dry wood, and hold off on yard or slash piles. Monday is a better day, with the best window from ten to four. Tuesday's is one to four.\n\nMonday, snow again, around four inches in town, with the snow level dropping to about five hundred to one thousand feet. High thirty-two. Tuesday looks mostly sunny, with a high of thirty-three.\n\nOn this day, the record high is fifty, back in 1965. The record low is minus six, in 1984. Today's looking mild by comparison!\n\nThat's the weather from the valley floor. Have a good one, neighbours.",
-    "headline": "Overnight: 27\u00b0F",
+    "script": "Good afternoon, valley! Here's your Floorcast for Sunday, December twentieth.\n\nFirst, the important bit. A Winter Storm Warning is in effect until ten tomorrow morning. Please follow the National Weather Service warnings and updates.\n\nThis afternoon, snow, with a high near thirty-two. Our snow level is around fifteen hundred to two thousand feet, so Trout Lake sits in the snow today. Six to ten inches are possible this afternoon, and our snow forecast puts the town total near eleven. The road to Glenwood will be snowy, and Mount Adams will be hiding in cloud. I'd call it a good day for hot cocoa, but you make your own call.\n\nTonight, snow and patchy freezing fog, with a low around twenty-five. Southwest wind gusts could hit forty miles an hour. Another three to seven inches are possible.\n\nMonday, more snow, two to four inches, with a high near thirty-two. Monday night brings less than an inch. Tuesday turns mostly sunny, high near thirty-four, with just a slight chance of a flurry.\n\nAir and smoke: today an inversion is likely, so smoke will sit in the valley. Not a good day to burn. Tomorrow and Tuesday are fair. Tomorrow's best window is ten to four, Tuesday's is one to four. Keep fires small and hot with dry wood, and hold off on yard or slash piles. The air quality index is one right now, which is Good.\n\nOn this day: the record high is fifty, set in 1965. The record low is minus six, back in 1984.\n\nThat's the weather from the valley floor. Have a good one, neighbours.",
+    "headline": "This Afternoon: 32\u00b0F",
     "alerts": [
       "Winter Storm Warning"
     ],
     "predicted": {
       "high": 32,
-      "low": 27,
-      "snow_in": 14.5
+      "low": 25,
+      "snow_in": 11.0
     }
   },
   {
