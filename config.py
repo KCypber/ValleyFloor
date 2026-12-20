@@ -42,6 +42,10 @@ MOUNTAIN_TRUE_SCALE = True   # every 1,000 ft the same height. False stretches t
 PHOTO_TOP_FT = 15660      # elevation at the top edge of the picture (summit lines up with 12,276 ft)
 PHOTO_BOTTOM_FT = 1500    # elevation at the bottom edge
 
+# PurpleAir: measured air quality from neighbourhood sensors (needs PURPLEAIR_API_KEY).
+PURPLEAIR_RADIUS_KM = 15        # only sensors within this distance of Trout Lake
+PURPLEAIR_MAX_SENSORS = 3       # use the nearest few and take the middle reading
+
 # Satellite picture: NOAA's GOES-West, Pacific Northwest view, GeoColor (true colour by day,
 # infrared clouds at night). Free, public domain, updates every few minutes.
 SATELLITE_IMAGE = "https://cdn.star.nesdis.noaa.gov/GOES18/ABI/SECTOR/pnw/GEOCOLOR/1200x1200.jpg"

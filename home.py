@@ -236,7 +236,7 @@ def _aqi(q):
     days = "".join(f'<span class="aqd" style="background:{d["colour"]};color:{d["text"]}">'
                    f'{esc(d["day"])}<b>{d["worst_aqi"]}</b></span>' for d in q["days"])
     return f"""<div class="aqi">
- <div class="aqibig" style="background:{n["colour"]};color:{n["text"]}"><small>AQI now</small><b>{n["aqi"]}</b></div>
+ <div class="aqibig" style="background:{n["colour"]};color:{n["text"]}"><small>{"Measured" if q.get("measured") else "AQI now"}</small><b>{n["aqi"]}</b></div>
  <div><div class="aqiname">{esc(n["name"])}</div><small>{esc(n["advice"])}</small></div></div>
 <div class="aqdays"><small>Worst hour each day</small>{days}</div>"""
 
@@ -267,8 +267,10 @@ def _air(data):
     tips_html = f'<h2 style="margin-top:14px">Burning today</h2><div class="tips">{tips}</div>' if tips else ""
     smoke = (f'<h2 style="margin-top:14px">Will smoke clear?</h2><div class="tiles">{tiles}</div>'
              if tiles else "")
-    src = (f'<p class="note">AQI: {esc(q["source"])}. For measured readings, see '
-           '<a href="https://www.airnow.gov">AirNow</a>.</p>' if q else "")
+    src = ("" if not q else
+           f'<p class="note">AQI {esc(q["source"])}.</p>' if q.get("measured") else
+           f'<p class="note">AQI: {esc(q["source"])}. For measured readings, see '
+           '<a href="https://www.airnow.gov">AirNow</a>.</p>')
     return (f'<div class="card"><h2>Air quality</h2>{_aqi(q)}{src}{smoke}{live_html}'
             f'{tips_html}<p class="note">Air quality burn bans usually don\'t apply to homes with no '
             'other source of heat. Always check current burn restrictions.</p></div>')

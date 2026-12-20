@@ -9,6 +9,10 @@ Open-Meteo asks that CAMS and Open-Meteo be credited, which the page does.
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
+import math
+import os
+import time
+
 import requests
 
 import config
@@ -39,13 +43,99 @@ def category(aqi):
     return None
 
 
+# ---------- PurpleAir: measured readings from neighbourhood sensors ----------
+
+PURPLEAIR = "https://api.purpleair.com/v1/sensors"
+
+# EPA PM2.5 AQI breakpoints (2024 update): (pm low, pm high, aqi low, aqi high)
+PM25_BREAKPOINTS = [(0.0, 9.0, 0, 50), (9.1, 35.4, 51, 100), (35.5, 55.4, 101, 150),
+                    (55.5, 125.4, 151, 200), (125.5, 225.4, 201, 300), (225.5, 325.4, 301, 500)]
+
+
+def aqi_from_pm25(pm):
+    pm = math.floor(max(pm, 0) * 10) / 10
+    for lo, hi, alo, ahi in PM25_BREAKPOINTS:
+        if pm <= hi:
+            return round((ahi - alo) / (hi - lo) * (max(pm, lo) - lo) + alo)
+    return 500
+
+
+def epa_correct(pm_cf1, rh):
+    """EPA's US-wide correction for PurpleAir sensors (Barkjohn et al.), which otherwise
+    read high, especially in wood smoke. Humidity defaults to 50% if the sensor lacks it."""
+    rh = 50 if rh is None else rh
+    if pm_cf1 <= 343:
+        return max(0.0, 0.524 * pm_cf1 - 0.0862 * rh + 5.75)
+    return 0.46 * pm_cf1 + 3.93e-4 * pm_cf1 ** 2 + 2.97
+
+
+def _km(lat1, lon1, lat2, lon2):
+    dy = (lat2 - lat1) * 111.0
+    dx = (lon2 - lon1) * 111.0 * math.cos(math.radians(lat1))
+    return math.hypot(dx, dy)
+
+
+def purpleair_now():
+    """Median EPA-corrected AQI from the outdoor PurpleAir sensors nearest Trout Lake.
+    Returns None without a key or without recent, reliable readings."""
+    key = os.environ.get("PURPLEAIR_API_KEY")
+    if not key:
+        return None
+    pad_lat, pad_lon = config.PURPLEAIR_RADIUS_KM / 111.0, config.PURPLEAIR_RADIUS_KM / 78.0
+    r = requests.get(PURPLEAIR, headers={"X-API-Key": key}, timeout=30, params={
+        "fields": "name,latitude,longitude,pm2.5_cf_1,humidity,last_seen,confidence",
+        "location_type": 0, "max_age": 7200,
+        "nwlat": config.LAT + pad_lat, "nwlng": config.LON - pad_lon,
+        "selat": config.LAT - pad_lat, "selng": config.LON + pad_lon})
+    r.raise_for_status()
+    js = r.json()
+    rows = [dict(zip(js["fields"], row)) for row in js.get("data", [])]
+    return summarise_purpleair(rows, time.time())
+
+
+def summarise_purpleair(rows, now_ts):
+    good = []
+    for s in rows:
+        if s.get("pm2.5_cf_1") is None or s.get("latitude") is None:
+            continue
+        if (s.get("confidence") or 0) < 70 or now_ts - (s.get("last_seen") or 0) > 7200:
+            continue
+        dist = _km(config.LAT, config.LON, s["latitude"], s["longitude"])
+        if dist > config.PURPLEAIR_RADIUS_KM:
+            continue
+        pm = epa_correct(s["pm2.5_cf_1"], s.get("humidity"))
+        good.append((dist, pm, s.get("name") or "sensor"))
+    if not good:
+        return None
+    good.sort()
+    nearest = good[:config.PURPLEAIR_MAX_SENSORS]
+    pms = sorted(pm for _, pm, _ in nearest)
+    mid = pms[len(pms) // 2] if len(pms) % 2 else (pms[len(pms) // 2 - 1] + pms[len(pms) // 2]) / 2
+    aqi = aqi_from_pm25(mid)
+    return {"aqi": aqi, "pm2_5": round(mid, 1), **category(aqi),
+            "sensors": len(nearest), "nearest_km": round(nearest[0][0], 1)}
+
+
 def fetch(today):
     r = requests.get(URL, params={
         "latitude": config.LAT, "longitude": config.LON,
         "hourly": "us_aqi,pm2_5", "timezone": "America/Los_Angeles", "forecast_days": 3,
     }, headers={"User-Agent": config.USER_AGENT}, timeout=30)
     r.raise_for_status()
-    return summarise(r.json()["hourly"], today, datetime.now(TZ))
+    out = summarise(r.json()["hourly"], today, datetime.now(TZ))
+    # Prefer real readings from nearby PurpleAir sensors for "right now".
+    try:
+        measured = purpleair_now()
+    except Exception as e:
+        print(f"PurpleAir unavailable ({e}); using the model estimate.")
+        measured = None
+    if measured and out:
+        out["now"] = measured
+        out["source"] = (f"right now: {measured['sensors']} PurpleAir sensor"
+                         f"{'s' if measured['sensors'] > 1 else ''} near Trout Lake, EPA-corrected; "
+                         "3-day outlook: CAMS air quality model via Open-Meteo")
+        out["measured"] = True
+    return out
 
 
 def summarise(hourly, today, now):
