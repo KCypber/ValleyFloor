@@ -1,15 +1,15 @@
 [
   {
     "date": "2026-12-19",
-    "script": "Good afternoon, neighbours. Here's your Floorcast for Saturday, December nineteenth.\n\nFirst, a Winter Storm Warning is in effect until four o'clock Sunday afternoon. Please follow National Weather Service warnings and decide for yourself about travel, including the road to Glenwood.\n\nIt's thirty-seven degrees now. This afternoon brings patchy fog and a rain and snow mix, with a high near thirty-nine. Snow level sits between about two thousand and three and a half thousand feet, so expect around an inch and a half in town. Tonight turns snowy with freezing fog, a low near twenty-seven, and eight to twelve inches possible.\n\nSunday stays heavy, with snow and rain. The snow level drops to around one to two thousand feet, and we could see about fifteen inches in town. Monday brings lighter snow, two to four inches.\n\nAir and smoke: an inversion is likely today and tomorrow, so smoke will sit in the valley. Monday mixes well, with the best burning window from one to four.\n\nOn the mountain, Potato Hill has twenty-seven inches, seventy-three percent of normal. Surprise Lakes has seven inches, forty-nine percent.\n\nOn this day, in 1936, we hit forty-nine degrees.\n\nThat's the weather from the valley floor. Have a good one, neighbours.",
-    "headline": "This Afternoon: 39\u00b0F",
+    "script": "Good morning, Trout Lake! Here's your Floorcast for Sunday, December twentieth.\n\nFirst, a Winter Storm Warning is in effect until four this afternoon. Please follow the National Weather Service warnings.\n\nToday is a snow globe kind of day. Cloudy, patchy freezing fog, and a high near thirty-two, easing to thirty by afternoon. Ten to sixteen inches could pile up in town. The snow level sits around one to two thousand feet, so it's snow right down on the valley floor, and the road to Glenwood will see it too. Gusts could reach eighteen miles an hour. Mount Adams will be hiding, so weigh the conditions and make your own call.\n\nTonight brings three to five more inches, a low of twenty-four, and northwest gusts up to thirty-seven. Monday, one to three inches and a gusty west wind, high thirty-two. Tuesday looks brighter, mostly sunny, high thirty-three.\n\nMountain snowpack: Potato Hill has twenty-seven inches, four of them new, at seventy-three percent of normal. Surprise Lakes has seven inches, forty-nine percent of normal.\n\nAir and smoke: an inversion is likely today, so smoke will sit in the valley. If you light the stove, go for small, hot fires with dry wood, and hold off on yard or slash piles. Monday mixes a bit better, with the best window from ten to four. Air quality is twenty-nine, Good.\n\nA look back at December nineteenth: the record low was minus twelve, back in 1924.\n\nThat's the weather from the valley floor. Have a good one, neighbours.",
+    "headline": "Tonight: 27\u00b0F",
     "alerts": [
       "Winter Storm Warning"
     ],
     "predicted": {
-      "high": 39,
+      "high": 32,
       "low": 27,
-      "snow_in": 1.6
+      "snow_in": 0.7
     }
   }
 ]
