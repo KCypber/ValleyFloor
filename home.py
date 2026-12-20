@@ -187,10 +187,15 @@ def _sno_parks(sn):
             what = "🌧️ Rain"
         else:
             what = "🌨️ Mix"
-        cells += f'<div class="park"><b>{esc(name)}</b><small>{elev:,} ft</small><span>{what}</span></div>'
+        depth = (sn.get("park_depth_in") or {}).get(name)
+        depth_html = f'<small>~{depth}" on the ground</small>' if depth is not None else ""
+        cells += (f'<div class="park"><b>{esc(name)}</b><small>{elev:,} ft</small>'
+                  f'{depth_html}<span>{what}</span></div>')
+    est = (' Snow on the ground is estimated from the depth in town and the mountain snow '
+           'sites, by elevation, so treat it as a rough guide.' if sn.get("park_depth_in") else "")
     return (f'<h2 style="margin-top:14px">Sno-Parks · if it\'s falling today</h2>'
             f'<div class="parks">{cells}</div>'
-            f'<p class="note">🅿️ A Washington Sno-Park permit is required in winter. '
+            f'<p class="note">{est} 🅿️ A Washington Sno-Park permit is required in winter. '
             f'<a href="{esc(config.SNO_PARK_INFO_URL)}">Permits and park updates →</a></p>')
 
 
@@ -354,9 +359,15 @@ def _models(m):
                  f'<td>{miss}</td></tr>')
     note = ("Each model's day-ahead forecast is checked against what was measured in town. "
             "The last column is its average miss so far; the best one for the valley rises to the top.")
-    return f"""<div class="card"><h2>Tomorrow by model</h2>{head}
-<table style="margin-top:10px"><tr><th>Model</th><th>High / low</th><th>Snow</th><th>Avg miss</th></tr>{rows}</table>
-<p class="note">{note}</p></div>"""
+    m["_table"] = (f'<div class="card"><h2>Tomorrow by model</h2>'
+                   f'<table><tr><th>Model</th><th>High / low</th><th>Snow</th><th>Avg miss</th></tr>'
+                   f'{rows}</table><p class="note">{note}</p></div>')
+    best = m.get("leaderboard") or []
+    best_html = (f'<p class="note">Closest to reality so far: <b>{esc(best[0]["model"])}</b>.</p>'
+                 if best else "")
+    return f"""<div class="card"><h2>Forecast confidence</h2>{head}
+<p class="note">Six forecast models compared for tomorrow. Full side-by-side under
+"More detail".</p>{best_html}</div>"""
 
 
 def _detail(data, items, all_time_html, snotel_table):
@@ -369,7 +380,7 @@ def _detail(data, items, all_time_html, snotel_table):
     return f"""<details><summary>More detail</summary>
 <div class="card"><h2>Today's Floorcast, written out</h2><p>{script}</p></div>
 <div class="card"><h2>Forecast</h2><table>{periods}</table></div>
-{snotel_table}{all_time_html}
+{(data.get("models") or {}).get("_table", "")}{snotel_table}{all_time_html}
 {'<div class="card"><h2>Recent days</h2><table>' + past + '</table></div>' if past else ''}
 <p class="note">Forecasts: National Weather Service and neighbourhood stations. Snow: USDA SNOTEL. Satellite: NOAA GOES-West.
 Records: NOAA, {esc(config.RECORDS_STATION_NAME)}. The presenter is AI-generated.</p>

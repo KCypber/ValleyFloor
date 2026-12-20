@@ -124,11 +124,46 @@ def observed_snow_level(town_temp_f, sites):
             "note": "Estimated from temperatures in town and at the mountain snow sites."}
 
 
+def town_snow_depth(today):
+    """Latest snow depth on the ground in town, from NOAA's ranger station (reported by hand
+    once a day, so it can lag a day or two)."""
+    r = requests.get("https://www.ncei.noaa.gov/access/services/data/v1", params={
+        "dataset": "daily-summaries", "stations": config.RECORDS_STATION_ID,
+        "dataTypes": "SNWD", "startDate": (today - timedelta(days=4)).isoformat(),
+        "endDate": today.isoformat(), "units": "standard", "format": "json"},
+        headers={"User-Agent": config.USER_AGENT}, timeout=60)
+    r.raise_for_status()
+    rows = [x for x in r.json() if x.get("SNWD") not in (None, "")]
+    return (float(rows[-1]["SNWD"]), rows[-1]["DATE"][:10]) if rows else (None, None)
+
+
+def park_depths(town_depth, sites):
+    """Estimate snow on the ground at each Sno-Park by elevation: a straight line between
+    the town's measured depth and the average of the mountain snow sites. A rough guide."""
+    up = [s for s in sites if s.get("elevation_ft") and s.get("snow_depth_in") is not None]
+    if town_depth is None or not up:
+        return {}
+    top_elev = sum(s["elevation_ft"] for s in up) / len(up)
+    top_depth = sum(s["snow_depth_in"] for s in up) / len(up)
+    out = {}
+    for name, elev, _ in config.SNO_PARKS:
+        f = min(max((elev - config.TOWN_ELEVATION_FT) / (top_elev - config.TOWN_ELEVATION_FT), 0), 1)
+        out[name] = round(town_depth + f * (top_depth - town_depth))
+    return out
+
+
 def gather(grid, today, town_temp_f):
-    out = {"forecast": forecast_snow_level(grid, today), "snotel": [], "observed": None}
+    out = {"forecast": forecast_snow_level(grid, today), "snotel": [], "observed": None,
+           "town_depth_in": None, "park_depth_in": {}}
     try:
         out["snotel"] = snotel(today)
         out["observed"] = observed_snow_level(town_temp_f, out["snotel"])
     except Exception as e:
         print(f"SNOTEL unavailable today ({e}).")
+    try:
+        depth, _ = town_snow_depth(today)
+        out["town_depth_in"] = depth
+        out["park_depth_in"] = park_depths(depth, out["snotel"])
+    except Exception as e:
+        print(f"Town snow depth unavailable ({e}).")
     return out

@@ -25,7 +25,7 @@ def build_prompt(data, today=None):
     words = int(seconds * 2.5)                     # ~150 spoken words a minute
     return f"""You are writing today's TV weather script for {config.TOWN}, {config.REGION}.
 Date: {today:%A, %B %-d, %Y}.
-Presenter: {config.PRESENTER_NAME}. Style: {config.PRESENTER_STYLE}
+{("Presenter's name: " + config.PRESENTER_NAME + ".") if config.PRESENTER_NAME else "The presenter has no name yet: never introduce them by name or say who is speaking."} Style: {config.PRESENTER_STYLE}
 
 Rules:
 - No more than {words} words (about {seconds} seconds). Shorter is fine; never pad. Written to be spoken aloud. No headings, no stage directions, no emoji.

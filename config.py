@@ -81,7 +81,7 @@ RECORDS_STATION_ID = "USC00455659"
 RECORDS_STATION_NAME = "Mount Adams Ranger Station, Trout Lake (1,950 ft)"
 
 # Presenter personality. This is what makes it feel like a real local show.
-PRESENTER_NAME = "Skye"
+PRESENTER_NAME = ""          # leave empty for no name; set one later, e.g. "Chester"
 PRESENTER_STYLE = (
     "Warm, upbeat small-town TV weather presenter. Plain words, a little humour, "
     "no jargon. Mentions Mount Adams, the valley floor, and practical things "
