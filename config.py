@@ -102,7 +102,7 @@ SCRIPT_SECONDS_BIG_DAY = 90             # allowed when there's something worth t
 CLAUDE_MODEL = "claude-sonnet-5-5"
 
 # HeyGen presenter. Pick a stock avatar and voice in HeyGen and paste their IDs.
-HEYGEN_AVATAR_ID = "ff954e3f752640d9b1ef8fe81e60c458"   # Chester
+HEYGEN_AVATAR_ID = "f5a6876ca495497bb565aef133c8cb4f"   # Chester, porch look (group ff954e3f...)
 HEYGEN_VOICE_ID = "8807de164201496482502ea08a26fd9c"
 HEYGEN_BACKGROUND = ""                  # empty keeps the avatar's own scene (Chester's porch)
 HEYGEN_ENGINE = ""      # "" = HeyGen's default (Avatar IV); "avatar_iii" is the cheaper engine
