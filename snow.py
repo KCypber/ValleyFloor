@@ -129,7 +129,7 @@ def town_snow_depth(today):
     once a day, so it can lag a day or two)."""
     r = requests.get("https://www.ncei.noaa.gov/access/services/data/v1", params={
         "dataset": "daily-summaries", "stations": config.RECORDS_STATION_ID,
-        "dataTypes": "SNWD", "startDate": (today - timedelta(days=4)).isoformat(),
+        "dataTypes": "SNWD", "startDate": (today - timedelta(days=7)).isoformat(),
         "endDate": today.isoformat(), "units": "standard", "format": "json"},
         headers={"User-Agent": config.USER_AGENT}, timeout=60)
     r.raise_for_status()
