@@ -40,10 +40,10 @@ def _fetch_model(ids, today):
                 "latitude": config.LAT, "longitude": config.LON, "models": model_id,
                 "daily": "temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_sum",
                 "temperature_unit": "fahrenheit", "timezone": "America/Los_Angeles",
-                "forecast_days": 3, "start_date": today.isoformat(),
-                "end_date": (today + timedelta(days=2)).isoformat(),
+                "forecast_days": 3,
             }, headers={"User-Agent": config.USER_AGENT}, timeout=30)
             if r.status_code != 200:
+                print(f"Model {model_id}: {r.status_code} {r.text[:150]}")
                 continue
             d = r.json()["daily"]
             days = []
