@@ -284,7 +284,10 @@ def _air(data):
                  if live and live["inversion_now"] else "")
     today = air["outlook"][0].get("rating") if air.get("outlook") else None
     tips = ""
+    winter = date.today().month in config.NO_PILE_BURNING_MONTHS
     for icon, who, text in BURN_TIPS.get(today, []):
+        if winter and who.startswith("Yard"):
+            continue          # nobody burns piles with snow on the ground
         tips += f'<div class="tip"><span>{icon}</span><div><b>{who}</b><small>{esc(text)}</small></div></div>'
     window = air["outlook"][0].get("best_window") if air.get("outlook") else None
     if window and today != "poor":

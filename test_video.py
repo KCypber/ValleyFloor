@@ -19,7 +19,7 @@ def find_looks(needle_id, name="chester"):
     """Search the avatar looks for ones belonging to the given avatar ID or name."""
     hits, token = [], None
     for _ in range(40):
-        params = {"limit": 100}
+        params = {"limit": 50}
         if token:
             params["token"] = token
             params["cursor"] = token

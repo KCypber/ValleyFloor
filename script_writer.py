@@ -39,7 +39,7 @@ Rules:
   is an inversion coming in the next two days? People use this to decide whether to burn
   or be outside. Most homes here heat with woodstoves, so frame it as burning smarter, not
   "don't burn": when an inversion is likely, say so plainly and which day, and suggest
-  small hot fires with dry wood and holding off on yard or slash piles. If there's a best
+  small hot fires with dry wood (in winter, don't mention yard or slash piles). If there's a best
   window for lighting up, give it. If "live" says there's an inversion right now, mention it.
 - Use "aqi" (US Air Quality Index): give today's number and category in one short line.
   If it's above 100 on any day, say which day and give its advice plainly.
