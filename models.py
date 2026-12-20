@@ -5,6 +5,8 @@ Models (all free through Open-Meteo, no key), plus the National Weather Service:
   - GFS, the American global model
   - GEM, the Canadian model: often good in the Northwest
   - HRRR, the American high-resolution model: sharpest for mountain storms, ~2 days out
+  - Google's model (WeatherNext), via the Google Maps Weather API, when
+    GOOGLE_WEATHER_API_KEY is set
 
 Each morning we save every model's high, low and snow for today, tomorrow and the day
 after (docs/model_log.json). When the measured numbers for a day arrive, each model's
@@ -83,12 +85,66 @@ def _nws_days(data, today):
     return out
 
 
+GOOGLE = "Google (WeatherNext)"
+
+
+def _amount_in(obj):
+    """Google gives amounts as {"quantity": x, "unit": "INCHES" | "MILLIMETERS"}."""
+    if not obj or obj.get("quantity") is None:
+        return None
+    q = obj["quantity"]
+    return q / 25.4 if str(obj.get("unit", "")).upper().startswith("MILLI") else q
+
+
+def _deg_f(obj):
+    if not obj or obj.get("degrees") is None:
+        return None
+    d = obj["degrees"]
+    return round(d * 9 / 5 + 32) if str(obj.get("unit", "")).upper() == "CELSIUS" else round(d)
+
+
+def _fetch_google(today):
+    key = os.environ.get("GOOGLE_WEATHER_API_KEY")
+    if not key:
+        return None
+    r = requests.get("https://weather.googleapis.com/v1/forecast/days:lookup", params={
+        "key": key, "location.latitude": config.LAT, "location.longitude": config.LON,
+        "days": 3, "pageSize": 3, "unitsSystem": "IMPERIAL"}, timeout=30)
+    if r.status_code != 200:
+        print(f"Google weather: {r.status_code} {r.text[:200]}")
+        return None
+    days = []
+    for fd in r.json().get("forecastDays", []):
+        dd = fd.get("displayDate", {})
+        if not dd:
+            continue
+        snow = None
+        for part in ("daytimeForecast", "nighttimeForecast"):  # 7am to 7am the next day
+            amt = _amount_in(((fd.get(part) or {}).get("precipitation") or {}).get("snowQpf"))
+            if amt is not None:
+                snow = (snow or 0) + amt
+        days.append({"date": date(dd["year"], dd["month"], dd["day"]).isoformat(),
+                     "high": _deg_f(fd.get("maxTemperature")),
+                     "low": _deg_f(fd.get("minTemperature")),
+                     "snow_in": None if snow is None else round(snow, 1)})
+    # line the days up with today, tomorrow, the day after
+    by_date = {d["date"]: d for d in days}
+    out = [by_date.get((today + timedelta(days=i)).isoformat()) for i in range(3)]
+    return out if all(out) else (days[:3] if len(days) >= 3 else None)
+
+
 def gather(data, today):
     forecasts = {NWS: _nws_days(data, today)}
     for name, ids in MODELS.items():
         days = _fetch_model(ids, today)
         if days:
             forecasts[name] = days
+    try:
+        g = _fetch_google(today)
+        if g:
+            forecasts[GOOGLE] = g
+    except Exception as e:
+        print(f"Google weather unavailable ({e}).")
     return forecasts
 
 
