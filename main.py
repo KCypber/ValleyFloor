@@ -57,8 +57,13 @@ def main():
         from video import make_video
         os.makedirs(config.SITE_DIR, exist_ok=True)
         video_file = f"forecast-{today.isoformat()}.mp4"
-        _, video_url = make_video(script, os.path.join(config.SITE_DIR, video_file))
-        print(f"Video saved: {video_file}")
+        try:
+            _, video_url = make_video(script, os.path.join(config.SITE_DIR, video_file))
+            print(f"Video saved: {video_file}")
+        except Exception as e:
+            # Never let a video problem take the whole site down: publish the written one.
+            print(f"Video skipped ({e}). Publishing the written Floorcast instead.")
+            video_file = None
 
     webpage.add_forecast(today, script, video_file, data, recs, items, predicted,
                          video_url=video_url)
