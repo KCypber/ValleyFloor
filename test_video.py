@@ -1,15 +1,58 @@
-"""One-off: make a ~15-second test clip of the presenter on each engine, to compare
-look and cost. Saves test-videos/<engine>.mp4."""
+"""One-off: find the presenter's look ID, then make a ~15-second test clip on each engine
+to compare look and cost. Saves test-videos/<engine>.mp4."""
 
+import json
 import os
 import sys
 
-from video import make_video
+import requests
+
+import config
+from video import API, _headers, make_video
 
 SCRIPT = ("Good afternoon, Trout Lake. This is a quick test of your Floorcast. "
           "Snow's easing this evening, with another inch or two possible on the valley floor "
           "tonight. That's the weather from the valley floor. Have a good one, neighbours.")
 
+
+def find_looks(needle_id, name="chester"):
+    """Search the avatar looks for ones belonging to the given avatar ID or name."""
+    hits, token = [], None
+    for _ in range(40):
+        params = {"limit": 100}
+        if token:
+            params["token"] = token
+            params["cursor"] = token
+        r = requests.get(f"{API}/v3/avatars/looks", headers=_headers(), params=params, timeout=30)
+        if r.status_code != 200:
+            print("looks:", r.status_code, r.text[:300])
+            break
+        j = r.json()
+        d = j.get("data", j)
+        items = d if isinstance(d, list) else (d.get("looks") or d.get("items") or d.get("data") or [])
+        for it in items:
+            blob = json.dumps(it).lower()
+            if needle_id in blob or name in blob:
+                hits.append(it)
+        token = (j.get("next_token") or j.get("next_cursor") or
+                 (d.get("next_token") if isinstance(d, dict) else None) or
+                 (d.get("next_cursor") if isinstance(d, dict) else None))
+        if not token or not items:
+            break
+    return hits
+
+
+looks = find_looks(config.HEYGEN_AVATAR_ID)
+print(f"Found {len(looks)} matching looks:")
+for lk in looks[:12]:
+    print("  ", json.dumps({k: lk.get(k) for k in ("id", "name", "avatar_type", "group_id",
+                                                   "avatar_id", "supported_api_engines")}))
+if not looks:
+    sys.exit("No look found for the presenter.")
+
+look_id = looks[0]["id"]
+config.HEYGEN_AVATAR_ID = look_id
+print("Using look", look_id)
 os.makedirs("test-videos", exist_ok=True)
 for engine in sys.argv[1:] or ["avatar_iv", "avatar_iii"]:
     try:
