@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-20",
+    "script": "Good morning, Trout Lake! Here's your Floorcast for Sunday, December twentieth.\n\nFirst, the important bit. A Winter Storm Warning from the National Weather Service in Pendleton runs until four this afternoon. Please follow their warnings and updates.\n\nToday brings freezing fog, with rain and snow turning mostly to snow. It's about twenty-nine right now, with a high near thirty-two. The snow level sits around one thousand to two thousand feet, so we're right on the line, and about fourteen inches could pile up in town. Mount Adams will be hiding behind the curtain, and the road to Glenwood will likely be snowy. I'll leave the travel decisions to you.\n\nTonight, three to seven more inches, a low of twenty-four, and northwest gusts up to thirty-seven.\n\nAir and smoke: an inversion is likely today, so smoke will sit in the valley. Our air quality index is thirty, Good. If you're lighting the stove, burn smarter: small, hot fires with dry wood, and hold off on yard or slash piles. Monday is a better day, with the best window from ten to four. Tuesday's is one to four.\n\nMonday, snow again, around four inches in town, with the snow level dropping to about five hundred to one thousand feet. High thirty-two. Tuesday looks mostly sunny, with a high of thirty-three.\n\nOn this day, the record high is fifty, back in 1965. The record low is minus six, in 1984. Today's looking mild by comparison!\n\nThat's the weather from the valley floor. Have a good one, neighbours.",
+    "headline": "Overnight: 27\u00b0F",
+    "alerts": [
+      "Winter Storm Warning"
+    ],
+    "predicted": {
+      "high": 32,
+      "low": 27,
+      "snow_in": 14.5
+    }
+  },
+  {
     "date": "2026-12-19",
     "script": "Here's your Floorcast for Sunday, December twentieth.\n\nA Winter Storm Warning is in effect until four this afternoon. Please follow the National Weather Service warnings and updates.\n\nToday is a snow day. It's cloudy with patchy freezing fog, and it's thirty-one in town right now. We'll reach about thirty-two, then slip to thirty. Snow is falling right down to the valley floor, with ten to sixteen inches possible. Expect snow on the road to Glenwood, and Mount Adams will be hiding. Whether to head out is your call.\n\nTonight brings three to five more inches, a low of twenty-four, and northwest gusts up to thirty-seven.\n\nMonday: one to three inches, a high of thirty-two, and gusts around thirty. Monday night is mostly quiet, with a low of twenty-two. Tuesday looks mostly sunny, thirty-three, with just a slight chance of snow after ten.\n\nAir and smoke: an inversion is likely today, so smoke will sit in the valley. If you're lighting the stove, burn smarter with small, hot fires and dry wood, and hold off on yard or slash piles. Monday mixes only so-so, with the best window from ten to four. Air quality today is thirty-six, which is good.\n\nUp high, Potato Hill has twenty-seven inches of snow, four of it new, at seventy-three percent of normal. Surprise Lakes has seven inches, at forty-nine percent of normal. This storm will help.\n\nThat's the weather from the valley floor. Have a good one, neighbours.",
     "headline": "Tonight: 27\u00b0F",
