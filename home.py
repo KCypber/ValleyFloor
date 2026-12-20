@@ -93,14 +93,14 @@ th,td{padding:6px;border-bottom:1px solid #e5e8e8;text-align:left} th{background
      "mtn  mtn  sat  air"
      "mtn  mtn  sat  score"
      "rec  rec  why  why"
-     "note note note note"
+     "models models note note"
      "more more more more"}
  .w-hero{grid-area:hero} .w-air{grid-area:air} .w-mtn{grid-area:mtn} .w-sat{grid-area:sat}
  .w-score{grid-area:score} .w-rec{grid-area:rec} .w-why{grid-area:why} .w-note{grid-area:note}
- .w-more{grid-area:more}
+ .w-more{grid-area:more} .w-models{grid-area:models}
  .collage.nosat{grid-template-areas:
      "hero hero hero air" "mtn mtn mtn air" "mtn mtn mtn score" "rec rec why why"
-     "note note note note" "more more more more"}
+     "models models note note" "more more more more"}
  .collage.nosat .w-sat{display:none}
  .collage video{aspect-ratio:16/9;object-fit:cover}
  .collage .castext{max-height:none;font-size:1.05rem}
@@ -323,6 +323,36 @@ def _why():
 </div></div>"""
 
 
+def _models(m):
+    if not m or len(m.get("tomorrow", [])) < 2:
+        return ""
+    sp = m["spread"]
+    if m["agree"]:
+        head = '<span class="chip">✅ Models agree on tomorrow</span>'
+    else:
+        bits = []
+        if sp.get("snow_in") and sp["snow_in"][1] - sp["snow_in"][0] > 2:
+            bits.append(f'snow {sp["snow_in"][0]:.0f}–{sp["snow_in"][1]:.0f}"')
+        if sp.get("high") and sp["high"][1] - sp["high"][0] > 4:
+            bits.append(f'highs {sp["high"][0]}–{sp["high"][1]}°')
+        head = f'<span class="chip">🤔 Models disagree: {esc(", ".join(bits))}</span>'
+    board = {b["model"]: b for b in m.get("leaderboard", [])}
+    rows = ""
+    for t in m["tomorrow"]:
+        b = board.get(t["model"])
+        miss = f'±{b["temp_miss"]}°' if b else "–"
+        hi = "–" if t["high"] is None else f'{t["high"]}°'
+        lo = "–" if t["low"] is None else f'{t["low"]}°'
+        sn = "–" if t["snow_in"] is None else f'{t["snow_in"]:.0f}"'
+        rows += (f'<tr><td>{esc(t["model"])}</td><td>{hi} / {lo}</td><td>{sn}</td>'
+                 f'<td>{miss}</td></tr>')
+    note = ("Each model's day-ahead forecast is checked against what was measured in town. "
+            "The last column is its average miss so far; the best one for the valley rises to the top.")
+    return f"""<div class="card"><h2>Tomorrow by model</h2>{head}
+<table style="margin-top:10px"><tr><th>Model</th><th>High / low</th><th>Snow</th><th>Avg miss</th></tr>{rows}</table>
+<p class="note">{note}</p></div>"""
+
+
 def _detail(data, items, all_time_html, snotel_table):
     script = esc(items[0]["script"]).replace("\n", "<br>") if items else ""
     periods = "".join(f'<tr><td><b>{esc(p["name"])}</b></td><td>{esc(p["detail"])}</td></tr>'
@@ -345,7 +375,8 @@ def render(data, day, items, video_file, all_time_html="", snotel_table=""):
     # Order here is the phone order (stacked); the collage on wide screens is set in CSS.
     windows = [("hero", _hero(data, day, video_file, script)), ("mtn", _mountain(data)),
                ("air", _air(data)), ("sat", _satellite()),
-               ("score", _score(data.get("yesterday_check"))), ("rec", _records_bar(data)),
+               ("score", _score(data.get("yesterday_check"))), ("models", _models(data.get("models"))),
+               ("rec", _records_bar(data)),
                ("why", _why()), ("note", terms.notice()),
                ("more", _detail(data, items, all_time_html, snotel_table))]
     body = "".join(f'<section class="w-{name}">{html}</section>' for name, html in windows if html)

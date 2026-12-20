@@ -17,11 +17,15 @@ presenter ("Skye") delivering a daily "Floorcast". Domain to use: troutlakeweath
 - "How'd we do?" scorecard: yesterday's forecast vs what was measured (logged every day)
 - Terms of use and an always-visible safety notice
 
+- PurpleAir: measured AQI from the sensors nearest Trout Lake (EPA wood-smoke correction),
+  model AQI as backup and for the 3-day outlook
+- Forecast models compared every day (NWS, European ECMWF, American GFS, Canadian GEM,
+  high-res HRRR), logged to docs/model_log.json and scored against the ranger station's
+  measurements; "Tomorrow by model" card with an average-miss ranking
+
 ## Next
-1. **PurpleAir** (tomorrow): real AQI from the sensors nearest Trout Lake, with the EPA
-   wood-smoke correction. Kevin to create a free PurpleAir developer account and a "read"
-   key; add it as the repository secret `PURPLEAIR_API_KEY`. Keep the modelled AQI as the
-   backup and for the 3-day outlook.
+1. **Google's model** (WeatherNext via the Google Maps Weather API): needs a Google Cloud
+   key; add as a sixth model in models.py.
 2. **Valley correction** (after a few weeks of logged forecasts vs actuals): post-process
    the forecast with local data, e.g. "lows run 4° too warm on clear, calm nights".
    Keeps learning through the seasons.

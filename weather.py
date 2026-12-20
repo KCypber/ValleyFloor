@@ -33,6 +33,7 @@ def nws_forecast():
         "periods": [{
             "name": p["name"],
             "is_daytime": p["isDaytime"],
+            "start": p.get("startTime"),
             "short": p.get("shortForecast"),
             "temp": p["temperature"],
             "unit": p["temperatureUnit"],

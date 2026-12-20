@@ -47,6 +47,10 @@ Rules:
   ("rain in town, snow above about 3,500 feet") and how much snow is expected in town.
   In winter, add a quick line on the mountain snowpack from the SNOTEL sites (depth,
   new snow, and how it compares with normal). Round elevations to the nearest 500 ft.
+- "models" has tomorrow's numbers from several forecast models. If "agree" is false, say
+  in one line that the models disagree and give the range (e.g. "anywhere from two to nine
+  inches"), so people know it's a tough call. If they agree, you can say confidence is high.
+  Don't list every model.
 - If "yesterday_check" has results, include one quick, good-humoured line on how
   yesterday's forecast did ("I said thirty-eight, we hit forty-one"). Own the misses.
 - If "on_this_day" is present, close with one short "on this day" note: the record high or

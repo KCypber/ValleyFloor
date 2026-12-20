@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 import config
 import records
 import scorecard
+import models
 import webpage
 import weather
 from script_writer import write_script
@@ -39,6 +40,10 @@ def main():
     items = webpage.load_items()
     data["yesterday_check"] = scorecard.check(items, today)
     predicted = scorecard.prediction(data, today)
+    try:
+        data["models"] = models.run(data, today, items)
+    except Exception as e:
+        print(f"Model comparison skipped ({e}).")
 
     script = write_script(data)
     print("\n--- SCRIPT ---\n" + script + "\n--------------\n")
