@@ -22,7 +22,6 @@ def find_looks(needle_id, name="chester"):
         params = {"limit": 50}
         if token:
             params["token"] = token
-            params["cursor"] = token
         r = requests.get(f"{API}/v3/avatars/looks", headers=_headers(), params=params, timeout=30)
         if r.status_code != 200:
             print("looks:", r.status_code, r.text[:300])
@@ -30,6 +29,9 @@ def find_looks(needle_id, name="chester"):
         j = r.json()
         d = j.get("data", j)
         items = d if isinstance(d, list) else (d.get("looks") or d.get("items") or d.get("data") or [])
+        if items and not hits and _ == 0:
+            print("sample look:", json.dumps(items[0])[:400])
+        print(f"page {_}: {len(items)} looks, keys {list(j.keys())}")
         for it in items:
             blob = json.dumps(it).lower()
             if needle_id in blob or name in blob:
