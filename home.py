@@ -27,6 +27,11 @@ body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#eef2f5;
 .temp{font-size:72px;font-weight:800;line-height:1}
 .temp small{font-size:28px;font-weight:600;opacity:.75}
 .cond{font-size:1.25rem;font-weight:600;margin-top:6px}
+.hl{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
+.nowtemp{margin-left:auto;text-align:center;background:#ffffff26;border-radius:16px;padding:10px 16px;
+         display:flex;flex-direction:column;align-items:center;min-width:96px}
+.nowtemp .big{font-size:48px;font-weight:800;line-height:1.05}
+.nowtemp .lbl{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
 .day{opacity:.8}
 .alertbar{background:#c0392b;border-radius:10px;padding:8px 12px;margin-top:12px;font-weight:700}
 video{width:100%;border-radius:14px;margin-top:14px;background:#000;display:block}
@@ -89,7 +94,8 @@ th,td{padding:6px;border-bottom:1px solid #e5e8e8;text-align:left} th{background
 .why .big{font-size:34px} .why b{display:block;margin:4px 0} .why small{color:#5d6d7e}
 @media(max-width:520px){.why{grid-template-columns:1fr}.why div{display:grid;grid-template-columns:44px 1fr;
  text-align:left;align-items:center;column-gap:8px}.why .big{grid-row:span 2;font-size:30px}.why b{margin:0}}
-@media(max-width:520px){.icon,.temp{font-size:54px}.tile .big{font-size:30px}}
+@media(max-width:520px){.nowtemp{min-width:78px;padding:8px 10px}.nowtemp .big{font-size:36px}
+ .icon,.temp{font-size:54px}.tile .big{font-size:30px}}
 .castext{background:#ffffff14;border-radius:14px;padding:12px 14px;margin-top:8px;line-height:1.55;
          max-height:320px;overflow:auto}
 
@@ -120,7 +126,7 @@ th,td{padding:6px;border-bottom:1px solid #e5e8e8;text-align:left} th{background
  .collage>section>.card,.collage>section>.hero,.collage>section>.safety{margin:0;flex:1}
  .collage .hero{border-radius:22px;padding:26px 28px}
  .collage .icon,.collage .temp{font-size:96px} .collage .temp small{font-size:36px}
- .collage .cond{font-size:1.5rem}
+ .collage .cond{font-size:1.5rem} .collage .nowtemp .big{font-size:64px}
  .collage .why{grid-template-columns:repeat(3,1fr)}
  .collage .w-hero .hero{display:flex;flex-direction:column}
  .collage .tiles{grid-template-columns:repeat(3,1fr)}
@@ -170,11 +176,17 @@ def _hero(data, day, video_file, script="", items=None):
              (f'<div class="cast">Today\'s Floorcast</div><div class="castext">'
               f'{esc(script).replace(chr(10), "<br>")}</div>' if script else ""))
     low_html = f" <small>/ {low}°</small>" if low is not None else ""
+    now_t = data["forecast"].get("temp_now")
+    now_html = (f'<div class="nowtemp" id="nowbox"><span class="lbl">Right now</span>'
+                f'<span class="big" id="nowtemp">{now_t}°</span>'
+                f'<span class="lbl" id="nowtime">this morning</span></div>'
+                if now_t is not None else "")
     return f"""<div class="hero">
  <div class="brand"><b>{esc(config.SITE_NAME.upper())}</b><span><a href="about.html">About</a> · <a href="records.html">Records →</a></span></div>
  <div class="day">{day:%A, %B %-d} · {esc(config.TOWN)}</div>
  <div class="now"><div class="icon">{_icon(short + ' ' + p.get('detail', ''))}</div>
-  <div><div class="temp">{p["temp"]}°{low_html}</div><div class="cond">{esc(short)}</div></div></div>
+  <div><div class="hl">Today's high / low</div><div class="temp">{p["temp"]}°{low_html}</div>
+  <div class="cond">{esc(short)}</div></div>{now_html}</div>
  {alerts}{video}
 </div>"""
 
@@ -470,4 +482,10 @@ def render(data, day, items, video_file, all_time_html="", snotel_table=""):
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(config.SITE_NAME)} · {esc(config.TOWN)} weather</title><style>{CSS}</style></head>
-<body><div class="wrap collage">{body}</div></body></html>"""
+<body><div class="wrap collage">{body}</div><script>
+fetch("now.json?"+Date.now()).then(r=>r.json()).then(d=>{{
+ const age=(Date.now()-new Date(d.time))/60000; if(!(age<120))return;
+ document.getElementById("nowtemp").textContent=d.temp+"°";
+ document.getElementById("nowtime").textContent=new Date(d.time).toLocaleTimeString([],{{hour:"numeric",minute:"2-digit"}});
+}}).catch(()=>{{}});
+</script></body></html>"""
