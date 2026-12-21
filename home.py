@@ -237,7 +237,7 @@ def _hero(data, day, video_file, script="", items=None):
     now_t = data["forecast"].get("temp_now")
     now_t = "–" if now_t is None else now_t
     return f"""<div class="hero">
- <div class="brand"><b>{esc(config.SITE_NAME.upper())}</b><span><a href="about.html">About</a> · <a href="records.html">Records →</a></span></div>
+ <div class="brand"><b>{esc(config.SITE_NAME.upper())}</b><span><a href="about.html">About</a></span></div>
  <div class="day">{day:%A, %B %-d} · {esc(config.TOWN)}</div>
  <div class="now">
   <div class="panel">
@@ -511,8 +511,8 @@ def _models(m):
     best_html = (f'<p class="note">Closest to reality so far: <b>{esc(best[0]["model"])}</b>.</p>'
                  if best else "")
     return f"""<div class="card"><h2>Forecast confidence</h2>{head}
-<p class="note">Six forecast models compared for tomorrow. Full side-by-side under
-"More detail".</p>{best_html}</div>"""
+<p class="note">Six forecast models compared for tomorrow.</p>{best_html}
+<p class="note"><a href="#more" class="openmore">See all six side by side →</a></p></div>"""
 
 
 def _detail(data, items, all_time_html, snotel_table):
@@ -522,7 +522,7 @@ def _detail(data, items, all_time_html, snotel_table):
     past = "".join(f'<tr><td>{date.fromisoformat(i["date"]):%a %b %-d}</td>'
                    f'<td>{esc(i["headline"])}</td></tr>'
                    for i in items[1:config.SHOW_RECENT + 1])
-    return f"""<details><summary>More detail</summary>
+    return f"""<details id="more"><summary>More detail</summary>
 <div class="card"><h2>Today's Floorcast, written out</h2><p>{script}</p></div>
 <div class="card"><h2>Forecast</h2><table>{periods}</table></div>
 {(data.get("models") or {}).get("_table", "")}{snotel_table}{all_time_html}
@@ -605,6 +605,10 @@ fetch("https://api.weather.gov/alerts/active?point=45.9993,-121.5281").then(r=>r
  box.innerHTML=(j.features||[]).map(function(f){{var e=f.properties.event.replace(/[<>&]/g,"");
   return '<a class="alertbar" href="alerts.html">⚠ '+e+'<span class="more">Read the full warning →</span></a>';}}).join("");
 }}).catch(()=>{{}});
+// "See all six" opens More detail and scrolls to it (also works for a #more link).
+function openMore(){{var d=document.getElementById("more");if(d){{d.open=true;d.scrollIntoView({{behavior:"smooth"}});}}}}
+document.querySelectorAll(".openmore").forEach(function(a){{a.addEventListener("click",function(e){{e.preventDefault();openMore();history.replaceState(null,"","#more");}});}});
+if(location.hash==="#more")openMore();
 // Keep it fresh if the page is left open.
 setInterval(function(){{location.reload();}},30*60*1000);
 </script></body></html>"""
