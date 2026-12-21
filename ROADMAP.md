@@ -47,3 +47,10 @@ presenter ("Skye") delivering a daily "Floorcast". Domain to use: troutlakeweath
   forecasters' discussion in Skye's script
 - Wind in town vs up on the mountain; satellite fog product for inversions
 - Permits sold at Trout Lake Grocery line on the Sno-Parks strip
+
+## Pinned for later
+- **"How we stack up" comparison.** Score our forecast against the other services by name
+  (Weather Service, Google, etc.). Wait until the valley correction is running and there is about
+  a month of scores. Only publish it if we are winning; otherwise keep tuning.
+- **Install as an app (PWA).** Add app icons, a manifest file and an offline service worker so
+  people can add The Valley Floor to their home screen.
