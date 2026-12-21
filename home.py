@@ -244,6 +244,7 @@ def _hero(data, day, video_file, script="", items=None):
    <div class="plbl">{hi_lo_label}</div>
    <div class="pbig">{p["temp"]}°{low_html}</div>
    <div class="prow"><span class="picon">{_icon(short + ' ' + p.get('detail', ''))}</span>{esc(short)}</div>
+   <div class="nowx" id="snowsoon"></div>
   </div>
   <div class="panel" id="nowbox">
    <div class="plbl">Right now <span id="nowtime"></span></div>
@@ -618,6 +619,21 @@ fetch("https://api.weather.gov/alerts/active?point=45.9993,-121.5281").then(r=>r
 function openMore(){{var d=document.getElementById("more");if(d){{d.open=true;d.scrollIntoView({{behavior:"smooth"}});}}}}
 document.querySelectorAll(".openmore").forEach(function(a){{a.addEventListener("click",function(e){{e.preventDefault();openMore();history.replaceState(null,"","#more");}});}});
 if(location.hash==="#more")openMore();
+// Snow coming? Check the 15-minute forecast for the next 3 hours.
+fetch("https://api.open-meteo.com/v1/forecast?latitude=45.9993&longitude=-121.5281&minutely_15=snowfall&forecast_minutely_15=13&timezone=UTC")
+ .then(r=>r.json()).then(function(j){{
+  var m=j.minutely_15, now=Date.now(), first=null, total=0;
+  for(var i=0;i<m.time.length;i++){{
+   var t=new Date(m.time[i]+"Z").getTime(), sn=m.snowfall[i]||0;
+   if(t+15*60000<now)continue; total+=sn; if(first===null&&sn>=0.05)first=t;}}
+  if(first===null)return;
+  var mins=Math.max(0,Math.round((first-now)/60000/15)*15), inch=total/2.54, txt;
+  if(mins<=15)txt="Snowing now";
+  else if(mins<60)txt="Snow starting in ~"+mins+" min";
+  else txt="Snow starting in ~"+(Math.round(mins/30)/2)+" hr";
+  if(inch>=0.5)txt+=' <i>~'+Math.round(inch)+'" by '+new Date(now+3*3600000).toLocaleTimeString([],{{hour:"numeric"}})+'</i>';
+  document.getElementById("snowsoon").innerHTML="<span>❄️ "+txt+"</span>";
+ }}).catch(()=>{{}});
 // Keep it fresh if the page is left open.
 setInterval(function(){{location.reload();}},30*60*1000);
 </script></body></html>"""

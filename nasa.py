@@ -101,11 +101,13 @@ def midday_cloud(today, days_back=4):
 def main(today=None):
     today = today or date.today()
     s, w, n, e, h = _box()
-    try:
-        cloud = midday_cloud(today)
-    except Exception as ex:
-        print(f"Cloud check failed ({ex}); keeping the picture hidden.")
-        cloud = {}
+    cloud = {}
+    for attempt in range(3):
+        try:
+            cloud = midday_cloud(today)
+            break
+        except Exception as ex:
+            print(f"Cloud check try {attempt + 1} failed ({ex}).")
     clear_days = [today - timedelta(days=b) for b in range(0, 4)
                   if cloud.get((today - timedelta(days=b)).isoformat(), 100) <= CLEAR_MAX]
     print("Midday cloud cover:", {d: round(c) for d, c in sorted(cloud.items())})
