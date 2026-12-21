@@ -1,5 +1,64 @@
 [
   {
+    "date": "2026-12-21",
+    "script": "Here's your Floorcast for Monday, December twenty-first. Good morning, valley!\n\nFirst, a Winter Storm Warning from the National Weather Service in Pendleton, covering the slopes of the Eastern Washington Cascades until ten this morning. Expect heavy snow and low visibility. Please follow the National Weather Service warnings and think hard about any travel, including the road to Glenwood.\n\nIt's twenty-four degrees right now. Today stays snowy, with a high near thirty-two, sliding to twenty-nine this afternoon. We could see two to four inches in town. The snow level sits below the valley, so it's all snow here. Tonight, a little snow early, then clearing, with a low around twenty-two.\n\nTomorrow looks mostly sunny, with a high of thirty-four, a low of twenty-three and no snow. The models agree, so confidence is high. Mount Adams should show off.\n\nSnow returns late Wednesday. Thursday, Christmas Eve, brings three to five more inches, then a rain and snow mix on Christmas Day.\n\nAir: mixing is so-so today. Tomorrow and Wednesday, an inversion is likely, which means trapped smoke. Air quality right now is five, Good.\n\nUp the mountain, Potato Hill has fifty-one inches, eighteen of it new in the last day, at ninety-three percent of normal. Surprise Lakes has seven inches, seventy-two percent of normal.\n\nOn this day, the record high was fifty-four in 1933, and the record low was minus five in 1990.\n\nThat's the weather from the valley floor. Have a good one, neighbours.",
+    "headline": "Overnight: 23\u00b0F",
+    "alerts": [
+      "Winter Storm Warning"
+    ],
+    "predicted": {
+      "high": 32,
+      "low": 23,
+      "snow_in": 3.3
+    },
+    "video_url": null,
+    "audio": "floorcast.mp3",
+    "cues": [
+      {
+        "says": "Winter Storm Warning",
+        "icon": "\u26a0\ufe0f",
+        "label": "Warning",
+        "value": "Until 10 AM"
+      },
+      {
+        "says": "twenty-four degrees right now",
+        "icon": "\ud83c\udf21\ufe0f",
+        "label": "Right now",
+        "value": "24\u00b0"
+      },
+      {
+        "says": "high near thirty-two",
+        "icon": "\u2744\ufe0f",
+        "label": "Today's high",
+        "value": "32\u00b0 \u00b7 Snow"
+      },
+      {
+        "says": "two to four inches in town",
+        "icon": "\ud83c\udf28\ufe0f",
+        "label": "Town snow",
+        "value": "2\u20134\" snow"
+      },
+      {
+        "says": "low around twenty-two",
+        "icon": "\ud83c\udf19",
+        "label": "Tonight's low",
+        "value": "22\u00b0"
+      },
+      {
+        "says": "Tomorrow looks mostly sunny",
+        "icon": "\u2600\ufe0f",
+        "label": "Tomorrow",
+        "value": "34\u00b0 / 23\u00b0 \u00b7 Sunny"
+      },
+      {
+        "says": "record high was fifty-four",
+        "icon": "\ud83c\udfc6",
+        "label": "Record high",
+        "value": "54\u00b0 (1933)"
+      }
+    ]
+  },
+  {
     "date": "2026-12-20",
     "script": "Good morning, valley! Here's your Floorcast for Monday, December twenty-first.\n\nA Winter Storm Warning is in effect until ten this morning for the Cascades slopes, with heavy snow and very low visibility. Please follow the National Weather Service warnings, and expect a snowy road to Glenwood.\n\nIt's twenty-seven degrees right now. Today stays snowy, with a high near thirty-two, easing to about twenty-nine this afternoon. Snow is falling all the way down to the valley floor, with two to four inches possible in town, so the fields will be wearing white instead of frost. The models disagree on the total, anywhere from under one inch to nearly six, so it's a tough call. Tonight clears out, with a low around twenty-two.\n\nTomorrow is mostly sunny, with a high of thirty-four, a low of twenty-three, and no snow. Mount Adams should show off. Snow returns Wednesday night and Thursday, then it's rain and snow for Christmas.\n\nAir mixing is fair today, but an inversion is likely Tuesday, so smoke could sit in the valley. The air quality index is one, which is Good.\n\nUp high, Potato Hill has thirty-three inches of snow, six of it new, at seventy-three percent of normal. Surprise Lakes has seven inches, at fifty-five percent of normal.\n\nOn this day, December twentieth, we hit fifty degrees in 1965 and minus six in 1984.\n\nThat's the weather from the valley floor. Have a good one, neighbours.",
     "headline": "Tonight: 23\u00b0F",
