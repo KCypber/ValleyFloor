@@ -561,7 +561,7 @@ def render(data, day, items, video_file, all_time_html="", snotel_table=""):
   shown=shown.slice(-2);cs.forEach(function(c){{c.classList.toggle("on",shown.indexOf(c)>=0);}});}}
  v.addEventListener("timeupdate",tick);v.addEventListener("seeked",tick);}})();
 </script><script>
-fetch("now.json?"+Date.now()).then(r=>r.json()).then(d=>{{
+function showNow(d){{
  const age=(Date.now()-new Date(d.time))/60000; if(!(age<120))return;
  document.getElementById("nowtemp").textContent=d.temp+"°";
  document.getElementById("nowtime").textContent=new Date(d.time).toLocaleTimeString([],{{hour:"numeric",minute:"2-digit"}});
@@ -571,5 +571,22 @@ fetch("now.json?"+Date.now()).then(r=>r.json()).then(d=>{{
  if(d.pressure_in){{var a={{rising:"↑",falling:"↓",steady:"→"}}[d.trend]||"";
    x+='<span>⏲️ '+d.pressure_in.toFixed(2)+' in <i>'+a+' '+d.trend+'</i></span>';}}
  document.getElementById("nowx").innerHTML=x;
-}}).catch(()=>{{}});
+}}
+function fromSaved(){{fetch("now.json?"+Date.now()).then(r=>r.json()).then(showNow).catch(()=>{{}});}}
+// Fresh reading straight from Open-Meteo when the page opens; the saved copy is the backup.
+(function(){{
+ var ctl=new AbortController(); setTimeout(function(){{ctl.abort();}},8000);
+ fetch("https://api.open-meteo.com/v1/forecast?latitude=45.9993&longitude=-121.5281"+
+  "&current=temperature_2m,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m"+
+  "&hourly=pressure_msl&past_hours=3&forecast_hours=1&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=UTC",
+  {{signal:ctl.signal}}).then(r=>r.json()).then(function(j){{
+  var c=j.current, hp=j.hourly.pressure_msl.filter(v=>v!=null), ch=hp.length?c.pressure_msl-hp[0]:0;
+  showNow({{temp:Math.round(c.temperature_2m),wind:Math.round(c.wind_speed_10m),gust:Math.round(c.wind_gusts_10m),
+   wind_from:"N NE E SE S SW W NW".split(" ")[Math.round(c.wind_direction_10m/45)%8],
+   pressure_in:c.pressure_msl*0.02953,trend:ch>=1?"rising":ch<=-1?"falling":"steady",
+   time:new Date().toISOString()}});
+ }}).catch(fromSaved);
+}})();
+// Keep it fresh if the page is left open.
+setInterval(function(){{location.reload();}},30*60*1000);
 </script></body></html>"""
