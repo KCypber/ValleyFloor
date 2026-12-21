@@ -77,14 +77,15 @@ a.alertbar .more{font-weight:600;font-size:.85rem;opacity:.9;text-decoration:und
 html[data-theme="dark"] body{background:#0f1720;color:#e5ecf2}
 html[data-theme="dark"] .card{background:#18232f;box-shadow:0 2px 8px #0006}
 html[data-theme="dark"] .card h2{color:#9fb3c4}
-html[data-theme="dark"] .chip,.park,.tip,.sc,.why div{background:#223040;color:#e5ecf2}
-html[data-theme="dark"] .note,.aqi small,.aqdays>small,.park small,.fdesc,.tip small,.sc small,.legend span,.why small{color:#9fb3c4}
+html[data-theme="dark"] .chip,html[data-theme="dark"] .park,html[data-theme="dark"] .tip,html[data-theme="dark"] .sc,html[data-theme="dark"] .why div{background:#223040;color:#e5ecf2}
+html[data-theme="dark"] .note,html[data-theme="dark"] .aqi small,html[data-theme="dark"] .aqdays>small,html[data-theme="dark"] .park small,html[data-theme="dark"] .fdesc,html[data-theme="dark"] .tip small,html[data-theme="dark"] .sc small,html[data-theme="dark"] .legend span,html[data-theme="dark"] .why small{color:#9fb3c4}
+html[data-theme="dark"] .aqibig small{color:inherit}
 html[data-theme="dark"] .ftemp small{color:#7f93a5}
 html[data-theme="dark"] .fday{border-bottom-color:#26333f}
-html[data-theme="dark"] .legend b,.mk.today{color:#e5ecf2}
-html[data-theme="dark"] .tick,.mk i{background:#e5ecf2}
+html[data-theme="dark"] .legend b,html[data-theme="dark"] .mk.today{color:#e5ecf2}
+html[data-theme="dark"] .tick,html[data-theme="dark"] .mk i{background:#e5ecf2}
 html[data-theme="dark"] th{background:#223040}
-html[data-theme="dark"] td,th{border-color:#26333f}
+html[data-theme="dark"] td,html[data-theme="dark"] th{border-color:#26333f}
 html[data-theme="dark"] a{color:#7fb8e6}
 html[data-theme="dark"] .hero{background:linear-gradient(160deg,#0b1622,#1a3a52)}
 html[data-theme="dark"] details{color:#e5ecf2}
@@ -92,14 +93,15 @@ html[data-theme="dark"] details{color:#e5ecf2}
 html:not([data-theme="light"]) body{background:#0f1720;color:#e5ecf2}
 html:not([data-theme="light"]) .card{background:#18232f;box-shadow:0 2px 8px #0006}
 html:not([data-theme="light"]) .card h2{color:#9fb3c4}
-html:not([data-theme="light"]) .chip,.park,.tip,.sc,.why div{background:#223040;color:#e5ecf2}
-html:not([data-theme="light"]) .note,.aqi small,.aqdays>small,.park small,.fdesc,.tip small,.sc small,.legend span,.why small{color:#9fb3c4}
+html:not([data-theme="light"]) .chip,html:not([data-theme="light"]) .park,html:not([data-theme="light"]) .tip,html:not([data-theme="light"]) .sc,html:not([data-theme="light"]) .why div{background:#223040;color:#e5ecf2}
+html:not([data-theme="light"]) .note,html:not([data-theme="light"]) .aqi small,html:not([data-theme="light"]) .aqdays>small,html:not([data-theme="light"]) .park small,html:not([data-theme="light"]) .fdesc,html:not([data-theme="light"]) .tip small,html:not([data-theme="light"]) .sc small,html:not([data-theme="light"]) .legend span,html:not([data-theme="light"]) .why small{color:#9fb3c4}
+html:not([data-theme="light"]) .aqibig small{color:inherit}
 html:not([data-theme="light"]) .ftemp small{color:#7f93a5}
 html:not([data-theme="light"]) .fday{border-bottom-color:#26333f}
-html:not([data-theme="light"]) .legend b,.mk.today{color:#e5ecf2}
-html:not([data-theme="light"]) .tick,.mk i{background:#e5ecf2}
+html:not([data-theme="light"]) .legend b,html:not([data-theme="light"]) .mk.today{color:#e5ecf2}
+html:not([data-theme="light"]) .tick,html:not([data-theme="light"]) .mk i{background:#e5ecf2}
 html:not([data-theme="light"]) th{background:#223040}
-html:not([data-theme="light"]) td,th{border-color:#26333f}
+html:not([data-theme="light"]) td,html:not([data-theme="light"]) th{border-color:#26333f}
 html:not([data-theme="light"]) a{color:#7fb8e6}
 html:not([data-theme="light"]) .hero{background:linear-gradient(160deg,#0b1622,#1a3a52)}
 html:not([data-theme="light"]) details{color:#e5ecf2}
