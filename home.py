@@ -313,13 +313,22 @@ def _satellite():
     return f"""<div class="card"><h2>From space · last 3 hours</h2>
 <a href="{loop}"><img class="sat" id="sat" src="sat-loop.webp" loading="lazy"
  alt="Satellite loop of the last few hours over Mount Adams and the Columbia River Gorge"></a>
-<div id="nasa" style="margin-top:12px"><img class="sat" src="space-snow.jpg" loading="lazy"
- style="aspect-ratio:auto" alt="Latest NASA satellite picture of Mount Adams and Trout Lake"
- onerror="document.getElementById('nasa').style.display='none'">
-<p class="note">Sharper picture from NASA, taken once a day. On a clear day you can see the
-snow line on Adams. Cloudy days just show the tops of the clouds.</p></div>
+<div id="nasa" hidden style="margin-top:12px"><img class="sat" id="nasaimg" loading="lazy"
+ style="aspect-ratio:auto" alt="Latest clear-day NASA satellite picture of Mount Adams and Trout Lake">
+<p class="note" id="nasanote">Sharper picture from NASA on the last clear day. You can see the
+snow line on Adams.</p></div>
 <p class="note">Infrared satellite, updated every 20 minutes. Orange dot is Trout Lake.
 Bright, colourful clouds are storms. <a href="{loop}">Wider view →</a></p>
+<script>
+// The NASA picture only shows when it was clear enough to see the ground.
+fetch("space-snow.json?"+Date.now()).then(r=>r.json()).then(function(j){{
+ if(!j.clear)return; var n=document.getElementById("nasa"),im=document.getElementById("nasaimg");
+ im.onload=function(){{n.hidden=false;}}; im.src="space-snow.jpg?"+Date.now();
+ var d=new Date(j.date+"T12:00");
+ document.getElementById("nasanote").textContent="Sharper picture from NASA on the last clear day ("+
+  d.toLocaleDateString([],{{weekday:"long",month:"short",day:"numeric"}})+"). You can see the snow line on Adams.";
+}}).catch(function(){{}});
+</script>
 <script>(function(){{var i=document.getElementById('sat');if(!i)return;var t=Date.now();
 i.src='sat-loop.webp?t='+t;i.onerror=function(){{
  if(!i.dataset.f){{i.dataset.f=1;i.src='{still}?t='+t;return;}}

@@ -80,11 +80,40 @@ def mark(img, s, w, n, e, h, caption):
     return img
 
 
+CLEAR_MAX = 40      # % midday cloud cover: above this the picture is mostly white cloud tops
+
+
+def midday_cloud(today, days_back=4):
+    """Average cloud cover over Trout Lake around the satellite passes (10am-2pm), by day."""
+    r = requests.get("https://api.open-meteo.com/v1/forecast", params={
+        "latitude": config.LAT, "longitude": config.LON, "hourly": "cloud_cover",
+        "past_days": days_back, "forecast_days": 1, "timezone": "America/Los_Angeles"},
+        timeout=45)
+    r.raise_for_status()
+    hrs = r.json()["hourly"]
+    by_day = {}
+    for t, c in zip(hrs["time"], hrs["cloud_cover"]):
+        if c is not None and 10 <= int(t[11:13]) <= 14:
+            by_day.setdefault(t[:10], []).append(c)
+    return {d: sum(v) / len(v) for d, v in by_day.items()}
+
+
 def main(today=None):
     today = today or date.today()
     s, w, n, e, h = _box()
-    for back in range(0, 4):                       # newest picture in the last few days
-        day = today - timedelta(days=back)
+    try:
+        cloud = midday_cloud(today)
+    except Exception as ex:
+        print(f"Cloud check failed ({ex}); keeping the picture hidden.")
+        cloud = {}
+    clear_days = [today - timedelta(days=b) for b in range(0, 4)
+                  if cloud.get((today - timedelta(days=b)).isoformat(), 100) <= CLEAR_MAX]
+    print("Midday cloud cover:", {d: round(c) for d, c in sorted(cloud.items())})
+    if not clear_days:
+        json.dump({"clear": False}, open(os.path.join(config.SITE_DIR, "space-snow.json"), "w"))
+        print("No clear day lately: NASA picture hidden.")
+        return
+    for day in clear_days:                          # newest clear day first
         for layer, name in LAYERS:
             try:
                 img = fetch(day, layer, s, w, n, e, h)
@@ -95,11 +124,13 @@ def main(today=None):
                 caption = f"{name} · {day:%b %-d, %Y}"
                 mark(img, s, w, n, e, h, caption).save(
                     os.path.join(config.SITE_DIR, "space-snow.jpg"), quality=88)
-                json.dump({"date": day.isoformat(), "satellite": name},
+                json.dump({"date": day.isoformat(), "satellite": name, "clear": True,
+                           "cloud_pct": round(cloud.get(day.isoformat(), 0))},
                           open(os.path.join(config.SITE_DIR, "space-snow.json"), "w"))
                 print(f"Saved NASA picture: {caption}.")
                 return
-    print("No NASA picture available in the last few days.")
+    json.dump({"clear": False}, open(os.path.join(config.SITE_DIR, "space-snow.json"), "w"))
+    print("No NASA picture for the clear days: hidden.")
 
 
 if __name__ == "__main__":
