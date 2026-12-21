@@ -109,9 +109,19 @@ def _noaa_actual(day):
     return out if any(out[k] is not None for k in ("high", "low", "snow_in")) else None
 
 
+def _neighbour_actual(day):
+    """A neighbour's Davis station (complete days) and his hand-measured snow."""
+    try:
+        import neighbour
+        return neighbour.day_actual(day)
+    except Exception as e:
+        print(f"Neighbour's station has no {day}: {e}")
+        return None
+
+
 def actual(day):
-    """Best measurement for each number: neighbours' stations, then the town station, then NOAA."""
-    sources = [x for x in (_wu_actual(day), _station_actual(day), _noaa_actual(day)) if x]
+    """Best measurement for each number: the neighbour's station and snow log, then the backups."""
+    sources = [x for x in (_neighbour_actual(day), _wu_actual(day), _station_actual(day), _noaa_actual(day)) if x]
     if not sources:
         return None
     out = dict(sources[0])

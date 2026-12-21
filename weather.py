@@ -131,9 +131,18 @@ def drop_overnight(periods, today):
 def gather(today):
     forecast = nws_forecast()
     forecast["periods"] = drop_overnight(forecast["periods"], today)
+    got = None
+    try:
+        import neighbour
+        n = neighbour.latest()
+        if n:
+            got = (n["temp"], n["time"].astimezone(snow.TZ))
+            print("Using the neighbour's station.")
+    except Exception as e:
+        print(f"Neighbour's station unavailable ({e}).")
     try:
         import station
-        got = station.latest()
+        got = got or station.latest()
         if got:
             forecast["temp_now"] = got[0]
             forecast["temp_now_source"] = f"measured in Trout Lake at {got[1]:%-I:%M %p}"

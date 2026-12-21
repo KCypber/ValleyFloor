@@ -39,9 +39,22 @@ def _fetch():
            "pressure_in": round(cur["pressure_msl"] * 0.02953, 2), "trend": trend,
            "feels": round(cur["apparent_temperature"]),
            "time": datetime.now(timezone.utc).isoformat(timespec="minutes")}
-    try:                       # the real thermometer in town beats the model's estimate
+    got = None                 # a real thermometer in town beats the model's estimate
+    try:
+        import neighbour
+        n = neighbour.latest()
+        if n:
+            got = (n["temp"], n["time"])
+            out["station"] = True              # the page prefers this over the backup station
+            if n["pressure_in"]:
+                out["pressure_in"] = n["pressure_in"]
+                out["trend"] = n["trend"] or out["trend"]
+            print("Using the neighbour's station.")
+    except Exception as e:
+        print("Neighbour's station skipped:", e)
+    try:
         import station
-        got = station.latest()
+        got = got or station.latest()
         if got:
             out["temp"], out["temp_time"] = got[0], got[1].isoformat(timespec="minutes")
     except Exception as e:

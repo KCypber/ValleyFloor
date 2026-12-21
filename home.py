@@ -677,28 +677,35 @@ def render(data, day, items, video_file, all_time_html="", snotel_table=""):
   shown=shown.slice(-2);cs.forEach(function(c){{c.classList.toggle("on",shown.indexOf(c)>=0);}});}}
  v.addEventListener("timeupdate",tick);v.addEventListener("seeked",tick);}})();
 </script><script>
+// Temperature: the neighbour's station (rank 3), then CW4887 (rank 2), then the model (rank 1).
+var tempRank=0,lastNow=null,baro=null;
+function showTemp(t,when,rank){{
+ if(rank<tempRank)return; tempRank=rank;
+ document.getElementById("nowtemp").textContent=t+"°";
+ document.getElementById("nowtime").textContent="· "+new Date(when).toLocaleTimeString([],{{hour:"numeric",minute:"2-digit"}});
+}}
 function showNow(d){{
  const age=(Date.now()-new Date(d.time))/60000; if(!(age<120))return;
- if(!window.measured||d.measured){{
- document.getElementById("nowtemp").textContent=d.temp+"°";
- document.getElementById("nowtime").textContent="· "+new Date(d.temp_time||d.time).toLocaleTimeString([],{{hour:"numeric",minute:"2-digit"}});}}
- if(d.measured)return;
- var x="";
+ lastNow=d; showTemp(d.temp,d.temp_time||d.time,1);
+ var x="",b=baro||d;
  if(d.wind!=null){{x+='<span>💨 '+(d.wind<3?"Calm":d.wind_from+" "+d.wind+" mph")+
    (d.gust>=d.wind+8?'<i>gusts '+d.gust+'</i>':"")+'</span>';}}
- if(d.pressure_in){{var a={{rising:"↑",falling:"↓",steady:"→"}}[d.trend]||"";
-   x+='<span>⏲️ '+d.pressure_in.toFixed(2)+' in <i>'+a+' '+d.trend+'</i></span>';}}
+ if(b.pressure_in){{var a={{rising:"↑",falling:"↓",steady:"→"}}[b.trend]||"";
+   x+='<span>⏲️ '+b.pressure_in.toFixed(2)+' in <i>'+a+' '+b.trend+'</i></span>';}}
  document.getElementById("nowx").innerHTML=x;
 }}
-// The real thermometer in Trout Lake (CW4887): newest good reading from the last 75 minutes.
-fetch("https://api.weather.gov/stations/C4887/observations?limit=8").then(r=>r.json()).then(function(j){{
- var ok=(j.features||[]).map(f=>f.properties).filter(function(p){{var t=p.temperature;
-  return t&&t.value!=null&&"VSCG".indexOf(t.qualityControl)>=0&&Date.now()-new Date(p.timestamp)<75*60000;}});
- if(!ok.length)return;
- ok.sort((a,b)=>new Date(b.timestamp)-new Date(a.timestamp));
- window.measured=true;
- showNow({{temp:Math.round(ok[0].temperature.value*9/5+32),time:ok[0].timestamp,measured:true}});
-}}).catch(()=>{{}});
+fetch("now.json?"+Date.now()).then(r=>r.json()).then(function(d){{
+ if(!d.station||!(Date.now()-new Date(d.temp_time)<90*60000))throw 0;
+ showTemp(d.temp,d.temp_time,3); baro=d; if(lastNow)showNow(lastNow);
+}}).catch(function(){{
+ fetch("https://api.weather.gov/stations/C4887/observations?limit=8").then(r=>r.json()).then(function(j){{
+  var ok=(j.features||[]).map(f=>f.properties).filter(function(p){{var t=p.temperature;
+   return t&&t.value!=null&&"VSCG".indexOf(t.qualityControl)>=0&&Date.now()-new Date(p.timestamp)<75*60000;}});
+  if(!ok.length)return;
+  ok.sort((a,b)=>new Date(b.timestamp)-new Date(a.timestamp));
+  showTemp(Math.round(ok[0].temperature.value*9/5+32),ok[0].timestamp,2);
+ }}).catch(()=>{{}});
+}});
 function fromSaved(){{fetch("now.json?"+Date.now()).then(r=>r.json()).then(showNow).catch(()=>{{}});}}
 // Fresh reading straight from Open-Meteo when the page opens; the saved copy is the backup.
 (function(){{

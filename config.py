@@ -135,3 +135,6 @@ GOATCOUNTER_CODE = "troutlakeweather"
 
 # Real thermometer in Trout Lake on the weather service feed (CW4887).
 TOWN_STATION = "C4887"
+
+# Neighbour's station and snow log, used with his permission.
+NEIGHBOUR_URL = "https://deardenweather.com/"

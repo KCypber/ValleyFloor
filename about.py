@@ -96,6 +96,7 @@ page. See the <a href="terms.html">terms of use</a> for the details.</p>
  <li>Forecast models: <a href="https://open-meteo.com">Open-Meteo</a> (ECMWF, GFS, GEM, HRRR) and Google Weather</li>
  <li>Mountain snow sensors: <a href="https://www.nrcs.usda.gov/wps/portal/wcc/home/">USDA SNOTEL</a></li>
  <li>Weather records: <a href="https://www.ncei.noaa.gov">NOAA NCEI</a>, Mount Adams Ranger Station</li>
+ <li>Trout Lake temperature, barometer and measured snow: a neighbour's weather station, used with permission</li>
  <li>Air quality: <a href="https://www2.purpleair.com">PurpleAir</a> sensors (EPA-corrected) and Copernicus CAMS</li>
  <li>Satellite: <a href="https://www.star.nesdis.noaa.gov/GOES/">NOAA GOES-West</a> and <a href="https://worldview.earthdata.nasa.gov">NASA</a></li>
 </ul>
