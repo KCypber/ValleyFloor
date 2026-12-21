@@ -1,12 +1,15 @@
-"""The valley correction: our own overnight lows.
+"""The valley correction: our own low for tonight.
 
-Cold air pools on the valley floor and the big models mostly miss it, running several
-degrees too warm. For each model we look at its last month of forecasts, made the same
-number of days ahead, against the lows measured in town, work out how far off it usually
-is, take that off tonight's forecast, and average the models.
+Cold air pools on the valley floor and most big models miss it, running several degrees too
+warm. Our number is half the National Blend of Models (already tuned to local stations, and
+the best single source here) and half the other models, each nudged by half of how far off it
+has usually been against the lows measured in town over the last month.
 
-"Low" here means the coldest it gets from midnight to 9am. Highs are left to the weather
-service: correcting them didn't help when we tested it.
+Tested on 35 mornings (Nov-Dec 2026), a day ahead: average miss 2.3 degrees, against 3.5 for
+the other models as they come. Full-strength corrections overshot, and two or more nights out
+nothing beat leaving it alone, so later nights and all highs stay with the weather service.
+
+"Low" here means the coldest it gets from midnight to 9am.
 """
 import re
 from datetime import date, datetime, timedelta
@@ -17,11 +20,13 @@ import config
 
 LIVE = "https://api.open-meteo.com/v1/forecast"
 PAST = "https://previous-runs-api.open-meteo.com/v1/forecast"
-MODELS = ["ecmwf_ifs", "gfs_global", "gem_seamless", "ncep_hrrr_conus", "ncep_nbm_conus"]
+NBM = "ncep_nbm_conus"
+MODELS = ["ecmwf_ifs", "gfs_global", "gem_seamless", "ncep_hrrr_conus", NBM]
+STRENGTH = 0.5           # how much of each model's usual error to take off
 NAME = "The Valley Floor (ours)"
 HISTORY_DAYS = 30        # how far back each model's habit is measured
 MIN_HISTORY = 14         # nights needed before a model's correction is trusted
-MIN_MODELS = 3
+MIN_OTHERS = 2           # models needed besides the NBM
 MAX_CHANGE = 12          # further than this from the weather service: something's wrong, use theirs
 
 
@@ -70,17 +75,22 @@ def habit(said, measured, before):
 
 
 def blend(now, past, measured, day, lead, before):
-    """Corrected average for the morning of `day`; None if there isn't enough to go on."""
-    vals = []
+    """Our low for the morning of `day`; None if there isn't enough to go on."""
+    others = []
     for m, lows in now.items():
+        if m == NBM or day not in lows:
+            continue
         b = habit(past.get(m, {}).get(lead, {}), measured, before)
-        if day in lows and b is not None:
-            vals.append(lows[day] - b)
-    return sum(vals) / len(vals) if len(vals) >= MIN_MODELS else None
+        if b is not None:
+            others.append(lows[day] - STRENGTH * b)
+    nbm = now.get(NBM, {}).get(day)
+    if nbm is None or len(others) < MIN_OTHERS:
+        return None
+    return (nbm + sum(others) / len(others)) / 2
 
 
-def lows(today, days=5):
-    """{evening's date: our low for that night}"""
+def lows(today, days=1):
+    """{evening's date: our low for that night}. Tonight only: see the test results above."""
     import neighbour
     measured = neighbour.morning_lows()
     past = past_lows(range(1, days + 1))

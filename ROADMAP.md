@@ -61,3 +61,7 @@ presenter ("Skye") delivering a daily "Floorcast". Domain to use: troutlakeweath
   lows only, and consider adding the NBM.
 - **UW WRF.** Regional high-resolution model suggested by the neighbour. The public pages are maps,
   not numbers; ask the department about point data for Trout Lake.
+- **Stricter test of the low correction (Dec 21).** Using only true overnight lows: the NBM alone
+  missed by 2.2, our gentle blend 2.3, the other models 3.5. The weather service's own forecast
+  can't be tested on past days, so docs/model_log.json ("low_duel") now scores ours against it
+  every night. Revisit after about 30 nights: keep ours only if it wins. Consider the NBM alone.

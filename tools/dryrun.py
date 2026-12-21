@@ -1,21 +1,24 @@
+"""Checks tonight's low and the scoring log with live data. Publishes nothing."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from datetime import timedelta
-import valley, neighbour
-meas=neighbour.morning_lows(); past=valley.past_lows(range(1,6)); N="ncep_nbm_conus"
-for lead in range(1,6):
-    E={}; add=lambda k,v: E.setdefault(k,[]).append(v)
-    for d in sorted(meas):
-        now={m:past[m][lead][d] for m in past if d in past[m].get(lead,{})}
-        before=d-timedelta(days=lead-1)
-        b={m:valley.habit(past[m][lead],meas,before) for m in now}
-        if N not in now or any(v is None for v in b.values()): continue
-        o=meas[d]; rest=[m for m in now if m!=N]; mean=lambda x: sum(x)/len(x)
-        cr=mean([now[m]-b[m] for m in rest]); hr=mean([now[m]-b[m]/2 for m in rest])
-        add("plain rest",mean([now[m] for m in rest])-o); add("NBM",now[N]-o)
-        add("all corrected",mean([now[m]-b[m] for m in now])-o)
-        add("half NBM + half corrected rest",(now[N]+cr)/2-o)
-        add("half NBM + half half-corrected rest",(now[N]+hr)/2-o)
-        add("all half-corrected",mean([now[m]-b[m]/2 for m in now])-o)
-    print("DRY lead",lead,"nights",len(E["NBM"]))
-    for k,e in E.items(): print(f"DRY    {k:38s} miss {sum(map(abs,e))/len(e):.2f} bias {sum(e)/len(e):+.1f} within3 {sum(abs(x)<=3 for x in e)} worst {max(map(abs,e)):.0f}")
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+import valley, neighbour, weather, scorecard, models, webpage
+
+today = datetime.now(ZoneInfo("America/Los_Angeles")).date()
+meas, past = neighbour.morning_lows(), valley.past_lows([1])
+err = []
+for d in sorted(meas):
+    v = valley.blend({m: {d: p[1][d]} for m, p in past.items() if d in p[1]}, past, meas, d, 1, d)
+    if v is not None:
+        err.append(v - meas[d])
+print("DRY nights", len(err), "miss", round(sum(map(abs, err)) / len(err), 2))
+data = weather.gather(today)
+print("DRY nights shown", [(p["name"], p["temp"], p.get("nws_temp")) for p in data["forecast"]["periods"] if not p["is_daytime"]])
+print("DRY tonight:", next(p["detail"] for p in data["forecast"]["periods"] if not p["is_daytime"])[:160])
+log = models.load_log(); log["runs"].pop(today.isoformat(), None); models.save_log(log, today)
+models.run(data, today, webpage.load_items())
+print("DRY log", {k: [x["low"] for x in v] for k, v in models.load_log()["runs"][today.isoformat()].items()})
+import home
+html = home.render(data, today, webpage.load_items(), None)
+print("DRY page note:", "low is our own" in html)

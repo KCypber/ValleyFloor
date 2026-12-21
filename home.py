@@ -511,7 +511,7 @@ def _five(data):
     days = data.get("five_day") or []
     if not days:
         return ""
-    own = ('<p class="note">Overnight lows are our own, corrected with readings from the valley '
+    own = ('<p class="note">Tonight\'s low is our own, adjusted with readings from the valley '
            'floor. The rest comes from the National Weather Service.</p>'
            if data["forecast"].get("lows_by") else "")
     rows = ""
