@@ -73,6 +73,7 @@ a.alertbar .more{font-weight:600;font-size:.85rem;opacity:.9;text-decoration:und
 .acues .cue{flex:1 1 150px}
 .aread{margin-top:10px} .aread summary{cursor:pointer;opacity:.85;font-weight:600}
 .aread p{line-height:1.55;opacity:.95}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
 .hl{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
 .nowtemp{margin-left:auto;text-align:center;background:#ffffff26;border-radius:16px;padding:10px 16px;
          display:flex;flex-direction:column;align-items:center;min-width:96px}
@@ -285,6 +286,7 @@ def _hero(data, day, video_file, script="", items=None):
     now_t = "–" if now_t is None else now_t
     return f"""<div class="hero">
  <div class="brand"><b>{esc(config.SITE_NAME.upper())}</b><span><a href="about.html">About</a></span></div>
+ <h1 class="vh">Trout Lake, WA weather forecast</h1>
  <div class="day">{day:%A, %B %-d} · {esc(config.TOWN)}</div>
  <div class="now">
   <div class="panel">
@@ -602,6 +604,15 @@ def render(data, day, items, video_file, all_time_html="", snotel_table=""):
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free local weather for Trout Lake, WA and the Mount Adams valley: today's forecast, the next 5 days, snow levels and Sno-Park conditions, air quality, and the daily Floorcast.">
+<link rel="canonical" href="https://troutlakeweather.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="The Valley Floor">
+<meta property="og:title" content="Trout Lake Weather · The Valley Floor">
+<meta property="og:description" content="Local forecast, snow on Mount Adams, Sno-Parks and air quality for Trout Lake, WA.">
+<meta property="og:url" content="https://troutlakeweather.com/">
+<meta property="og:image" content="https://troutlakeweather.com/adams.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"The Valley Floor","alternateName":"Trout Lake Weather","url":"https://troutlakeweather.com/","description":"Free community weather forecast for Trout Lake, Washington, below Mount Adams."}}</script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2c4a6b">
 <link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Valley Floor">
 <title>{esc(config.SITE_NAME)} · {esc(config.TOWN)} weather</title><style>{CSS}</style></head>
