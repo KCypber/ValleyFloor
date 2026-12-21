@@ -20,10 +20,37 @@ def _data(r):
     return j.get("data", j)
 
 
-def make_video(script, out_path, timeout_min=30, engine=None):
+def pick_look(data, day):
+    """Let the weather choose the set:
+    storm, snow or rain, or a cold day -> by the fire or in the cabin kitchen
+    smoky inversion day -> cabin kitchen (indoors)
+    warm, dry and settled -> up in the mountains
+    anything else -> the porch
+    Within a set, alternate by date so it doesn't repeat every time."""
+    looks = getattr(config, "HEYGEN_LOOKS", None)
+    if not looks:
+        return config.HEYGEN_AVATAR_ID
+    p = data["forecast"]["periods"][0]
+    text = (p.get("detail") or "").lower()
+    wet = (p.get("rain_chance") or 0) >= 50 or any(w in text for w in ("snow", "rain", "storm"))
+    alerts = bool(data["forecast"].get("alerts"))
+    hi = p.get("temp") or 40
+    air = ((data.get("air") or {}).get("outlook") or [{}])[0].get("rating")
+    if alerts or wet or hi < 35:
+        pool = looks["fireside"] + looks["kitchen"]
+    elif air == "poor":
+        pool = looks["kitchen"]
+    elif hi >= 60:
+        pool = looks["mountain"]
+    else:
+        pool = looks["porch"]
+    return pool[day.toordinal() // 2 % len(pool)]
+
+
+def make_video(script, out_path, timeout_min=30, engine=None, look=None):
     body = {
         "type": "avatar",
-        "avatar_id": config.HEYGEN_AVATAR_ID,
+        "avatar_id": look or config.HEYGEN_AVATAR_ID,
         "script": script,
         "voice_id": config.HEYGEN_VOICE_ID,
         "resolution": "720p",

@@ -105,6 +105,15 @@ CLAUDE_MODEL = "claude-sonnet-5-5"
 HEYGEN_AVATAR_ID = "f5a6876ca495497bb565aef133c8cb4f"   # Chester, porch look (group ff954e3f...)
 HEYGEN_VOICE_ID = "8807de164201496482502ea08a26fd9c"
 HEYGEN_BACKGROUND = ""                  # empty keeps the avatar's own scene (Chester's porch)
+# The weather picks Chester's look for each video (see video.pick_look). Only the wide
+# (16:9) looks are used; the city apartment and the tall portrait shots are left out.
+HEYGEN_LOOKS = {
+    "porch":    ["f5a6876ca495497bb565aef133c8cb4f"],                 # porch with firewood
+    "fireside": ["b8515cc1efb54267ad566f2b4b9ea575"],                 # living room, stone fireplace
+    "kitchen":  ["dcfaaf1197bc40a394bfef4f1f77256a",                  # cabin kitchen, skillets
+                 "a5da1bf14ca44dda978b6c22a5ddb7df"],                 # cabin kitchen, stove
+    "mountain": ["21b0705bfd024eb3a4d205b55c419436"],                 # camping up in the mountains
+}
 HEYGEN_ENGINE = "avatar_iii"   # cheaper engine; "" = HeyGen default (Avatar IV)
 # Video days (Monday = 0). Friday's covers the weekend. Other days get the written Floorcast.
 VIDEO_DAYS = (0, 2, 4)

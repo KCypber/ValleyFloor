@@ -54,11 +54,13 @@ def main():
     video_file = video_url = None
     video_day = today.weekday() in config.VIDEO_DAYS or args.force_video
     if video_day and not args.no_video:
-        from video import make_video
+        from video import make_video, pick_look
         os.makedirs(config.SITE_DIR, exist_ok=True)
         video_file = f"forecast-{today.isoformat()}.mp4"
         try:
-            _, video_url = make_video(script, os.path.join(config.SITE_DIR, video_file))
+            look = pick_look(data, today)
+            print(f"Presenter look: {look}")
+            _, video_url = make_video(script, os.path.join(config.SITE_DIR, video_file), look=look)
             print(f"Video saved: {video_file}")
         except Exception as e:
             # Never let a video problem take the whole site down: publish the written one.
