@@ -32,6 +32,8 @@ def main():
                     help="write a fresh script and audio even if today's audio already exists")
     args = ap.parse_args()
 
+    import net
+    net.install()
     today = datetime.now(ZoneInfo("America/Los_Angeles")).date()
 
     data = json.load(open("sample_data.json")) if args.sample else weather.gather(today)

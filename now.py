@@ -66,6 +66,8 @@ def _fetch():
 
 
 if __name__ == "__main__":
+    import net
+    net.install()
     try:
         main()
     except Exception as e:          # never break the site over this
