@@ -1,15 +1,15 @@
 [
   {
     "date": "2026-12-20",
-    "script": "Here's your Floorcast for Monday, December twenty-first.\n\nFirst, a Winter Storm Warning is in effect until ten this morning. Please follow the National Weather Service warnings.\n\nIt's thirty degrees and snowing. Today stays cloudy with a high near thirty-two, easing to about thirty this afternoon. Expect two to four inches on the valley floor, with west gusts up to thirty-three. The snow level sits below about fifteen hundred feet, so it's snow all the way down. The models disagree on the total, anywhere from about one to four inches, so it's a tough call. Mount Adams will be wearing a cloud hat, and the road to Glenwood will be snowy and gusty. The decision is yours.\n\nTonight, light snow is likely, with less than an inch and a low near twenty-three. Frost on the fields will be the least of your worries.\n\nTomorrow looks calmer: mostly sunny, a high of thirty-four, a low of twenty-three, and just a slight chance of a flurry.\n\nAir quality is one, which is good. Air mixing is so-so, but no inversion is expected today or Tuesday.\n\nOn the mountain, Potato Hill has thirty-three inches, with six new in the last day, at seventy-three percent of normal. Surprise Lakes has seven inches, at fifty-five percent of normal.\n\nWednesday brings a chance of snow, then more Wednesday night. Christmas Eve could see four to eight inches.\n\nA look back at December twentieth: a record low of minus six in nineteen eighty-four.\n\nThat's the weather from the valley floor. Have a good one, neighbours.",
-    "headline": "Tonight: 25\u00b0F",
+    "script": "Good morning, Trout Lake. Here's your Floorcast for Monday, December twenty-first.\n\nFirst, a Winter Storm Warning from the National Weather Service in Pendleton runs until ten this morning. Please follow the National Weather Service warnings, and check conditions on the road to Glenwood before you head out. I'll leave that call to you.\n\nToday is snowy and mostly cloudy. It's twenty-nine right now, with a high near thirty-two. Gusts could reach thirty-five. The snow level sits around fifteen hundred feet or lower, so it's all snow on the valley floor, with two to four more inches in town. The models disagree, anywhere from about one and a half to five and a half inches, so it's a tough call.\n\nUp the mountain, Potato Hill, at forty-five hundred feet, has thirty-three inches on the ground. Six of those fell in the last day, and it's still only seventy-three percent of normal. Surprise Lakes has seven inches, about fifty-five percent of normal.\n\nTonight the snow fades and skies clear, with a low near twenty-two. That means frost on the fields by morning.\n\nTomorrow, Tuesday, is mostly sunny and dry, with a high of thirty-four and a low of twenty-three. No snow.\n\nAfter that, snow returns Wednesday evening, and Christmas Eve looks snowy.\n\nAir quality is good, a one today. The air mixes so-so today, but an inversion is likely Tuesday, so smoke will sit in the valley.\n\nThat's the weather from the valley floor. Have a good one, neighbours.",
+    "headline": "Tonight: 23\u00b0F",
     "alerts": [
       "Winter Storm Warning"
     ],
     "predicted": {
       "high": 32,
-      "low": 25,
-      "snow_in": 5.7
+      "low": 23,
+      "snow_in": 4.5
     },
     "video_url": "https://files2.heygen.ai/aws_pacific/avatar_tmp/9582fda90a9d466d8a8e9553f69c429a/944c473a796c736b153a05edd27bf707.mp4?download_id=5a151b85-4d52-4bce-a420-48c00346aebe&Expires=1798502400&Signature=Ns2iYoQMMrad7HtY-DcyC-cfgUNfWjKUEX8xDm7mrO8udWY~h5X6ZAkYO0BXPyNFqkfjvrzlHl4lrfYRyFv2ohmrE8lln3S5JT85rNpipVbsd7wuhNdmTcuJOM03Qnrn2zTo7ruLdbJNauwgbeePqlPLPL62vmx9MFxYYnCngHxTwqsrssHu3NpDR3IReHpaNFh7Zb7rUIENXic8fxY15AHvPS-6ofJ-vReXGpQv-B3GWsgCq53v98v9-axtOTnuruB1Y9vLtiRpkqZ~WhTb89tm3XcRs54Prl5EX445bWOl~x9fGoBvfSN3gQD1SqsOc9Jsn420EJCXym8NsrbgQQ__&Key-Pair-Id=K3H8X2ML80PLF9",
     "cues": []
