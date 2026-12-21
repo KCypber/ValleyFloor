@@ -1,26 +1,21 @@
-import sys, os, json
+import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from datetime import date, datetime, timedelta
-from zoneinfo import ZoneInfo
-import valley, neighbour, weather, scorecard, models, webpage
-today=datetime.now(ZoneInfo("America/Los_Angeles")).date()
-meas=neighbour.morning_lows(); past=valley.past_lows(range(1,6))
-print("DRY mornings", len(meas))
+from datetime import timedelta
+import valley, neighbour
+meas=neighbour.morning_lows(); past=valley.past_lows(range(1,6)); N="ncep_nbm_conus"
 for lead in range(1,6):
-    raw,cor,nbm,ncor=[],[],[],[]
+    E={}; add=lambda k,v: E.setdefault(k,[]).append(v)
     for d in sorted(meas):
-        now={m:{d:past[m][lead][d]} for m in past if d in past[m].get(lead,{})}
-        v=valley.blend(now,past,meas,d,lead,d-timedelta(days=lead-1))
-        if v is None: continue
-        raw.append(sum(x[d] for x in now.values())/len(now)-meas[d]); cor.append(v-meas[d])
-        if "ncep_nbm_conus" in now: nbm.append(now["ncep_nbm_conus"][d]-meas[d])
-    a=lambda e: round(sum(map(abs,e))/len(e),2) if e else None
-    print("DRY lead",lead,"nights",len(cor),"plain avg",a(raw),"ours",a(cor),"NBM alone",a(nbm),"ours bias",round(sum(cor)/len(cor),1) if cor else None,"ours within3",sum(abs(x)<=3 for x in cor),"plain within3",sum(abs(x)<=3 for x in raw),"models",len(now))
-data=weather.gather(today)
-for p in data["forecast"]["periods"]:
-    if "nws_temp" in p: print("DRY",p["name"],p["temp"],"nws",p["nws_temp"],"|",p["detail"][:170])
-print("DRY five",[(d["label"],d["high"],d["low"]) for d in data["five_day"]])
-items=webpage.load_items(); print("DRY pred",scorecard.prediction(data,today))
-log=models.load_log(); log["runs"].pop(today.isoformat(),None); models.save_log(log,today)
-models.run(data,today,items); r=models.load_log()["runs"][today.isoformat()]
-print("DRY log",{k:[x["low"] for x in v] for k,v in r.items()})
+        now={m:past[m][lead][d] for m in past if d in past[m].get(lead,{})}
+        before=d-timedelta(days=lead-1)
+        b={m:valley.habit(past[m][lead],meas,before) for m in now}
+        if N not in now or any(v is None for v in b.values()): continue
+        o=meas[d]; rest=[m for m in now if m!=N]; mean=lambda x: sum(x)/len(x)
+        cr=mean([now[m]-b[m] for m in rest]); hr=mean([now[m]-b[m]/2 for m in rest])
+        add("plain rest",mean([now[m] for m in rest])-o); add("NBM",now[N]-o)
+        add("all corrected",mean([now[m]-b[m] for m in now])-o)
+        add("half NBM + half corrected rest",(now[N]+cr)/2-o)
+        add("half NBM + half half-corrected rest",(now[N]+hr)/2-o)
+        add("all half-corrected",mean([now[m]-b[m]/2 for m in now])-o)
+    print("DRY lead",lead,"nights",len(E["NBM"]))
+    for k,e in E.items(): print(f"DRY    {k:38s} miss {sum(map(abs,e))/len(e):.2f} bias {sum(e)/len(e):+.1f} within3 {sum(abs(x)<=3 for x in e)} worst {max(map(abs,e)):.0f}")
