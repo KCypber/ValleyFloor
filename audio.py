@@ -21,8 +21,8 @@ def make_audio(script, out_path):
     r = requests.post(URL, params={"key": key}, timeout=90, json={
         "input": {"text": script},
         "voice": {"languageCode": "en-US", "name": config.TTS_VOICE},
-        "audioConfig": {"audioEncoding": "MP3", "speakingRate": config.TTS_RATE,
-                        "sampleRateHertz": 24000}})
+        "audioConfig": {"audioEncoding": "MP3", "sampleRateHertz": 24000,
+                        **({"speakingRate": config.TTS_RATE} if config.TTS_RATE != 1.0 else {})}})
     if r.status_code >= 400:
         raise RuntimeError(f"Text-to-Speech {r.status_code}: {r.text[:300]}")
     with open(out_path, "wb") as f:

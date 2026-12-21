@@ -120,7 +120,7 @@ HEYGEN_ENGINE = "avatar_iii"   # cheaper engine; "" = HeyGen default (Avatar IV)
 # Video days (Monday = 0). Friday's covers the weekend. Other days get the written Floorcast.
 VIDEO_DAYS = ()                # no HeyGen video for now (was Mon, Wed, Fri: (0, 2, 4))
 AUDIO_DAILY = True             # audio-only Floorcast every day, read by Google Text-to-Speech
-TTS_VOICE = "en-US-Neural2-J"  # a warm male voice; any Google voice name works here
+TTS_VOICE = "en-US-Chirp3-HD-Achird"  # Google Chirp 3 HD voice "Achird"; any Google voice name works here
 TTS_RATE = 1.0
 
 # Where the finished site goes (served by GitHub Pages from /docs).
