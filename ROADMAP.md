@@ -54,3 +54,10 @@ presenter ("Skye") delivering a daily "Floorcast". Domain to use: troutlakeweath
   a month of scores. Only publish it if we are winning; otherwise keep tuning.
 - **Install as an app (PWA).** Add app icons, a manifest file and an offline service worker so
   people can add The Valley Floor to their home screen.
+- **Valley correction, first test (Dec 21, 2026).** Day-ahead model forecasts vs the neighbour's
+  station, 50 days (Nov 1 to Dec 20): overnight lows run 3 to 5 degrees too warm in ECMWF, GFS,
+  GEM and HRRR; the NBM is nearly unbiased. Correcting each model from its previous 30 days cut the
+  average miss on lows from 3.2 to 2.1 degrees (36 days tested). Highs did not improve. So: correct
+  lows only, and consider adding the NBM.
+- **UW WRF.** Regional high-resolution model suggested by the neighbour. The public pages are maps,
+  not numbers; ask the department about point data for Trout Lake.
