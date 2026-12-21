@@ -49,9 +49,9 @@ jobs:
         run: |
           git config user.name "forecast-bot"
           git config user.email "forecast-bot@users.noreply.github.com"
-          git pull --rebase -q || true
           git add docs   # videos are excluded by .gitignore
           git commit -m "Forecast for $(TZ=America/Los_Angeles date +%F)" || echo "No changes"
+          git pull --rebase -q -X theirs || true
           git push
 
       - name: Satellite loop and NASA picture

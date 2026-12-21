@@ -60,7 +60,7 @@ def main():
         try:
             look = pick_look(data, today)
             print(f"Presenter look: {look}")
-            _, video_url = make_video(script, os.path.join(config.SITE_DIR, video_file), look=look)
+            _, video_url = make_video(script, None, look=look)
             print(f"Video saved: {video_file}")
         except Exception as e:
             # Never let a video problem take the whole site down: publish the written one.

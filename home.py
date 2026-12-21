@@ -54,6 +54,15 @@ video{width:100%;border-radius:14px;margin-top:14px;background:#000;display:bloc
 .parks{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
 .park{background:#eef2f5;border-radius:12px;padding:8px 10px}
 .park b{display:block} .park small{display:block;color:#5d6d7e} .park span{font-weight:600}
+.five{display:grid}
+.fday{display:grid;grid-template-columns:62px 44px 1fr auto;align-items:center;gap:8px;
+      padding:9px 2px;border-bottom:1px solid #eef2f5}
+.fday:last-child{border-bottom:0}
+.fname{font-size:1rem} .ficon{font-size:30px;text-align:center}
+.fdesc{font-size:.85rem;color:#5d6d7e;line-height:1.3}
+.fpop,.fsnow{display:inline-block;margin-right:8px;font-weight:600;color:#2471a3}
+.ftemp{font-size:1.35rem;font-weight:800;text-align:right;white-space:nowrap}
+.ftemp small{font-size:1rem;font-weight:600;color:#85929e;margin-left:6px}
 .tips{display:grid;gap:8px}
 .tip{display:flex;gap:10px;align-items:center;background:#eef2f5;border-radius:14px;padding:10px 12px}
 .tip span{font-size:28px} .tip b{display:block} .tip small{color:#5d6d7e}
@@ -89,18 +98,21 @@ th,td{padding:6px;border-bottom:1px solid #e5e8e8;text-align:left} th{background
  .wrap.collage{max-width:1320px;padding:18px;display:grid;gap:16px;
    grid-template-columns:repeat(4,1fr);align-items:stretch;
    grid-template-areas:
-     "hero hero hero air"
-     "mtn  mtn  sat  air"
+     "hero hero hero five"
      "mtn  mtn  sat  score"
+     "mtn  mtn  sat  models"
      "rec  rec  why  why"
-     "models models note note"
+     "air  air  air  air"
+     "burn burn note note"
      "more more more more"}
  .w-hero{grid-area:hero} .w-air{grid-area:air} .w-mtn{grid-area:mtn} .w-sat{grid-area:sat}
  .w-score{grid-area:score} .w-rec{grid-area:rec} .w-why{grid-area:why} .w-note{grid-area:note}
- .w-more{grid-area:more} .w-models{grid-area:models}
+ .w-more{grid-area:more} .w-models{grid-area:models} .w-five{grid-area:five}
+ .w-burn{grid-area:burn}
+ .collage .w-five .fday{padding:12px 4px}
  .collage.nosat{grid-template-areas:
-     "hero hero hero air" "mtn mtn mtn air" "mtn mtn mtn score" "rec rec why why"
-     "models models note note" "more more more more"}
+     "hero hero hero five" "mtn mtn mtn score" "mtn mtn mtn models" "rec rec why why"
+     "air air air air" "burn burn note note" "more more more more"}
  .collage.nosat .w-sat{display:none}
  .collage video{aspect-ratio:16/9;object-fit:cover}
  .collage .castext{max-height:none;font-size:1.05rem}
@@ -229,8 +241,9 @@ def _satellite():
 <p class="note">Sharper picture from NASA, taken once a day. On a clear day you can see the
 snow line on Adams. Cloudy days just show the tops of the clouds.</p></div>
 <p class="note">The loop above: NOAA's GOES-West satellite, zoomed in on Mount Adams and the Gorge, updated every
-20 minutes. The orange dot is Trout Lake; the white line is the Columbia River. True colour by day,
-infrared clouds and city lights at night. <a href="{loop}">Wider view →</a></p>
+20 minutes. The orange dot is Trout Lake; the line is the Columbia River. This is the infrared view
+(band 13), which shows clouds day and night: the colder and higher the cloud tops, the brighter
+and more colourful they look, so storms stand out. <a href="{loop}">Wider view →</a></p>
 <script>(function(){{var i=document.getElementById('sat');if(!i)return;var t=Date.now();
 i.src='sat-loop.webp?t='+t;i.onerror=function(){{
  if(!i.dataset.f){{i.dataset.f=1;i.src='{still}?t='+t;return;}}
@@ -293,16 +306,53 @@ def _air(data):
     if window and today != "poor":
         tips += (f'<div class="tip"><span>⏰</span><div><b>Best time to light up</b>'
                  f'<small>{esc(window)}, when the air mixes most.</small></div></div>')
-    tips_html = f'<h2 style="margin-top:14px">Burning today</h2><div class="tips">{tips}</div>' if tips else ""
     smoke = (f'<h2 style="margin-top:14px">Will smoke clear?</h2><div class="tiles">{tiles}</div>'
              if tiles else "")
     src = ("" if not q else
            f'<p class="note">AQI {esc(q["source"])}.</p>' if q.get("measured") else
            f'<p class="note">AQI: {esc(q["source"])}. For measured readings, see '
            '<a href="https://www.airnow.gov">AirNow</a>.</p>')
-    return (f'<div class="card"><h2>Air quality</h2>{_aqi(q)}{src}{smoke}{live_html}'
-            f'{tips_html}<p class="note">Air quality burn bans usually don\'t apply to homes with no '
-            'other source of heat. Always check current burn restrictions.</p></div>')
+    return f'<div class="card"><h2>Air quality</h2>{_aqi(q)}{src}{smoke}{live_html}</div>'
+
+
+def _burn(data):
+    air = data.get("air") or {}
+    if not air.get("outlook"):
+        return ""
+    today = air["outlook"][0].get("rating")
+    tips = ""
+    winter = date.today().month in config.NO_PILE_BURNING_MONTHS
+    for icon, who, text in BURN_TIPS.get(today, []):
+        if winter and who.startswith("Yard"):
+            continue          # nobody burns piles with snow on the ground
+        tips += f'<div class="tip"><span>{icon}</span><div><b>{who}</b><small>{esc(text)}</small></div></div>'
+    window = air["outlook"][0].get("best_window")
+    if window and today != "poor":
+        tips += (f'<div class="tip"><span>⏰</span><div><b>Best time to light up</b>'
+                 f'<small>{esc(window)}, when the air mixes most.</small></div></div>')
+    if not tips:
+        return ""
+    return (f'<div class="card"><h2>Burning today</h2><div class="tips">{tips}</div>'
+            '<p class="note">Air quality burn bans usually don\'t apply to homes with no other '
+            'source of heat. Always check current burn restrictions.</p></div>')
+
+
+def _five(data):
+    days = data.get("five_day") or []
+    if not days:
+        return ""
+    rows = ""
+    for d in days:
+        hi = "–" if d["high"] is None else f'{d["high"]}°'
+        lo = "–" if d["low"] is None else f'{d["low"]}°'
+        snow = f'<span class="fsnow">❄️ {d["snow_in"]:.0f}"</span>' if d["snow_in"] >= 0.5 else ""
+        chance = f'<span class="fpop">💧 {d["chance"]}%</span>' if d["chance"] else ""
+        rows += (f'<div class="fday"><b class="fname">{esc(d["label"])}</b>'
+                 f'<span class="ficon">{_icon(d["short"])}</span>'
+                 f'<span class="fdesc">{esc(d["short"])}<br>{chance}{snow}</span>'
+                 f'<span class="ftemp">{hi}<small>{lo}</small></span></div>')
+    return f'<div class="card"><h2>Next 5 days</h2><div class="five">{rows}</div></div>'
+
 
 
 def _score(check):
@@ -409,11 +459,11 @@ Records: NOAA, {esc(config.RECORDS_STATION_NAME)}. The presenter is AI-generated
 def render(data, day, items, video_file, all_time_html="", snotel_table=""):
     script = items[0]["script"] if items else ""
     # Order here is the phone order (stacked); the collage on wide screens is set in CSS.
-    windows = [("hero", _hero(data, day, video_file, script, items)), ("mtn", _mountain(data)),
-               ("air", _air(data)), ("sat", _satellite()),
+    windows = [("hero", _hero(data, day, video_file, script, items)), ("five", _five(data)),
+               ("mtn", _mountain(data)), ("sat", _satellite()),
                ("score", _score(data.get("yesterday_check"))), ("models", _models(data.get("models"))),
-               ("rec", _records_bar(data)),
-               ("why", _why()), ("note", terms.notice()),
+               ("rec", _records_bar(data)), ("air", _air(data)),
+               ("why", _why()), ("burn", _burn(data)), ("note", terms.notice()),
                ("more", _detail(data, items, all_time_html, snotel_table))]
     body = "".join(f'<section class="w-{name}">{html}</section>' for name, html in windows if html)
     return f"""<!DOCTYPE html>

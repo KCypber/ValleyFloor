@@ -23,7 +23,7 @@ def _get(url, **kw):
 def nws_forecast():
     """Returns the next few forecast periods, today's hourly temps and any alerts."""
     point = _get(f"{NWS}/points/{config.LAT},{config.LON}")["properties"]
-    periods = _get(point["forecast"])["properties"]["periods"][:6]
+    periods = _get(point["forecast"])["properties"]["periods"][:14]
     hourly = _get(point["forecastHourly"])["properties"]["periods"][:24]
     grid = _get(point["forecastGridData"])["properties"]
     alerts = _get(f"{NWS}/alerts/active", params={
@@ -76,6 +76,39 @@ def local_stations():
     return out
 
 
+def five_day(periods, grid, today, days=5):
+    """Today plus the next four days: high, low, sky, chance of rain or snow, snow in town."""
+    from datetime import datetime, timedelta
+    snow = air._expand(grid.get("snowfallAmount", {}).get("values"), lambda v: v / 25.4,
+                       spread=True)
+    out = []
+    for i in range(days):
+        d = today + timedelta(days=i)
+        day_p = night_p = None
+        for p in periods:
+            if not p.get("start"):
+                continue
+            if datetime.fromisoformat(p["start"]).date() == d:
+                if p["is_daytime"] and not day_p:
+                    day_p = p
+                elif not p["is_daytime"] and not night_p:
+                    night_p = p
+        if not day_p and not night_p:
+            continue
+        main = day_p or night_p
+        chances = [p.get("rain_chance") or 0 for p in (day_p, night_p) if p]
+        out.append({
+            "date": d.isoformat(),
+            "label": ("Today" if day_p else "Tonight") if i == 0 else f"{d:%a}",
+            "high": day_p["temp"] if day_p else None,
+            "low": night_p["temp"] if night_p else None,
+            "short": main.get("short") or "",
+            "chance": max(chances) if chances else 0,
+            "snow_in": round(sum(v for h, v in snow.items() if h.date() == d), 1),
+        })
+    return out
+
+
 def gather(today):
     forecast = nws_forecast()
     stations = local_stations()
@@ -89,5 +122,6 @@ def gather(today):
         print(f"Air quality unavailable today ({e}).")
         air_quality = None
     return {"forecast": forecast, "stations": stations, "aqi": air_quality,
+            "five_day": five_day(forecast["periods"], grid, today),
             "air": {"outlook": air.outlook(grid, today), "live": air.live_check(stations)},
             "snow": snow.gather(grid, today, town_temp)}

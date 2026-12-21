@@ -59,6 +59,7 @@ SATELLITE_IMAGE = "https://cdn.star.nesdis.noaa.gov/GOES18/ABI/SECTOR/pnw/GEOCOL
 # NOAA's 1200x1200 Pacific Northwest picture.
 SAT_CROP = (212, 141, 452, 381)        # x0, y0, x1, y1: Puget Sound to the Gorge, Portland to Yakima
 SAT_TROUT_LAKE_XY = (332, 261)         # calibrated against the WA/OR border and city lights
+SAT_BAND = "13"                        # infrared band 13: clouds day and night ("GEOCOLOR" = true colour)
 SAT_FRAMES = 18                        # frames in the loop
 SAT_FRAME_STEP = 2                     # take every 2nd frame (frames come every 5 min)
 SAT_FRAME_MS = 180                     # how long each frame shows

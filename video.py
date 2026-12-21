@@ -73,6 +73,8 @@ def make_video(script, out_path, timeout_min=30, engine=None, look=None):
         s = _data(requests.get(f"{API}/v3/videos/{video_id}", headers=_headers(), timeout=30))
         status = s.get("status")
         if status == "completed":
+            if not out_path:          # the page plays HeyGen's link; no need to keep a copy
+                return None, s["video_url"]
             with requests.get(s["video_url"], stream=True, timeout=120) as v:
                 v.raise_for_status()
                 with open(out_path, "wb") as f:

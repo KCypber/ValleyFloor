@@ -19,7 +19,8 @@ from PIL import Image, ImageDraw, ImageFilter
 
 import config
 
-BASE = "https://cdn.star.nesdis.noaa.gov/GOES18/ABI/SECTOR/pnw/GEOCOLOR/"
+BAND = config.SAT_BAND          # "GEOCOLOR" (true colour) or "13" (infrared, day and night)
+BASE = f"https://cdn.star.nesdis.noaa.gov/GOES18/ABI/SECTOR/pnw/{BAND}/"
 HEADERS = {"User-Agent": config.USER_AGENT}
 
 
@@ -28,7 +29,7 @@ def frame_urls():
     pictures when NOAA has them, otherwise 1200px. Returns (urls, scale vs 1200px)."""
     html = requests.get(BASE, headers=HEADERS, timeout=60).text
     for size, scale in (("2400x2400", 2), ("1200x1200", 1)):
-        names = sorted(set(re.findall(rf"\d{{11}}_GOES18-ABI-pnw-GEOCOLOR-{size}\.jpg", html)))
+        names = sorted(set(re.findall(rf"\d{{11}}_GOES18-ABI-pnw-{BAND}-{size}\.jpg", html)))
         if names:
             step = config.SAT_FRAME_STEP
             picked = names[-config.SAT_FRAMES * step::step]
