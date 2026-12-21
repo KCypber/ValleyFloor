@@ -24,7 +24,8 @@ def main():
 def _fetch():
     r = requests.get("https://api.open-meteo.com/v1/forecast", params={
         "latitude": config.LAT, "longitude": config.LON,
-        "current": "temperature_2m,apparent_temperature,pressure_msl",
+        "current": "temperature_2m,apparent_temperature,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m",
+        "wind_speed_unit": "mph",
         "hourly": "pressure_msl", "past_hours": 3, "forecast_hours": 1,
         "temperature_unit": "fahrenheit", "timezone": "UTC"}, timeout=45)
     r.raise_for_status()
@@ -33,6 +34,8 @@ def _fetch():
     change = cur["pressure_msl"] - hp[0] if hp else 0          # hPa over ~3 hours
     trend = "rising" if change >= 1 else "falling" if change <= -1 else "steady"
     out = {"temp": round(cur["temperature_2m"]),
+           "wind": round(cur["wind_speed_10m"]), "gust": round(cur["wind_gusts_10m"]),
+           "wind_from": "N NE E SE S SW W NW".split()[round(cur["wind_direction_10m"] / 45) % 8],
            "pressure_in": round(cur["pressure_msl"] * 0.02953, 2), "trend": trend,
            "feels": round(cur["apparent_temperature"]),
            "time": datetime.now(timezone.utc).isoformat(timespec="minutes")}

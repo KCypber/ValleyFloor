@@ -43,8 +43,9 @@ body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#eef2f5;
 a.alertbar{display:flex;justify-content:space-between;align-items:center;gap:10px;
  flex-wrap:wrap;text-decoration:none;color:inherit}
 a.alertbar .more{font-weight:600;font-size:.85rem;opacity:.9;text-decoration:underline}
-.baro{font-size:.75rem;font-weight:600;margin-top:6px;opacity:.9;white-space:nowrap}
-.baro:empty{display:none}
+.nowx{display:flex;flex-direction:column;gap:3px;margin-top:8px;padding-top:8px;
+ border-top:1px solid #ffffff40;font-size:.8rem;font-weight:700;white-space:nowrap;text-align:left}
+.nowx:empty{display:none} .nowx i{font-style:normal;font-weight:500;opacity:.8;margin-left:5px}
 .pbadge{display:inline-block;width:1.35em;height:1.35em;border-radius:50%;color:#fff;
  font-size:.8em;text-align:center;line-height:1.35em;margin-right:6px;vertical-align:.1em}
 #getapp{position:fixed;left:10px;right:10px;bottom:10px;z-index:50;display:flex;align-items:center;gap:10px;
@@ -230,7 +231,7 @@ def _hero(data, day, video_file, script="", items=None):
     now_html = (f'<div class="nowtemp" id="nowbox"><span class="lbl">Right now</span>'
                 f'<span class="big" id="nowtemp">{now_t}°</span>'
                 f'<span class="lbl" id="nowtime">this morning</span>'
-                f'<span class="baro" id="baro"></span></div>'
+                f'<span class="nowx" id="nowx"></span></div>'
                 if now_t is not None else "")
     return f"""<div class="hero">
  <div class="brand"><b>{esc(config.SITE_NAME.upper())}</b><span><a href="about.html">About</a> · <a href="records.html">Records →</a></span></div>
@@ -564,7 +565,11 @@ fetch("now.json?"+Date.now()).then(r=>r.json()).then(d=>{{
  const age=(Date.now()-new Date(d.time))/60000; if(!(age<120))return;
  document.getElementById("nowtemp").textContent=d.temp+"°";
  document.getElementById("nowtime").textContent=new Date(d.time).toLocaleTimeString([],{{hour:"numeric",minute:"2-digit"}});
+ var x="";
+ if(d.wind!=null){{x+='<span>💨 '+(d.wind<3?"Calm":d.wind_from+" "+d.wind+" mph")+
+   (d.gust>=d.wind+8?'<i>gusts '+d.gust+'</i>':"")+'</span>';}}
  if(d.pressure_in){{var a={{rising:"↑",falling:"↓",steady:"→"}}[d.trend]||"";
-  document.getElementById("baro").textContent="Barometer "+d.pressure_in.toFixed(2)+" in "+a+" "+d.trend;}}
+   x+='<span>⏲️ '+d.pressure_in.toFixed(2)+' in <i>'+a+' '+d.trend+'</i></span>';}}
+ document.getElementById("nowx").innerHTML=x;
 }}).catch(()=>{{}});
 </script></body></html>"""
