@@ -89,6 +89,10 @@ def add_forecast(day, script, video_file, data, recs=None, items=None, predicted
                  video_url=None):
     os.makedirs(config.SITE_DIR, exist_ok=True)
     items = load_items() if items is None else items
+    same = next((i for i in items if i["date"] == day.isoformat()), {})
+    if not video_url and same.get("video_url"):      # a re-run without video keeps today's video
+        video_url = same["video_url"]
+        data.setdefault("cues", same.get("cues") or [])
     items = [i for i in items if i["date"] != day.isoformat()]
     p = data["forecast"]["periods"][0]
     items.insert(0, {"date": day.isoformat(),
