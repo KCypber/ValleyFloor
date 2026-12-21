@@ -87,7 +87,7 @@ def load_items():
 
 
 def add_forecast(day, script, video_file, data, recs=None, items=None, predicted=None,
-                 video_url=None):
+                 video_url=None, audio_file=None):
     os.makedirs(config.SITE_DIR, exist_ok=True)
     items = load_items() if items is None else items
     same = next((i for i in items if i["date"] == day.isoformat()), {})
@@ -101,6 +101,7 @@ def add_forecast(day, script, video_file, data, recs=None, items=None, predicted
                      "headline": f'{p["name"]}: {p["temp"]}°{p["unit"]}',
                      "alerts": [a["event"] for a in data["forecast"]["alerts"]],
                      "predicted": predicted, "video_url": video_url,
+                     "audio": audio_file or same.get("audio"),
                      "cues": data.get("cues") or []})
     cutoff = (day - timedelta(days=config.KEEP_DAYS)).isoformat()
     items = [i for i in items if i["date"] >= cutoff]

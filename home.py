@@ -1,3 +1,4 @@
+import re
 """The visual home page. Built to be glanced at, not read:
   1. Hero: big temperature, an icon, one line, and the Floorcast video
   2. Mount Adams with today's snow level drawn on it
@@ -61,6 +62,17 @@ a.alertbar .more{font-weight:600;font-size:.85rem;opacity:.9;text-decoration:und
 #getapp div{flex:1} #getapp small{display:block;opacity:.85;font-size:.8rem}
 #getapp button{border:0;border-radius:10px;font-weight:700;cursor:pointer}
 #getapp-go{background:#f5b041;color:#1b2f45;padding:8px 14px} #getapp-x{background:none;color:#fff;font-size:1rem}
+.abox{display:flex;align-items:center;gap:14px;background:#ffffff1f;border:1px solid #ffffff26;
+ border-radius:16px;padding:14px}
+.aplay{width:58px;height:58px;flex:none;border-radius:50%;border:0;background:#f5b041;color:#1b2f45;
+ font-size:24px;cursor:pointer;box-shadow:0 4px 14px #0004}
+.ainfo{flex:1;min-width:0} .ainfo small{opacity:.8}
+.abar{height:6px;background:#ffffff33;border-radius:3px;margin:8px 0 4px;overflow:hidden;cursor:pointer}
+.abar div{height:100%;width:0;background:#f5b041}
+.acues{position:static;width:auto;margin-top:10px;flex-direction:row;flex-wrap:wrap;pointer-events:auto}
+.acues .cue{flex:1 1 150px}
+.aread{margin-top:10px} .aread summary{cursor:pointer;opacity:.85;font-weight:600}
+.aread p{line-height:1.55;opacity:.95}
 .hl{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
 .nowtemp{margin-left:auto;text-align:center;background:#ffffff26;border-radius:16px;padding:10px 16px;
          display:flex;flex-direction:column;align-items:center;min-width:96px}
@@ -196,13 +208,45 @@ def _latest_video(items, day):
     return None, None
 
 
+def _words(text):
+    """Lower-case words with punctuation stripped, so 'degrees.' matches 'degrees'."""
+    return re.findall(r"[a-z0-9'’-]+", text.lower())
+
+
+def _cards(item):
+    words = _words(item.get("script", ""))
+    cards = ""
+    for c in item.get("cues") or []:
+        says = _words(c["says"])
+        at = next((i for i in range(len(words)) if words[i:i + len(says)] == says), None)
+        if at is None or not words:
+            continue
+        cards += (f'<div class="cue" data-at="{at / len(words):.4f}"><span>{esc(c.get("icon", ""))}</span>'
+                  f'<div><small>{esc(c.get("label", ""))}</small><b>{esc(c["value"])}</b></div></div>')
+    return cards
+
+
+def _audio_box(item):
+    """Audio-only Floorcast: a play button, the data cards as they're mentioned, and the script."""
+    script = esc(item.get("script", "")).replace("\n", "<br>")
+    return f"""<div class="cast">Today's Floorcast · listen</div>
+<div class="abox">
+ <button class="aplay" id="aplay" aria-label="Play today's Floorcast">▶</button>
+ <div class="ainfo"><b>Today's forecast in about a minute</b>
+  <div class="abar"><div id="aprog"></div></div><small id="atime">Tap play</small></div>
+ <audio id="cast" preload="metadata" src="floorcast.mp3?d={esc(item["date"])}"></audio>
+</div>
+<div class="cues acues">{_cards(item)}</div>
+<details class="aread"><summary>Read along</summary><p>{script}</p></details>"""
+
+
 def _video_box(item):
     """The video, with data cards that pop up as the presenter mentions each number.
     Each card's time comes from where its phrase sits in the script."""
-    words = item.get("script", "").lower().split()
+    words = _words(item.get("script", ""))
     cards = ""
     for c in item.get("cues") or []:
-        says = c["says"].lower().split()
+        says = _words(c["says"])
         at = next((i for i in range(len(words)) if words[i:i + len(says)] == says), None)
         if at is None or not words:
             continue
@@ -228,7 +272,10 @@ def _hero(data, day, video_file, script="", items=None):
         for a in data["forecast"]["alerts"]) + '</div>')
     vitem, vlabel = _latest_video(items or [], day)
     vurl = vitem["video_url"] if vitem else None
-    video = (f'<div class="cast">{esc(vlabel)}</div>' + _video_box(vitem)
+    today_item = next((i for i in items or [] if i["date"] == day.isoformat()), None)
+    has_audio = bool(today_item and today_item.get("audio"))
+    video = (_audio_box(today_item) if has_audio else
+             f'<div class="cast">{esc(vlabel)}</div>' + _video_box(vitem)
              if vurl else
              (f'<div class="cast">Today\'s Floorcast</div><div class="castext">'
               f'{esc(script).replace(chr(10), "<br>")}</div>' if script else ""))
@@ -634,6 +681,19 @@ fetch("https://api.open-meteo.com/v1/forecast?latitude=45.9993&longitude=-121.52
   if(inch>=0.5)txt+=' <i>~'+Math.round(inch)+'" by '+new Date(now+3*3600000).toLocaleTimeString([],{{hour:"numeric"}})+'</i>';
   document.getElementById("snowsoon").innerHTML="<span>❄️ "+txt+"</span>";
  }}).catch(()=>{{}});
+// Audio Floorcast: play button, progress bar and time.
+(function(){{var a=document.getElementById("cast"),b=document.getElementById("aplay");
+ if(!a||!b||a.tagName!=="AUDIO")return;
+ var bar=document.getElementById("aprog"),tm=document.getElementById("atime");
+ function f(t){{t=Math.round(t||0);return Math.floor(t/60)+":"+("0"+t%60).slice(-2);}}
+ b.onclick=function(){{a.paused?a.play():a.pause();}};
+ a.onplay=function(){{b.textContent="❚❚";}}; a.onpause=a.onended=function(){{b.textContent="▶";}};
+ a.addEventListener("loadedmetadata",function(){{tm.textContent=f(a.duration);}});
+ a.addEventListener("timeupdate",function(){{bar.style.width=(a.currentTime/a.duration*100)+"%";
+  tm.textContent=f(a.currentTime)+" / "+f(a.duration);}});
+ bar.parentNode.onclick=function(e){{var r=this.getBoundingClientRect();a.currentTime=(e.clientX-r.left)/r.width*a.duration;}};
+ a.onerror=function(){{var c=document.querySelector(".abox");if(c)c.style.display="none";}};
+}})();
 // Keep it fresh if the page is left open.
 setInterval(function(){{location.reload();}},30*60*1000);
 </script></body></html>"""

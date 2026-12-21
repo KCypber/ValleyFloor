@@ -59,6 +59,7 @@ jobs:
           python satellite.py
           python nasa.py
           python now.py
+          [ -f docs/floorcast.mp3 ] || curl -fsSL --retry 3 https://troutlakeweather.com/floorcast.mp3 -o docs/floorcast.mp3 || true
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

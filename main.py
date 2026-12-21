@@ -75,8 +75,20 @@ def main():
             print(f"Video skipped ({e}). Publishing the written Floorcast instead.")
             video_file = None
 
+    audio_file = None
+    if not video_url and getattr(config, "AUDIO_DAILY", False):
+        from audio import make_audio
+        try:
+            os.makedirs(config.SITE_DIR, exist_ok=True)
+            make_audio(script, os.path.join(config.SITE_DIR, "floorcast.mp3"))
+            audio_file = "floorcast.mp3"
+            data["cues"] = make_cues(script, data)
+            print("Audio Floorcast saved.")
+        except Exception as e:
+            print(f"Audio skipped ({e}). Publishing the written Floorcast instead.")
+
     webpage.add_forecast(today, script, video_file, data, recs, items, predicted,
-                         video_url=video_url)
+                         video_url=video_url, audio_file=audio_file)
     print("Web page updated.")
 
 
