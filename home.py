@@ -40,6 +40,9 @@ body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#eef2f5;
  .vbox video{aspect-ratio:9/16;object-position:72% 50%;max-height:78vh}
  .cues{left:4%;right:4%;top:auto;bottom:70px;width:auto}
  .cue b{font-size:1.15rem}}
+a.alertbar{display:flex;justify-content:space-between;align-items:center;gap:10px;
+ flex-wrap:wrap;text-decoration:none;color:inherit}
+a.alertbar .more{font-weight:600;font-size:.85rem;opacity:.9;text-decoration:underline}
 .hl{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
 .nowtemp{margin-left:auto;text-align:center;background:#ffffff26;border-radius:16px;padding:10px 16px;
          display:flex;flex-direction:column;align-items:center;min-width:96px}
@@ -201,7 +204,10 @@ def _hero(data, day, video_file, script="", items=None):
         hi_lo_label = "Tonight's low"
         low = None
     short = p.get("short") or (p.get("detail") or "").split(".")[0]
-    alerts = "".join(f'<div class="alertbar">⚠ {esc(a["event"])}</div>'
+    nws = f"https://forecast.weather.gov/MapClick.php?lat={config.LAT}&lon={config.LON}"
+    alerts = "".join(f'<a class="alertbar" href="{nws}" target="_blank" rel="noopener" '
+                     f'title="{esc(a.get("headline") or "")}">⚠ {esc(a["event"])}'
+                     f'<span class="more">Details from the weather service →</span></a>'
                      for a in data["forecast"]["alerts"])
     vitem, vlabel = _latest_video(items or [], day)
     vurl = vitem["video_url"] if vitem else None

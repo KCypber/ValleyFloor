@@ -46,6 +46,13 @@ def main():
     except Exception as e:
         print(f"Model comparison skipped ({e}).")
 
+    try:
+        import lenticular
+        data["lenticular"] = lenticular.outlook(today)
+        print("Lenticular clouds:", data["lenticular"] or "not likely")
+    except Exception as e:
+        print(f"Lenticular check skipped ({e}).")
+
     if today.weekday() == 4:
         data["weekend_edition"] = True
     script = write_script(data)

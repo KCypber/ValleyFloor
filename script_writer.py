@@ -57,6 +57,9 @@ Rules:
 - If "on_this_day" is present, close with one short "on this day" note: the record high or
   low for today's date and the year it happened. If "record_watch" has anything, mention it
   earlier as a possible record. Keep it to a sentence or two.
+- If "lenticular" has a day in it, add one short, fun line that the mountain could grow a
+  lenticular cap cloud that day ("possible" = might, "likely" = good chance), so people
+  can look up. If it's empty or missing, say nothing about them.
 - Spell numbers the way a presenter would say them ("twenty-eight degrees").
 - Only use facts in the data below. Never invent readings.
 
