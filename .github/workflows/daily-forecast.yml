@@ -3,7 +3,7 @@ name: Daily Trout Lake forecast
 on:
   schedule:
     # 12:00 UTC = 4am Pacific in winter, 5am in summer. GitHub can start a few minutes late.
-    - cron: "0 12 * * *"
+    - cron: "30 12 * * *"
   workflow_dispatch:        # adds a "Run workflow" button for testing by hand
     inputs:
       make_video:
