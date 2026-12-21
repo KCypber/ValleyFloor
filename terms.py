@@ -156,4 +156,5 @@ accept the current terms.</p>
 <h2>10. Law and contact</h2>
 <p>These terms are governed by the laws of the State of Washington. Questions or corrections:
 <a href="mailto:{contact}">{contact}</a>.</p>
-</main></body></html>"""
+</main>{counter()}
+</body></html>"""
