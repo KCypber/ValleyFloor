@@ -82,7 +82,7 @@ snow at the Sno-Parks? How cold will it get tonight?</p>
 
 <h2>Who's behind it</h2>
 <p>{name} is run by {op} as a community project. It's free, there are no ads, and we don't
-collect or sell your data. It isn't a business, and it isn't connected to the National
+collect or sell personal data. We count visits with GoatCounter, which doesn't use cookies. It isn't a business, and it isn't connected to the National
 Weather Service or any government agency.</p>
 
 <h2>Please use it wisely</h2>

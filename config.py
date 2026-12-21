@@ -131,4 +131,4 @@ SHOW_RECENT = 7                         # past forecasts shown on the home page
 
 # Visitor counts: the name picked at goatcounter.com (e.g. "valleyfloor" for valleyfloor.goatcounter.com).
 # Leave empty to switch counting off.
-GOATCOUNTER_CODE = ""
+GOATCOUNTER_CODE = "troutlakeweather"
