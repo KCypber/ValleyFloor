@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://kcypber.github.io/ParkdaleWeather/sitemap.xml
+Sitemap: https://parkdaleweather.com/sitemap.xml

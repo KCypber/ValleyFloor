@@ -1,7 +1,7 @@
 """Settings for Parkdale Weather. Edit these to taste."""
 
 SITE_NAME = "Parkdale Weather"
-SITE_URL = "https://kcypber.github.io/ParkdaleWeather"   # change to the custom domain once it is set up
+SITE_URL = "https://parkdaleweather.com"
 FORECAST_NAME = "Daily Forecast"      # what the spoken forecast is called
 # Shown on the terms of use page.
 OPERATOR_NAME = "a Columbia Gorge resident"
@@ -13,7 +13,7 @@ LAT, LON = 45.5170, -121.5960          # Parkdale, OR
 TOWN_ELEVATION_FT = 1740
 
 # Weather.gov asks every caller to identify itself with a contact address.
-USER_AGENT = "ParkdaleWeather (kcypber.github.io/ParkdaleWeather)"
+USER_AGENT = "ParkdaleWeather (parkdaleweather.com)"
 
 # Neighbors' backyard stations on Weather Underground (station IDs from
 # wunderground.com, e.g. "KORMOUNT14"). Leave empty until you have permission.

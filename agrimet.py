@@ -35,12 +35,27 @@ def _csv(url):
     return [dict(zip(head, r)) for r in rows[1:] if len(r) == len(head)]
 
 
+CODES = "&".join(f"pcode={c}" for c in ("OB", "TU", "WS", "WG", "WD"))
+
+
+def _rows(hours):
+    base = f"{BASE}instant.pl?station={config.AGRIMET_STATION}&format=csv"
+    if hours <= 400:
+        return _csv(f"{base}&back={hours}&{CODES}")
+    day, rows = date.today() - timedelta(days=hours // 24), []     # long spans, a month at a time
+    while day <= date.today():
+        end = min(day + timedelta(days=29), date.today())
+        rows += _csv(f"{base}&year={day.year}&month={day.month}&day={day.day}"
+                     f"&year={end.year}&month={end.month}&day={end.day}&{CODES}")
+        day = end + timedelta(days=1)
+    return rows
+
+
 @functools.lru_cache(maxsize=None)
 def recent(hours):
     """15-minute readings, oldest first. Lone spikes in temperature are dropped."""
-    codes = "&".join(f"pcode={c}" for c in ("OB", "TU", "WS", "WG", "WD"))
     out = []
-    for r in _csv(f"{BASE}instant.pl?station={config.AGRIMET_STATION}&format=csv&back={hours}&{codes}"):
+    for r in _rows(hours):
         try:
             t = datetime.strptime(r["datetime"].strip(), "%Y-%m-%d %H:%M").replace(tzinfo=TZ)
         except ValueError:
