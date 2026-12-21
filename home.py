@@ -352,6 +352,8 @@ def _mountain(data):
             bits.append(f'{s["snow_depth_in"]:.0f}" deep')
         if s.get("new_snow_24h_in"):
             bits.append(f'+{s["new_snow_24h_in"]:.0f}" new')
+        if s.get("depth_note"):
+            bits.append(s["depth_note"])
         if s.get("pct_of_normal") is not None:
             bits.append(f'{s["pct_of_normal"]}% of normal')
         if bits:

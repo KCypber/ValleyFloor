@@ -60,6 +60,8 @@ Rules:
 - If "lenticular" has a day in it, add one short, fun line that the mountain could grow a
   lenticular cap cloud that day ("possible" = might, "likely" = good chance), so people
   can look up. If it's empty or missing, say nothing about them.
+- If a snow site has "depth_note", its depth sensor is broken: don't quote a depth for it;
+  you can still give its percent of normal.
 - Spell numbers the way a presenter would say them ("twenty-eight degrees").
 - Only use facts in the data below. Never invent readings.
 

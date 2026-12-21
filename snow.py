@@ -91,6 +91,14 @@ def snotel(today):
                 "temp_time": temp[-1]["date"] if temp else None}
         if swe and swe[-1].get("median"):
             site["pct_of_normal"] = round(100 * swe[-1]["value"] / swe[-1]["median"])
+        # A stuck depth sensor: the same depth for 4+ days while the snow's water content
+        # (a separate sensor) keeps rising. Don't show or use a depth we can't trust.
+        if (len(depth) >= 4 and len({d["value"] for d in depth[-4:]}) == 1 and len(swe) >= 4
+                and swe[-1]["value"] - swe[-4]["value"] >= 0.5):
+            print(f"{site['name']}: depth sensor stuck at {depth[-1]['value']}\" "
+                  f"while water content rose {swe[-1]['value'] - swe[-4]['value']:.1f}\"")
+            site.update(snow_depth_in=None, new_snow_24h_in=None, depth_change_7d_in=None,
+                        depth_note="depth sensor not updating")
         sites.append(site)
     return sorted(sites, key=lambda s: s["elevation_ft"] or 0)
 
@@ -160,10 +168,35 @@ def gather(grid, today, town_temp_f):
         out["observed"] = observed_snow_level(town_temp_f, out["snotel"])
     except Exception as e:
         print(f"SNOTEL unavailable today ({e}).")
+    depth = None
     try:
-        depth, _ = town_snow_depth(today)
-        out["town_depth_in"] = depth
-        out["park_depth_in"] = park_depths(depth, out["snotel"])
+        depth, _ = town_snow_depth(today)       # NOAA's measured depth: often days late
     except Exception as e:
-        print(f"Town snow depth unavailable ({e}).")
+        print(f"NOAA town snow depth unavailable ({e}).")
+    if depth is None:
+        try:
+            depth = model_town_depth()
+            out["town_depth_source"] = "model"
+            print(f"Town snow depth from the forecast model: {depth}\"")
+        except Exception as e:
+            print(f"Model town snow depth unavailable ({e}).")
+    out["town_depth_in"] = depth
+    out["park_depth_in"] = park_depths(depth, out["snotel"])
     return out
+
+
+def model_town_depth():
+    """Snow on the ground in town right now, from the forecast model (Open-Meteo), in inches."""
+    for attempt in range(3):
+        try:
+            r = requests.get("https://api.open-meteo.com/v1/forecast", params={
+                "latitude": config.LAT, "longitude": config.LON, "current": "snow_depth"},
+                timeout=45)
+            r.raise_for_status()
+            m = r.json()["current"]["snow_depth"]
+            if m is None:
+                raise ValueError("no value")
+            return round(m * 39.37)
+        except Exception as e:
+            err = e
+    raise err
