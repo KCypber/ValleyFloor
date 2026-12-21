@@ -113,6 +113,22 @@
         "label": "Records",
         "value": "50\u00b0 (1965) / \u22126\u00b0 (1984)"
       }
+    ],
+    "actual": {
+      "high": 34,
+      "low": 32,
+      "precip_in": 0.02,
+      "snow_in": 3.0,
+      "source": "a neighbour's weather station in Trout Lake"
+    },
+    "score": [
+      {
+        "what": "Sunday morning's low",
+        "forecast": 27,
+        "actual": 32,
+        "miss": 5,
+        "verdict": "Close"
+      }
     ]
   },
   {
@@ -128,11 +144,11 @@
       "snow_in": null
     },
     "actual": {
-      "high": 36,
-      "low": 30,
-      "precip_in": null,
-      "snow_in": null,
-      "source": "the Trout Lake weather station (CW4887)"
+      "high": 38,
+      "low": 32,
+      "precip_in": 0.36,
+      "snow_in": 6.5,
+      "source": "a neighbour's weather station in Trout Lake"
     },
     "score": []
   }
