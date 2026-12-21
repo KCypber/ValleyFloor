@@ -25,6 +25,32 @@
  .air .rating{font-weight:700;text-transform:uppercase;font-size:.8rem;letter-spacing:.05em}
  .score td.v{font-weight:700} .v.nailed{color:#1e8449} .v.close{color:#b9770e} .v.missed{color:#c0392b}
  .good .rating{color:#1e8449} .fair .rating{color:#b9770e} .poor .rating{color:#c0392b}
+html[data-theme="dark"] body{background:#0f1720;color:#e5ecf2}
+html[data-theme="dark"] main,.al,.none{background:#18232f;box-shadow:none}
+html[data-theme="dark"] .tile{background:#223040}
+html[data-theme="dark"] .tile small,small,.src,.upd,.lead{color:#9fb3c4}
+html[data-theme="dark"] .short{background:#2b2418;border-color:#6b5532;color:#f0e2c8}
+html[data-theme="dark"] a{color:#7fb8e6}
+html[data-theme="dark"] .safety{background:#2b2418;border-color:#6b5532;color:#f0e2c8}
+html[data-theme="dark"] .safety a{color:#f5b041}
+html[data-theme="dark"] header{background:#0b1622}
+html[data-theme="dark"] table,td,th{border-color:#26333f}
+html[data-theme="dark"] th{background:#223040}
+html[data-theme="dark"] .card{background:#18232f}
+@media (prefers-color-scheme:dark){
+html:not([data-theme="light"]) body{background:#0f1720;color:#e5ecf2}
+html:not([data-theme="light"]) main,.al,.none{background:#18232f;box-shadow:none}
+html:not([data-theme="light"]) .tile{background:#223040}
+html:not([data-theme="light"]) .tile small,small,.src,.upd,.lead{color:#9fb3c4}
+html:not([data-theme="light"]) .short{background:#2b2418;border-color:#6b5532;color:#f0e2c8}
+html:not([data-theme="light"]) a{color:#7fb8e6}
+html:not([data-theme="light"]) .safety{background:#2b2418;border-color:#6b5532;color:#f0e2c8}
+html:not([data-theme="light"]) .safety a{color:#f5b041}
+html:not([data-theme="light"]) header{background:#0b1622}
+html:not([data-theme="light"]) table,td,th{border-color:#26333f}
+html:not([data-theme="light"]) th{background:#223040}
+html:not([data-theme="light"]) .card{background:#18232f}
+}
 
 .safety{background:#fef5e7;border:1px solid #f5cba7;border-radius:14px;padding:12px 14px;
         margin:14px 0;font-size:.85rem;line-height:1.45;color:#6e2c00}
@@ -43,7 +69,7 @@
 <b>⚠️ Estimates only, not an official forecast.</b> Weather can change fast, especially on
 Mount Adams. Before heading out or making safety decisions, check the
 <a href="https://forecast.weather.gov/MapClick.php?lat=45.9993&lon=-121.5281">National Weather Service</a> and its warnings.
-In an emergency, call 911. <a href="terms.html">Terms of use</a></div>
+In an emergency, call 911. <a href="terms.html">Terms of use</a></div><script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <p class="note">Forecasts: National Weather Service and neighbourhood stations.
 Records: NOAA, Mount Adams Ranger Station, Trout Lake (1,950 ft). Satellite: NOAA GOES-West. The presenter is AI-generated.</p>
 </body></html>
