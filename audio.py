@@ -24,7 +24,7 @@ def make_audio(script, out_path):
         "audioConfig": {"audioEncoding": "MP3", "sampleRateHertz": 24000,
                         **({"speakingRate": config.TTS_RATE} if config.TTS_RATE != 1.0 else {})}})
     if r.status_code >= 400:
-        raise RuntimeError(f"Text-to-Speech {r.status_code}: {r.text[:300]}")
+        raise RuntimeError(f"Text-to-Speech {r.status_code}: {" ".join(r.text.split())[:900]}")
     with open(out_path, "wb") as f:
         f.write(base64.b64decode(r.json()["audioContent"]))
     return out_path
