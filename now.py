@@ -15,17 +15,22 @@ import config
 def main():
     r = requests.get("https://api.open-meteo.com/v1/forecast", params={
         "latitude": config.LAT, "longitude": config.LON,
-        "current": "temperature_2m,apparent_temperature",
+        "current": "temperature_2m,apparent_temperature,pressure_msl",
+        "hourly": "pressure_msl", "past_hours": 3, "forecast_hours": 1,
         "temperature_unit": "fahrenheit", "timezone": "UTC"}, timeout=30)
     r.raise_for_status()
     cur = r.json()["current"]
+    hp = [v for v in r.json()["hourly"]["pressure_msl"] if v is not None]
+    change = cur["pressure_msl"] - hp[0] if hp else 0          # hPa over ~3 hours
+    trend = "rising" if change >= 1 else "falling" if change <= -1 else "steady"
     out = {"temp": round(cur["temperature_2m"]),
+           "pressure_in": round(cur["pressure_msl"] * 0.02953, 2), "trend": trend,
            "feels": round(cur["apparent_temperature"]),
            "time": datetime.now(timezone.utc).isoformat(timespec="minutes")}
     os.makedirs(config.SITE_DIR, exist_ok=True)
     with open(os.path.join(config.SITE_DIR, "now.json"), "w") as f:
         json.dump(out, f)
-    print(f"Now: {out['temp']}°F (feels {out['feels']}°F)")
+    print(f"Now: {out['temp']}°F (feels {out['feels']}°F), {out['pressure_in']} in, {trend}")
 
 
 if __name__ == "__main__":

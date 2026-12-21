@@ -43,6 +43,8 @@ body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#eef2f5;
 a.alertbar{display:flex;justify-content:space-between;align-items:center;gap:10px;
  flex-wrap:wrap;text-decoration:none;color:inherit}
 a.alertbar .more{font-weight:600;font-size:.85rem;opacity:.9;text-decoration:underline}
+.baro{font-size:.75rem;font-weight:600;margin-top:6px;opacity:.9;white-space:nowrap}
+.baro:empty{display:none}
 .hl{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
 .nowtemp{margin-left:auto;text-align:center;background:#ffffff26;border-radius:16px;padding:10px 16px;
          display:flex;flex-direction:column;align-items:center;min-width:96px}
@@ -219,7 +221,8 @@ def _hero(data, day, video_file, script="", items=None):
     now_t = data["forecast"].get("temp_now")
     now_html = (f'<div class="nowtemp" id="nowbox"><span class="lbl">Right now</span>'
                 f'<span class="big" id="nowtemp">{now_t}°</span>'
-                f'<span class="lbl" id="nowtime">this morning</span></div>'
+                f'<span class="lbl" id="nowtime">this morning</span>'
+                f'<span class="baro" id="baro"></span></div>'
                 if now_t is not None else "")
     return f"""<div class="hero">
  <div class="brand"><b>{esc(config.SITE_NAME.upper())}</b><span><a href="about.html">About</a> · <a href="records.html">Records →</a></span></div>
@@ -532,5 +535,7 @@ fetch("now.json?"+Date.now()).then(r=>r.json()).then(d=>{{
  const age=(Date.now()-new Date(d.time))/60000; if(!(age<120))return;
  document.getElementById("nowtemp").textContent=d.temp+"°";
  document.getElementById("nowtime").textContent=new Date(d.time).toLocaleTimeString([],{{hour:"numeric",minute:"2-digit"}});
+ if(d.pressure_in){{var a={{rising:"↑",falling:"↓",steady:"→"}}[d.trend]||"";
+  document.getElementById("baro").textContent="Barometer "+d.pressure_in.toFixed(2)+" in "+a+" "+d.trend;}}
 }}).catch(()=>{{}});
 </script></body></html>"""
