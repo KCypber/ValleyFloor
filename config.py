@@ -5,7 +5,7 @@ SITE_URL = "https://parkdaleweather.com"
 FORECAST_NAME = "Daily Forecast"      # what the spoken forecast is called
 # Shown on the terms of use page.
 OPERATOR_NAME = "a Columbia Gorge resident"
-CONTACT_EMAIL = "your-email@example.com"
+CONTACT_EMAIL = "hello@parkdaleweather.com"
 TERMS_UPDATED = "December 21, 2026"
 TOWN = "Parkdale"
 REGION = "Hood River County, Oregon"

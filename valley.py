@@ -5,7 +5,8 @@ warm. Our number is half the National Blend of Models (already tuned to local st
 the best single source here) and half the other models, each nudged by half of how far off it
 has usually been against the lows measured in town over the last month.
 
-See config.VALLEY_CORRECTION: only switched on if tests against the Parkdale station support it.
+Switched off (config.VALLEY_CORRECTION). Tested on 79 nights, Sep-Dec 2026: the blend missed by
+3.5 degrees, no better than the NBM alone at 3.4. The other models missed by 4.9.
 
 "Low" here means the coldest it gets from midnight to 9am.
 """

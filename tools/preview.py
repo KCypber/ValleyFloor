@@ -20,6 +20,8 @@ for b in (1, 2, 3): P("actual", today - timedelta(days=b), scorecard.actual(toda
 data["models"] = models.run(data, today, items); P("models", data["models"]["tomorrow"])
 data["cues"] = []
 webpage.add_forecast(today, "This is a preview. The first real spoken forecast is made after launch.", None, data, recs, items, scorecard.prediction(data, today))
+if "--test-lows" not in sys.argv:
+    sys.exit()
 meas = agrimet.morning_lows(); hist = agrimet.history(today - timedelta(days=92)); highs = {r["DATE"]: r["TMAX"] for r in hist}
 P("mornings", len(meas))
 valley.HISTORY_DAYS = 30

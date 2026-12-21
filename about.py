@@ -77,7 +77,8 @@ Will the smoke clear?</p>
 
 <h2>Who's behind it</h2>
 <p>{name} is an independent local project run by {op}. It isn't connected to the National Weather
-Service or any government agency.</p>
+Service or any government agency. Questions, ideas or a correction? Write to
+<a href="mailto:{esc(config.CONTACT_EMAIL)}">{esc(config.CONTACT_EMAIL)}</a>.</p>
 
 <h2>Please use it wisely</h2>
 <p>This site gives estimates, and estimates can be wrong. Don't use it as your only guide for frost
