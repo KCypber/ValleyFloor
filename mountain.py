@@ -1,13 +1,13 @@
-"""Draws the Mount Adams snow-level graphic as an SVG.
+"""Draws the Mount Hood snow-level graphic as an SVG.
 
-Default: a drawn Mount Adams, seen from Trout Lake, with forest, rock and snow, the
+Default: a drawn Mount Hood, seen from town, with forest, rock and snow, the
 snow painted down to the forecast snow level, horizontal elevation lines, the town
 and the SNOTEL snow sites marked, and falling snow or rain when it's stormy.
 
-Picture mode (the default now): MOUNTAIN_PHOTO in config.py points to the Mount Adams
-illustration in assets/. Its traced outline (assets/adams.json) lets the day's snow be
+Picture mode (the default now): MOUNTAIN_PHOTO in config.py points to the Mount Hood
+illustration in assets/. Its traced outline (assets/hood.json) lets the day's snow be
 painted onto the mountain only, down to the snow level. Heights use a straight scale set
-by PHOTO_TOP_FT / PHOTO_BOTTOM_FT, lined up so the summit sits at 12,276 ft. It's an
+by PHOTO_TOP_FT / PHOTO_BOTTOM_FT, lined up so the summit sits at 11,239 ft. It's an
 approximation: a picture has perspective, so the lines are a guide, not a survey.
 To go back to the drawn mountain, set MOUNTAIN_PHOTO = "".
 """
@@ -22,13 +22,12 @@ import config
 W, H = 800, 460
 PAD = 46          # a strip of ground under the picture, so low snow-level labels aren't cut off
 TOP_FT, BOTTOM_FT = 13000, 1500
-SUMMIT_FT = 12276
+SUMMIT_FT = config.SUMMIT_FT
 
-# Silhouette of Adams from the south: (x, elevation in feet)
-PROFILE = [(0, 1950), (110, 1950), (170, 2300), (240, 3300), (300, 4700), (350, 6400),
-           (395, 8300), (430, 10000), (460, 11400), (485, 12100), (505, SUMMIT_FT),
-           (530, 12150), (565, 11400), (605, 10000), (650, 8400), (700, 6700),
-           (750, 5200), (800, 4300)]
+# Simple stand-in silhouette, only used if the picture is missing: (x, elevation in feet)
+PROFILE = [(0, 3900), (110, 4800), (200, 5800), (290, 7000), (370, 8300), (430, 9700),
+           (470, 10700), (505, SUMMIT_FT), (540, 10500), (590, 9200), (650, 7900), (720, 6700),
+           (800, 5700)]
 
 
 BREAK_FT, LOW_SHARE = 7000, 0.62
@@ -139,7 +138,7 @@ def svg(data):
 <image href="{escape(photo)}" x="0" y="0" width="{W}" height="{H}" preserveAspectRatio="none"/>
 {storm}
 <rect x="0" y="0" width="{W}" height="{snow_y + 10:.1f}" fill="url(#snowfade)" clip-path="url(#mtn)"/>
-<text x="{sx}" y="{sy - 12:.1f}" text-anchor="middle" class="lbl">Mount Adams · 12,276 ft</text>"""
+<text x="{sx}" y="{sy - 12:.1f}" text-anchor="middle" class="lbl">{config.MOUNTAIN_NAME} · {config.SUMMIT_FT:,} ft</text>"""
     else:
         H = 460
         top, bottom = TOP_FT, BOTTOM_FT
@@ -163,10 +162,10 @@ def svg(data):
 <rect x="0" y="0" width="{W}" height="{snow_y + 14:.1f}" fill="url(#snowfade)" clip-path="url(#mtn)"/>
 <path d="M505,{y(SUMMIT_FT):.1f} L530,{y(12150):.1f} L565,{y(11400):.1f} L605,{y(10000):.1f} L650,{y(8400):.1f} L700,{y(6700):.1f} L750,{y(5200):.1f} L800,{y(4300):.1f} L800,{H} L560,{H} L540,{y(6000):.1f} L520,{y(9000):.1f} Z" fill="#1b2f45" opacity=".16"/>
 <path d="M470,{y(11800):.1f} L452,{y(9800):.1f} L462,{y(8200):.1f} M540,{y(11900):.1f} L572,{y(10200):.1f} L590,{y(8800):.1f} M500,{y(12000):.1f} L507,{y(10400):.1f}" stroke="#aab7b8" stroke-width="2" fill="none" opacity=".55"/>
-<text x="505" y="{y(SUMMIT_FT) - 10:.1f}" text-anchor="middle" class="lbl">Mount Adams · 12,276 ft</text>"""
+<text x="505" y="{y(SUMMIT_FT) - 10:.1f}" text-anchor="middle" class="lbl">{config.MOUNTAIN_NAME} · {config.SUMMIT_FT:,} ft</text>"""
 
     marks = ""
-    # Trout Lake
+    # town
     tx, ty = (600 if photo else 70), y(config.TOWN_ELEVATION_FT, top, bottom)
     label_y = ty - 14 if photo else ty + 24
     marks += (f'<circle cx="{tx}" cy="{ty:.1f}" r="7" fill="#f5b041" stroke="#fff" stroke-width="2"/>'
@@ -175,10 +174,13 @@ def svg(data):
     for i, s in enumerate(sorted(sn.get("snotel", []), key=lambda s: s.get("elevation_ft") or 0)):
         if not s.get("elevation_ft"):
             continue
-        sx = _left_slope_x(s["elevation_ft"]) if not photo else 230
+        sx = _left_slope_x(s["elevation_ft"]) if not photo else 392
         sy = y(s["elevation_ft"], top, bottom)
         depth = f' · {s["snow_depth_in"]:.0f}" deep' if s.get("snow_depth_in") is not None else ""
         ly = sy - 14 - i * 30
+        for f in [today, tomorrow]:              # keep labels clear of the snow-level lines
+            if f and abs(ly + 3 - y(f["lowest_ft"], top, bottom)) < 15:
+                ly = y(f["lowest_ft"], top, bottom) - 22
         marks += (f'<line x1="{sx:.0f}" y1="{sy:.1f}" x2="{sx + 14:.0f}" y2="{ly + 4:.1f}" stroke="#1b2f45" stroke-width="1.5"/>'
                   f'<circle cx="{sx:.0f}" cy="{sy:.1f}" r="5" fill="#2471a3" stroke="#fff" stroke-width="2"/>'
                   f'<text x="{sx + 18:.0f}" y="{ly + 8:.1f}" class="lbl sm site">'
@@ -207,7 +209,7 @@ def svg(data):
     precip = _precip(level, snow_text, rain_text) if wet else ""
     ground = f'<rect x="0" y="{H - 1}" width="{W}" height="{PAD + 1}" fill="#3e5049"/>'
     return f"""<svg viewBox="0 0 {W} {H + PAD}" xmlns="http://www.w3.org/2000/svg" role="img"
- aria-label="Mount Adams with today's snow level" class="mtn">
+ aria-label="{config.MOUNTAIN_NAME} with today's snow level" class="mtn">
 <style>
  .el{{font:700 12px system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:#0007;stroke-width:3px}}
  .lbl{{font:700 14px system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:#0006;stroke-width:3px}}

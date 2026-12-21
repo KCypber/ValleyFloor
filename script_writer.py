@@ -9,7 +9,7 @@ import config
 
 
 def big_day(data):
-    """True when there's extra content worth a longer Floorcast."""
+    """True when there's extra content worth a longer forecast."""
     fc = data.get("forecast", {})
     snow = (data.get("snow") or {}).get("forecast") or []
     aq = data.get("aqi") or {}
@@ -31,13 +31,15 @@ Rules:
 - No more than {words} words (about {seconds} seconds). Shorter is fine; never pad. Written to be spoken aloud. No headings, no stage directions, no emoji.
 - Open with a greeting and the date, then today, tonight, and tomorrow. Give tomorrow's
   high, low, sky and any snow clearly (use "five_day"), then a quick nod to the days after.
-- Lows: use the ones in "periods" and "five_day". Tonight's is our own, adjusted for the
-  cold valley floor. Ignore "nws_temp" and don't quote another model's low for tonight.
+- Lows: use the ones in "periods" and "five_day". If a night has "nws_temp", that low is
+  our own, adjusted for the valley. Ignore "nws_temp" and don't quote another model's low for tonight.
+- From March through June, orchards are budding and blooming: if tonight's or tomorrow night's
+  low is 36 or colder, say plainly that frost is possible. Never say an orchard is safe from frost.
 - If there are weather alerts, lead with them clearly and calmly, and tell people to follow
   the National Weather Service warnings. Never tell anyone a trip, climb, drive or burn is
   safe; describe the weather and leave the decision to them.
 - When the neighborhood station readings differ from the regional forecast, trust them
-  for what is happening right now, and say so in a natural way ("our station on the valley floor is reading...").
+  for what is happening right now, and say so in a natural way ("the station here in the valley is reading...").
 - Include one short "air" line from "air": is the air mixing well today, and is an inversion
   (trapped smoke) coming in the next two days? Say which day. Do NOT give burning advice:
   no tips on fires, wood, or the best time to light up. That's on the website, not in the video.
@@ -54,9 +56,9 @@ Rules:
 - If "yesterday_check" has results, include one quick, good-humored line on how
   yesterday's forecast did ("I said thirty-eight, we hit forty-one"). Own the misses. Each row's "what" says which
   day it was; if that isn't yesterday, name the day.
-- If "weekend_edition" is true, this is the Friday weekend Floorcast: cover today, then
+- If "weekend_edition" is true, this is the Friday weekend forecast: cover today, then
   Saturday and Sunday in a bit more detail (snow at the Sno-Parks, the drive up),
-  and call it the weekend Floorcast.
+  and call it the weekend forecast.
 - If "on_this_day" is present, close with one short "on this day" note: the record high or
   low for today's date and the year it happened. If "record_watch" has anything, mention it
   earlier as a possible record. Keep it to a sentence or two.

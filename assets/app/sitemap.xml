@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
- <url><loc>https://troutlakeweather.com/</loc><changefreq>hourly</changefreq><priority>1.0</priority></url>
- <url><loc>https://troutlakeweather.com/about.html</loc><changefreq>monthly</changefreq></url>
- <url><loc>https://troutlakeweather.com/records.html</loc><changefreq>daily</changefreq></url>
- <url><loc>https://troutlakeweather.com/alerts.html</loc><changefreq>hourly</changefreq></url>
- <url><loc>https://troutlakeweather.com/terms.html</loc><changefreq>yearly</changefreq></url>
+ <url><loc>https://kcypber.github.io/ParkdaleWeather/</loc><changefreq>hourly</changefreq><priority>1.0</priority></url>
+ <url><loc>https://kcypber.github.io/ParkdaleWeather/about.html</loc><changefreq>monthly</changefreq></url>
+ <url><loc>https://kcypber.github.io/ParkdaleWeather/records.html</loc><changefreq>daily</changefreq></url>
+ <url><loc>https://kcypber.github.io/ParkdaleWeather/alerts.html</loc><changefreq>hourly</changefreq></url>
+ <url><loc>https://kcypber.github.io/ParkdaleWeather/terms.html</loc><changefreq>yearly</changefreq></url>
 </urlset>

@@ -1,12 +1,12 @@
-"""Zoomed-in satellite loop around Trout Lake.
+"""Zoomed-in satellite loop around Parkdale.
 
 Every run downloads the latest frames of NOAA's GOES-West "Pacific Northwest" view
 (GeoColor: true color by day, infrared clouds and city lights at night), crops them to
-a box around Mount Adams and the Gorge, marks Trout Lake, and saves a small looping
+a box around Mount Hood and the Gorge, marks Parkdale, and saves a small looping
 animation to docs/sat-loop.webp plus the newest still frame to docs/sat-latest.jpg.
 
 Run it with --calibrate to save one full, uncropped frame to docs/sat-calibrate.jpg,
-which is used to set SAT_CROP and SAT_TROUT_LAKE_XY in config.py.
+which is used to set SAT_CROP and SAT_TOWN_XY in config.py.
 """
 
 import io
@@ -48,7 +48,7 @@ def crop(img, scale=1):
     out = img.crop((x0, y0, x1, y1)).resize((config.SAT_OUT_PX, config.SAT_OUT_PX),
                                             Image.LANCZOS)
     out = out.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
-    tx, ty = (v * scale for v in config.SAT_TROUT_LAKE_XY)
+    tx, ty = (v * scale for v in config.SAT_TOWN_XY)
     s = config.SAT_OUT_PX / (x1 - x0)
     px, py = (tx - x0) * s, (ty - y0) * s
     d = ImageDraw.Draw(out)

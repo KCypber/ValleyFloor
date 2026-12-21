@@ -1,6 +1,6 @@
-// The Valley Floor: always try the network first so the forecast is fresh;
+// Parkdale Weather: always try the network first so the forecast is fresh;
 // fall back to the last copy when there's no signal.
-const CACHE = "valleyfloor-v1";
+const CACHE = "parkdale-v1";
 self.addEventListener("install", e => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {

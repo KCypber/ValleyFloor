@@ -1,8 +1,8 @@
-"""Audio-only Floorcast: reads the script aloud with Google Cloud Text-to-Speech.
+"""Audio-only forecast: reads the script aloud with Google Cloud Text-to-Speech.
 
 Uses GOOGLE_WEATHER_API_KEY (the same Google Cloud project), so the Text-to-Speech API has to
 be switched on in that project. The free tier covers a daily forecast many times over.
-Writes docs/floorcast.mp3. Not stored in git: both deploy jobs carry it forward.
+Writes docs/forecast.mp3. Not stored in git: both deploy jobs carry it forward.
 """
 import base64
 import os

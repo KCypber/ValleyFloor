@@ -1,4 +1,4 @@
-"""Pull the forecast for Trout Lake from the National Weather Service,
+"""Pull the forecast for Parkdale from the National Weather Service,
 plus current readings from any neighborhood stations."""
 
 import os
@@ -131,31 +131,23 @@ def drop_overnight(periods, today):
 def gather(today):
     forecast = nws_forecast()
     forecast["periods"] = drop_overnight(forecast["periods"], today)
+    if config.VALLEY_CORRECTION:
+        try:
+            import valley
+            valley.apply(forecast, valley.lows(today))
+        except Exception as e:
+            print(f"Valley correction skipped, using the weather service's lows ({e}).")
     try:
-        import valley
-        valley.apply(forecast, valley.lows(today))
-    except Exception as e:
-        print(f"Valley correction skipped, using the weather service's lows ({e}).")
-    got = None
-    try:
-        import neighbor
-        n = neighbor.latest()
-        if n:
-            got = (n["temp"], n["time"].astimezone(snow.TZ))
-            print("Using the neighbor's station.")
-    except Exception as e:
-        print(f"Neighbor's station unavailable ({e}).")
-    try:
-        import station
-        got = got or station.latest()
+        import agrimet
+        got = agrimet.latest()
         if got:
-            forecast["temp_now"] = got[0]
-            forecast["temp_now_source"] = f"measured in Trout Lake at {got[1]:%-I:%M %p}"
-            print(f"Trout Lake station: {got[0]}°F at {got[1]:%-I:%M %p}")
+            forecast["temp_now"] = round(got["temp"])
+            forecast["temp_now_source"] = f"measured in Parkdale at {got['time']:%-I:%M %p}"
+            print(f"Parkdale station: {got['temp']:.0f}°F at {got['time']:%-I:%M %p}")
         else:
-            print("Trout Lake station: no recent reading.")
+            print("Parkdale station: no recent reading.")
     except Exception as e:
-        print(f"Trout Lake station unavailable ({e}).")
+        print(f"Parkdale station unavailable ({e}).")
     stations = local_stations()
     grid = forecast.pop("_grid")
     # Town temperature: neighbors' stations if we have them, else the forecast.

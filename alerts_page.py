@@ -1,4 +1,4 @@
-"""alerts.html: the full text of any active weather service warnings for Trout Lake.
+"""alerts.html: the full text of any active weather service warnings for Parkdale.
 
 The page shows the copy saved at build time, then asks the weather service for the latest
 in the browser, so a warning issued or canceled during the day shows up right away.
@@ -23,7 +23,7 @@ def _card(a):
 
 
 def page(alerts):
-    saved = "".join(_card(a) for a in alerts) or '<p class="none">No active warnings for Trout Lake right now.</p>'
+    saved = "".join(_card(a) for a in alerts) or f'<p class="none">No active warnings for {esc(config.TOWN)} right now.</p>'
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -56,7 +56,7 @@ fetch("https://api.weather.gov/alerts/active?point={config.LAT},{config.LON}").t
   return '<article class="al"><h2>⚠ '+esc(p.event)+'</h2><p class="hd">'+esc(p.headline)+'</p>'+paras(p.description)+
    (p.instruction?'<h3>What to do</h3>'+paras(p.instruction):"")+
    '<p class="src">Issued by '+esc(p.senderName)+'. Areas: '+esc(p.areaDesc)+'</p></article>';}}).join("")
-  :'<p class="none">No active warnings for Trout Lake right now.</p>';
+  :'<p class="none">No active warnings for {esc(config.TOWN)} right now.</p>';
  document.getElementById("upd").textContent="Up to date as of "+new Date().toLocaleTimeString([],{{hour:"numeric",minute:"2-digit"}})+".";
 }}).catch(function(){{}});
 </script>

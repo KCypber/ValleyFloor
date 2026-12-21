@@ -1,4 +1,4 @@
-"""Air Quality Index (US AQI) for Trout Lake: right now, and the worst hour of each of the next three days.
+"""Air Quality Index (US AQI) for Parkdale: right now, and the worst hour of each of the next three days.
 
 Source: Open-Meteo's free air quality service (no key needed for non-commercial use),
 which serves the European CAMS air quality model. It's a model estimate for the area,
@@ -76,7 +76,7 @@ def _km(lat1, lon1, lat2, lon2):
 
 
 def purpleair_now():
-    """Median EPA-corrected AQI from the outdoor PurpleAir sensors nearest Trout Lake.
+    """Median EPA-corrected AQI from the outdoor PurpleAir sensors nearest Parkdale.
     Returns None without a key or without recent, reliable readings."""
     key = os.environ.get("PURPLEAIR_API_KEY")
     if not key:
@@ -134,7 +134,7 @@ def fetch(today):
     if measured and out:
         out["now"] = measured
         out["source"] = (f"right now: {measured['sensors']} PurpleAir sensor"
-                         f"{'s' if measured['sensors'] > 1 else ''} near Trout Lake, EPA-corrected; "
+                         f"{'s' if measured['sensors'] > 1 else ''} near {config.TOWN}, EPA-corrected; "
                          "3-day outlook: CAMS air quality model via Open-Meteo")
         out["measured"] = True
     return out

@@ -1,7 +1,7 @@
 import re
 """The visual home page. Built to be glanced at, not read:
-  1. Hero: big temperature, an icon, one line, and the Floorcast video
-  2. Mount Adams with today's snow level drawn on it
+  1. Hero: big temperature, an icon, one line, and the forecast video
+  2. Mount Hood with today's snow level drawn on it
   3. Burn and air: three days, color-coded
   4. How'd we do?: three quick ticks
   5. Today vs the record books: one bar
@@ -234,10 +234,10 @@ def _latest_video(items, day):
         d = date.fromisoformat(i["date"])
         if i.get("video_url") and 0 <= (day - d).days <= 4:
             if d == day:
-                label = "Today's weekend Floorcast" if d.weekday() == 4 else "Today's Floorcast"
+                label = "Today's weekend forecast" if d.weekday() == 4 else "Today's forecast"
             else:
-                label = (f"{d:%A}'s weekend Floorcast" if d.weekday() == 4
-                         else f"{d:%A}'s Floorcast")
+                label = (f"{d:%A}'s weekend forecast" if d.weekday() == 4
+                         else f"{d:%A}'s forecast")
             return i, label
     return None, None
 
@@ -261,14 +261,14 @@ def _cards(item):
 
 
 def _audio_box(item):
-    """Audio-only Floorcast: a play button, the data cards as they're mentioned, and the script."""
+    """Audio-only forecast: a play button, the data cards as they're mentioned, and the script."""
     script = esc(item.get("script", "")).replace("\n", "<br>")
-    return f"""<div class="cast">Today's Floorcast · listen</div>
+    return f"""<div class="cast">Today's forecast · listen</div>
 <div class="abox">
- <button class="aplay" id="aplay" aria-label="Play today's Floorcast">▶</button>
+ <button class="aplay" id="aplay" aria-label="Play today's forecast">▶</button>
  <div class="ainfo"><b>Today's forecast in about a minute</b>
   <div class="abar"><div id="aprog"></div></div><small id="atime">Tap play</small></div>
- <audio id="cast" preload="metadata" src="floorcast.mp3?d={esc(item["date"])}"></audio>
+ <audio id="cast" preload="metadata" src="forecast.mp3?d={esc(item["date"])}"></audio>
 </div>
 <div class="cues acues">{_cards(item)}</div>
 <details class="aread"><summary>Read along</summary><p>{script}</p></details>"""
@@ -311,7 +311,7 @@ def _hero(data, day, video_file, script="", items=None):
     video = (_audio_box(today_item) if has_audio else
              f'<div class="cast">{esc(vlabel)}</div>' + _video_box(vitem)
              if vurl else
-             (f'<div class="cast">Today\'s Floorcast</div><div class="castext">'
+             (f'<div class="cast">Today\'s forecast</div><div class="castext">'
               f'{esc(script).replace(chr(10), "<br>")}</div>' if script else ""))
     low_html = f" <small>/ {low}°</small>" if low is not None else ""
     now_t = data["forecast"].get("temp_now")
@@ -319,7 +319,7 @@ def _hero(data, day, video_file, script="", items=None):
     now_t = "–" if now_t is None else now_t
     return f"""<div class="hero">
  <div class="brand"><b>{esc(config.SITE_NAME.upper())}</b><span><a href="about.html">About</a><button class="themebtn" id="themebtn" aria-label="Light or dark mode">◐ Auto</button></span></div>
- <h1 class="vh">Trout Lake, WA weather forecast</h1>
+ <h1 class="vh">Parkdale, Oregon weather forecast</h1>
  <div class="day">{day:%A, %B %-d} · {esc(config.TOWN)}</div>
  <div class="now">
   <div class="panel">
@@ -386,7 +386,7 @@ def _sno_parks(sn):
            'sites, by elevation, so treat it as a rough guide.' if sn.get("park_depth_in") else "")
     return (f'<h2 style="margin-top:14px">Sno-Parks · if it\'s falling today</h2>'
             f'<div class="parks">{cells}</div>'
-            f'<p class="note">{est} 🅿️ A Washington Sno-Park permit is required in winter. '
+            f'<p class="note">{est} 🅿️ {esc(config.SNO_PARK_PERMIT)} '
             f'<a href="{esc(config.SNO_PARK_INFO_URL)}">Permits and park updates →</a></p>')
 
 
@@ -397,12 +397,12 @@ def _satellite():
     loop = esc(config.SATELLITE_LOOP_PAGE)
     return f"""<div class="card"><h2>From space · last 3 hours</h2>
 <a href="{loop}"><img class="sat" id="sat" src="sat-loop.webp" loading="lazy"
- alt="Satellite loop of the last few hours over Mount Adams and the Columbia River Gorge"></a>
+ alt="Satellite loop of the last few hours over Mount Hood and the Columbia River Gorge"></a>
 <div id="nasa" hidden style="margin-top:12px"><img class="sat" id="nasaimg" loading="lazy"
- style="aspect-ratio:auto" alt="Latest clear-day NASA satellite picture of Mount Adams and Trout Lake">
+ style="aspect-ratio:auto" alt="Latest clear-day NASA satellite picture of Mount Hood and Parkdale">
 <p class="note" id="nasanote">Sharper picture from NASA on the last clear day. You can see the
-snow line on Adams.</p></div>
-<p class="note">Infrared satellite, updated about every hour. Orange dot is Trout Lake.
+snow line on Mount Hood.</p></div>
+<p class="note">Infrared satellite, updated about every hour. Orange dot is Parkdale.
 Bright, colorful clouds are storms. <a href="{loop}">Wider view →</a></p>
 <script>
 // The NASA picture only shows when it was clear enough to see the ground.
@@ -411,7 +411,7 @@ fetch("space-snow.json?"+Date.now()).then(r=>r.json()).then(function(j){{
  im.onload=function(){{n.hidden=false;}}; im.src="space-snow.jpg?"+Date.now();
  var d=new Date(j.date+"T12:00");
  document.getElementById("nasanote").textContent="Sharper picture from NASA on the last clear day ("+
-  d.toLocaleDateString([],{{weekday:"long",month:"short",day:"numeric"}})+"). You can see the snow line on Adams.";
+  d.toLocaleDateString([],{{weekday:"long",month:"short",day:"numeric"}})+"). You can see the snow line on Mount Hood.";
 }}).catch(function(){{}});
 </script>
 <script>(function(){{var i=document.getElementById('sat');if(!i)return;var t=Date.now();
@@ -503,16 +503,16 @@ def _burn(data):
     if not tips:
         return ""
     return (f'<div class="card"><h2>Burning today</h2><div class="tips">{tips}</div>'
-            '<p class="note">Air quality burn bans usually don\'t apply to homes with no other '
-            'source of heat. Always check current burn restrictions.</p></div>')
+            '<p class="note">Outdoor burning needs a permit year-round in Hood River County. '
+            'Always check current restrictions with your fire district.</p></div>')
 
 
 def _five(data):
     days = data.get("five_day") or []
     if not days:
         return ""
-    own = ('<p class="note">Tonight\'s low is our own, adjusted with readings from the valley '
-           'floor. The rest comes from the National Weather Service.</p>'
+    own = ('<p class="note">Tonight\'s low is our own, adjusted with readings from the Parkdale '
+           'station. The rest comes from the National Weather Service.</p>'
            if data["forecast"].get("lows_by") else "")
     rows = ""
     for d in days:
@@ -565,12 +565,12 @@ def _records_bar(data):
 
 
 def _why():
-    return """<div class="card" id="why"><h2>Built for Trout Lake</h2><div class="why">
+    return """<div class="card" id="why"><h2>Built for Parkdale</h2><div class="why">
  <div><span class="big">🏔️</span><b>Made for the valley</b>
   <small>Six major forecast models, checked every day against real readings on the ground
   here. We learn which ones get the valley right, and adjust our prediction models accordingly.</small></div>
  <div><span class="big">🔥</span><b>What locals need</b>
-  <small>Burn days and inversions, the snow line on Adams, Sno-Park conditions.</small></div>
+  <small>Burn days and inversions, the snow line on Mount Hood, Sno-Park conditions.</small></div>
  <div><span class="big">✅</span><b>We show our work</b>
   <small>Yesterday's forecast next to what actually happened, every day.</small></div>
 </div></div>"""
@@ -620,7 +620,7 @@ def _detail(data, items, all_time_html, snotel_table):
                    f'<td>{esc(i["headline"])}</td></tr>'
                    for i in items[1:config.SHOW_RECENT + 1])
     return f"""<details id="more"><summary>More detail</summary>
-<div class="card"><h2>Today's Floorcast, written out</h2><p>{script}</p></div>
+<div class="card"><h2>Today's forecast, written out</h2><p>{script}</p></div>
 <div class="card"><h2>Forecast</h2><table>{periods}</table></div>
 {(data.get("models") or {}).get("_table", "")}{snotel_table}{all_time_html}
 {'<div class="card"><h2>Recent days</h2><table>' + past + '</table></div>' if past else ''}
@@ -642,21 +642,21 @@ def render(data, day, items, video_file, all_time_html="", snotel_table=""):
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Free local weather for Trout Lake, WA and the Mount Adams valley: today's forecast, the next 5 days, snow levels and Sno-Park conditions, air quality, and the daily Floorcast.">
-<link rel="canonical" href="https://troutlakeweather.com/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="The Valley Floor">
-<meta property="og:title" content="Trout Lake Weather · The Valley Floor">
-<meta property="og:description" content="Local forecast, snow on Mount Adams, Sno-Parks and air quality for Trout Lake, WA.">
-<meta property="og:url" content="https://troutlakeweather.com/">
-<meta property="og:image" content="https://troutlakeweather.com/adams.jpg">
+<meta name="description" content="Local weather for Parkdale, Oregon and the upper Hood River Valley: today's forecast, the next 5 days, snow levels on Mount Hood, Sno-Park conditions, air quality, and a daily spoken forecast.">
+<link rel="canonical" href="{config.SITE_URL}/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{config.SITE_NAME}">
+<meta property="og:title" content="Parkdale, Oregon Weather Forecast">
+<meta property="og:description" content="Local forecast, snow on Mount Hood, Sno-Parks and air quality for Parkdale and the upper Hood River Valley.">
+<meta property="og:url" content="{config.SITE_URL}/">
+<meta property="og:image" content="{config.SITE_URL}/hood.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"The Valley Floor","alternateName":"Trout Lake Weather","url":"https://troutlakeweather.com/","description":"Free community weather forecast for Trout Lake, Washington, below Mount Adams."}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"{config.SITE_NAME}","url":"{config.SITE_URL}/","description":"Local weather forecast for Parkdale, Oregon, below Mount Hood."}}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script><meta name="theme-color" content="#2c4a6b">
-<link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Valley Floor">
+<link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Parkdale">
 <title>{esc(config.SITE_NAME)} · {esc(config.TOWN)} weather</title><style>{CSS}</style></head>
-<body><div class="wrap collage">{body}</div><div id="getapp" hidden><img src="icon-192.png" alt=""><div><b>Get the Valley Floor app</b>
-<small id="getapp-how">Add it to your home screen. It's free.</small></div>
+<body><div class="wrap collage">{body}</div><div id="getapp" hidden><img src="icon-192.png" alt=""><div><b>Get the Parkdale Weather app</b>
+<small id="getapp-how">Add it to your home screen.</small></div>
 <button id="getapp-go">Add</button><button id="getapp-x" aria-label="Close">✕</button></div>
 <script>
 (function(){{
@@ -680,7 +680,7 @@ def render(data, day, items, video_file, all_time_html="", snotel_table=""):
   shown=shown.slice(-2);cs.forEach(function(c){{c.classList.toggle("on",shown.indexOf(c)>=0);}});}}
  v.addEventListener("timeupdate",tick);v.addEventListener("seeked",tick);}})();
 </script><script>
-// Temperature: the neighbor's station (rank 3), then CW4887 (rank 2), then the model (rank 1).
+// Temperature: the Parkdale station, saved hourly (rank 3), then its weather service feed (rank 2), then the model (rank 1).
 var tempRank=0,lastNow=null,baro=null;
 function showTemp(t,when,rank){{
  if(rank<tempRank)return; tempRank=rank;
@@ -690,7 +690,8 @@ function showTemp(t,when,rank){{
 function showNow(d){{
  const age=(Date.now()-new Date(d.time))/60000; if(!(age<120))return;
  lastNow=d; showTemp(d.temp,d.temp_time||d.time,1);
- var x="",b=baro||d;
+ var x="",b=d;
+ if(baro)d=Object.assign({{}},d,{{wind:baro.wind,gust:baro.gust,wind_from:baro.wind_from}});
  if(d.wind!=null){{x+='<span>💨 '+(d.wind<3?"Calm":d.wind_from+" "+d.wind+" mph")+
    (d.gust>=d.wind+8?'<i>gusts '+d.gust+'</i>':"")+'</span>';}}
  if(b.pressure_in){{var a={{rising:"↑",falling:"↓",steady:"→"}}[b.trend]||"";
@@ -698,10 +699,10 @@ function showNow(d){{
  document.getElementById("nowx").innerHTML=x;
 }}
 fetch("now.json?"+Date.now()).then(r=>r.json()).then(function(d){{
- if(!d.station||!(Date.now()-new Date(d.temp_time)<90*60000))throw 0;
+ if(!d.station||!(Date.now()-new Date(d.temp_time)<110*60000))throw 0;
  showTemp(d.temp,d.temp_time,3); baro=d; if(lastNow)showNow(lastNow);
 }}).catch(function(){{
- fetch("https://api.weather.gov/stations/C4887/observations?limit=8").then(r=>r.json()).then(function(j){{
+ fetch("https://api.weather.gov/stations/{config.TOWN_STATION}/observations?limit=8").then(r=>r.json()).then(function(j){{
   var ok=(j.features||[]).map(f=>f.properties).filter(function(p){{var t=p.temperature;
    return t&&t.value!=null&&"VSCG".indexOf(t.qualityControl)>=0&&Date.now()-new Date(p.timestamp)<75*60000;}});
   if(!ok.length)return;
@@ -713,7 +714,7 @@ function fromSaved(){{fetch("now.json?"+Date.now()).then(r=>r.json()).then(showN
 // Fresh reading straight from Open-Meteo when the page opens; the saved copy is the backup.
 (function(){{
  var ctl=new AbortController(); setTimeout(function(){{ctl.abort();}},8000);
- fetch("https://api.open-meteo.com/v1/forecast?latitude=45.9993&longitude=-121.5281"+
+ fetch("https://api.open-meteo.com/v1/forecast?latitude={config.LAT}&longitude={config.LON}"+
   "&current=temperature_2m,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m"+
   "&hourly=pressure_msl&past_hours=3&forecast_hours=1&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=UTC",
   {{signal:ctl.signal}}).then(r=>r.json()).then(function(j){{
@@ -725,7 +726,7 @@ function fromSaved(){{fetch("now.json?"+Date.now()).then(r=>r.json()).then(showN
  }}).catch(fromSaved);
 }})();
 // Warnings change through the day: check the weather service live and update the red bars.
-fetch("https://api.weather.gov/alerts/active?point=45.9993,-121.5281").then(r=>r.json()).then(function(j){{
+fetch("https://api.weather.gov/alerts/active?point={config.LAT},{config.LON}").then(r=>r.json()).then(function(j){{
  var box=document.getElementById("alertbars"); if(!box)return;
  box.innerHTML=(j.features||[]).map(function(f){{var e=f.properties.event.replace(/[<>&]/g,"");
   return '<a class="alertbar" href="alerts.html">⚠ '+e+'<span class="more">Read the full warning →</span></a>';}}).join("");
@@ -735,7 +736,7 @@ function openMore(){{var d=document.getElementById("more");if(d){{d.open=true;d.
 document.querySelectorAll(".openmore").forEach(function(a){{a.addEventListener("click",function(e){{e.preventDefault();openMore();history.replaceState(null,"","#more");}});}});
 if(location.hash==="#more")openMore();
 // Snow coming? Check the 15-minute forecast for the next 3 hours.
-fetch("https://api.open-meteo.com/v1/forecast?latitude=45.9993&longitude=-121.5281&minutely_15=snowfall&forecast_minutely_15=13&timezone=UTC")
+fetch("https://api.open-meteo.com/v1/forecast?latitude={config.LAT}&longitude={config.LON}&minutely_15=snowfall&forecast_minutely_15=13&timezone=UTC")
  .then(r=>r.json()).then(function(j){{
   var m=j.minutely_15, now=Date.now(), first=null, total=0;
   for(var i=0;i<m.time.length;i++){{
@@ -749,7 +750,7 @@ fetch("https://api.open-meteo.com/v1/forecast?latitude=45.9993&longitude=-121.52
   if(inch>=0.5)txt+=' <i>~'+Math.round(inch)+'" by '+new Date(now+3*3600000).toLocaleTimeString([],{{hour:"numeric"}})+'</i>';
   document.getElementById("snowsoon").innerHTML="<span>❄️ "+txt+"</span>";
  }}).catch(()=>{{}});
-// Audio Floorcast: play button, progress bar and time.
+// Audio forecast: play button, progress bar and time.
 (function(){{var a=document.getElementById("cast"),b=document.getElementById("aplay");
  if(!a||!b||a.tagName!=="AUDIO")return;
  var bar=document.getElementById("aprog"),tm=document.getElementById("atime");

@@ -39,26 +39,19 @@ def _fetch():
            "pressure_in": round(cur["pressure_msl"] * 0.02953, 2), "trend": trend,
            "feels": round(cur["apparent_temperature"]),
            "time": datetime.now(timezone.utc).isoformat(timespec="minutes")}
-    got = None                 # a real thermometer in town beats the model's estimate
-    try:
-        import neighbor
-        n = neighbor.latest()
-        if n:
-            got = (n["temp"], n["time"])
-            out["station"] = True              # the page prefers this over the backup station
-            if n["pressure_in"]:
-                out["pressure_in"] = n["pressure_in"]
-                out["trend"] = n["trend"] or out["trend"]
-            print("Using the neighbor's station.")
-    except Exception as e:
-        print("Neighbor's station skipped:", e)
-    try:
-        import station
-        got = got or station.latest()
+    try:                       # the real station in town beats the model's estimate
+        import agrimet
+        got = agrimet.latest()
         if got:
-            out["temp"], out["temp_time"] = got[0], got[1].isoformat(timespec="minutes")
+            out["station"] = True
+            out["temp"], out["temp_time"] = round(got["temp"]), got["time"].isoformat(timespec="minutes")
+            if got["wind"] is not None:
+                out["wind"], out["gust"] = round(got["wind"]), round(got["gust"] or got["wind"])
+                if got["dir"] is not None:
+                    out["wind_from"] = "N NE E SE S SW W NW".split()[round(got["dir"] / 45) % 8]
+            print("Using the Parkdale station.")
     except Exception as e:
-        print("Trout Lake station skipped:", e)
+        print("Parkdale station skipped:", e)
     os.makedirs(config.SITE_DIR, exist_ok=True)
     with open(os.path.join(config.SITE_DIR, "now.json"), "w") as f:
         json.dump(out, f)

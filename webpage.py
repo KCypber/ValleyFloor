@@ -1,7 +1,7 @@
 """Builds the public web pages:
-  index.html    today's video, "on this day" records, all-time records, recent forecasts
+  index.html    today's forecast, "on this day" records, all-time records, recent forecasts
   records.html  the record high, low, rain and snow for every day of the year
-Only today's video is published, which keeps hosting free."""
+Only today's forecast is published, which keeps hosting free."""
 
 import html
 import json
@@ -55,8 +55,8 @@ def _page(title, body):
 <nav><a href="index.html">Today</a><a href="records.html">Weather records</a><a href="about.html">About</a></nav></header>
 {body}
 {terms.notice()}
-<p class="note">Forecasts: National Weather Service and neighborhood stations.
-Records: NOAA, {esc(config.RECORDS_STATION_NAME)}. Satellite: NOAA GOES-West. The presenter is AI-generated.</p>
+<p class="note">Forecasts: National Weather Service.
+Records: NOAA, {esc(config.RECORDS_STATION_NAME)}. Satellite: NOAA GOES-West. The voice is AI-generated.</p>
 </body></html>"""
 
 
@@ -91,7 +91,7 @@ def add_forecast(day, script, video_file, data, recs=None, items=None, predicted
     os.makedirs(config.SITE_DIR, exist_ok=True)
     items = load_items() if items is None else items
     same = next((i for i in items if i["date"] == day.isoformat()), {})
-    if not video_url and same.get("video_url"):      # a re-run without video keeps today's video
+    if not video_url and same.get("video_url"):      # a re-run without video keeps today's forecast
         video_url = same["video_url"]
         data.setdefault("cues", same.get("cues") or [])
     items = [i for i in items if i["date"] != day.isoformat()]

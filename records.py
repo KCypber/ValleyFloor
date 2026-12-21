@@ -1,13 +1,10 @@
-"""Historical weather records for Trout Lake.
+"""Historical weather records for Parkdale, from 1912.
 
-Source: NOAA's long-running weather station in Trout Lake itself,
-"MT ADAMS RS" (Mount Adams Ranger Station, 1,950 ft), station ID USC00455659.
-Daily highs, lows, rain and snow are downloaded from NOAA's free data service
-(no key needed), then boiled down to:
-  - for every day of the year: record high, record low, wettest, snowiest,
-    plus the typical high and low, each with the year it happened
-  - all-time records: hottest, coldest, wettest day, snowiest day
-The result is saved to docs/records.json and refreshed once a week.
+NOAA's volunteer observers in Parkdale kept daily records at three spots, one after the
+other, until 2013. The AgriMet station carries on from there. They sit within a couple of
+miles and a few hundred feet of each other, so the oldest records are a good guide, not a
+perfect match. Boiled down to daily and all-time records, saved to docs/records.json and
+refreshed once a week.
 """
 
 import json
@@ -26,8 +23,8 @@ NORMALS_YEARS = (1991, 2020)            # the official 30-year "normal" period
 
 # ---------- download ----------
 
-def download_daily(start_year=1890):
-    """All daily observations for the station, oldest first, in °F and inches."""
+def download_daily(start_year=1910):
+    """All daily observations for the stations, oldest first, in °F and inches."""
     today = date.today()
     rows = []
     # NOAA prefers requests of a few decades at a time.
@@ -42,6 +39,13 @@ def download_daily(start_year=1890):
         }, headers={"User-Agent": config.USER_AGENT}, timeout=120)
         r.raise_for_status()
         rows += r.json()
+    rows.sort(key=lambda r: r["DATE"])
+    try:
+        import agrimet
+        after = date.fromisoformat(rows[-1]["DATE"][:10]) + timedelta(days=1)
+        rows += agrimet.history(after)
+    except Exception as e:
+        print(f"AgriMet history unavailable ({e}); records end with NOAA's.")
     return rows
 
 

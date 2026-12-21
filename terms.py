@@ -29,7 +29,7 @@ def notice():
     """The short notice that sits at the bottom of every page, always visible."""
     return f"""<div class="safety">
 <b>⚠️ Estimates only, not an official forecast.</b> Weather can change fast, especially on
-Mount Adams. Before heading out or making safety decisions, check the
+{esc(config.MOUNTAIN_NAME)}. Before heading out or making safety decisions, check the
 <a href="{NWS_LINK}">National Weather Service</a> and its warnings.
 In an emergency, call 911. <a href="terms.html">Terms of use</a></div>""" + counter()
 
@@ -89,21 +89,21 @@ def page():
 <h1>Terms of use</h1>
 <small>Last updated {updated}</small>
 
-<div class="short"><b>The short version:</b> {name} is a free community project that makes
+<div class="short"><b>The short version:</b> {name} is an independent local project that makes
 <b>estimates</b> about the weather in and around {town}. It can be wrong, late, or missing.
 Don't rely on it for decisions that affect your safety, your property or anyone else's.
 Always check the official <a href="{NWS_LINK}">National Weather Service forecast</a> and
 warnings. In an emergency, call 911.</div>
 
 <h2>1. What this site is</h2>
-<p>{name} is a free, non-commercial community website run by {op}. It combines publicly
+<p>{name} is an independent local website run by {op}. It combines publicly
 available weather data with automated software to produce local forecasts, outlooks,
-graphics and videos for {town} and the surrounding area. By using the site you agree to
+graphics and audio for {town} and the surrounding area. By using the site you agree to
 these terms. If you don't agree, please don't use it.</p>
 
 <h2>2. Forecasts are estimates, not guarantees</h2>
 <p>Everything on this site, including forecasts, snow levels, the air and burning outlook,
-records, scorecards, graphics and videos, is an estimate. Weather is hard to predict,
+records, scorecards, graphics and audio, is an estimate. Weather is hard to predict,
 especially in mountain terrain, and conditions can differ a lot over short distances and
 change quickly. Data sources can be delayed, incomplete or wrong, and our software can make
 mistakes. We make no promise that anything here is accurate, complete, current or available.</p>
@@ -118,19 +118,19 @@ or any other activity where weather affects safety or property.</p>
 <ul>
  <li>National Weather Service forecast and warnings: <a href="{NWS_LINK}">weather.gov</a></li>
  <li>Avalanche conditions: <a href="https://nwac.us">Northwest Avalanche Center</a></li>
- <li>Road conditions: <a href="https://wsdot.wa.gov/travel">WSDOT travel information</a></li>
- <li>Burn restrictions: your county and the
-     <a href="https://dnr.wa.gov/wildfire-resources/outdoor-burning/burn-restrictions">Washington DNR</a></li>
+ <li>Road conditions: <a href="https://tripcheck.com">ODOT TripCheck</a></li>
+ <li>Burn restrictions: your local fire district and
+     <a href="https://beforeyouburn.net">Before You Burn</a>. Hood River County requires a burn permit year-round</li>
 </ul>
 
-<h2>4. The presenter is AI-generated</h2>
-<p>The daily video presenter is an AI-generated character, not a real person or a
+<h2>4. The voice is AI-generated</h2>
+<p>The daily forecast is read by an AI-generated voice, not a real person or a
 meteorologist. Scripts are written automatically by AI software from weather data and may
-contain errors. Nothing they say is professional advice.</p>
+contain errors. Nothing it says is professional advice.</p>
 
 <h2>5. Community and data sources</h2>
 <p>We use data from the National Weather Service, NOAA, the USDA Natural Resources
-Conservation Service (SNOTEL), and, where permitted, privately owned weather stations. Each
+Conservation Service (SNOTEL), the Bureau of Reclamation (AgriMet), PurpleAir, and, where permitted, privately owned weather stations. Each
 source has its own terms. We don't control those sources and aren't responsible for their
 accuracy or availability.</p>
 
@@ -146,7 +146,7 @@ reliance on, the site or its content, including decisions made based on any fore
 outlook. You use the site at your own risk.</p>
 
 <h2>8. Privacy</h2>
-<p>The site has no accounts, no ads and no tracking of its own. Like most websites, the
+<p>The site has no accounts, and we don't collect personal data. Like most websites, the
 hosting provider may keep standard server logs, such as IP addresses.</p>
 
 <h2>9. Changes</h2>

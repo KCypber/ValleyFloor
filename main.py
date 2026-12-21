@@ -2,7 +2,6 @@
 
   python main.py              full run (needs ANTHROPIC_API_KEY and HEYGEN_API_KEY)
   python main.py --no-video   weather + script only, free apart from the script
-  python main.py --sample     uses sample_data.json instead of live weather (for testing)
 """
 
 import argparse
@@ -27,7 +26,6 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-video", action="store_true")
     ap.add_argument("--force-video", action="store_true", help="make a video even on a non-video day")
-    ap.add_argument("--sample", action="store_true")
     ap.add_argument("--new-audio", action="store_true",
                     help="write a fresh script and audio even if today's audio already exists")
     args = ap.parse_args()
@@ -36,7 +34,7 @@ def main():
     net.install()
     today = datetime.now(ZoneInfo("America/Los_Angeles")).date()
 
-    data = json.load(open("sample_data.json")) if args.sample else weather.gather(today)
+    data = weather.gather(today)
     print("Weather gathered.")
 
     recs = records.load()
@@ -65,11 +63,11 @@ def main():
     done = next((i for i in items if i["date"] == today.isoformat() and i.get("audio")), None)
     reuse = done and not args.new_audio and not args.force_video
     if reuse:
-        # Today's Floorcast is already recorded: keep it (and its script) so a page rebuild
+        # Today's forecast is already recorded: keep it (and its script) so a page rebuild
         # doesn't pay for new audio or leave the read-along out of step with the recording.
         script = done["script"]
         data["cues"] = done.get("cues") or []
-        print("Keeping today's recorded Floorcast.")
+        print("Keeping today's recorded forecast.")
     else:
         script = write_script(data)
     print("\n--- SCRIPT ---\n" + script + "\n--------------\n")
@@ -88,7 +86,7 @@ def main():
             print(f"Video saved: {video_file}")
         except Exception as e:
             # Never let a video problem take the whole site down: publish the written one.
-            print(f"Video skipped ({e}). Publishing the written Floorcast instead.")
+            print(f"Video skipped ({e}). Publishing the written forecast instead.")
             video_file = None
 
     audio_file = None
@@ -98,12 +96,12 @@ def main():
         from audio import make_audio
         try:
             os.makedirs(config.SITE_DIR, exist_ok=True)
-            make_audio(script, os.path.join(config.SITE_DIR, "floorcast.mp3"))
-            audio_file = "floorcast.mp3"
+            make_audio(script, os.path.join(config.SITE_DIR, "forecast.mp3"))
+            audio_file = "forecast.mp3"
             data["cues"] = make_cues(script, data)
-            print("Audio Floorcast saved.")
+            print("Audio forecast saved.")
         except Exception as e:
-            print(f"Audio skipped ({e}). Publishing the written Floorcast instead.")
+            print(f"Audio skipped ({e}). Publishing the written forecast instead.")
 
     webpage.add_forecast(today, script, video_file, data, recs, items, predicted,
                          video_url=video_url, audio_file=audio_file)

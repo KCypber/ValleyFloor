@@ -5,9 +5,7 @@ warm. Our number is half the National Blend of Models (already tuned to local st
 the best single source here) and half the other models, each nudged by half of how far off it
 has usually been against the lows measured in town over the last month.
 
-Tested on 35 mornings (Nov-Dec 2026), a day ahead: average miss 2.3 degrees, against 3.5 for
-the other models as they come. Full-strength corrections overshot, and two or more nights out
-nothing beat leaving it alone, so later nights and all highs stay with the weather service.
+See config.VALLEY_CORRECTION: only switched on if tests against the Parkdale station support it.
 
 "Low" here means the coldest it gets from midnight to 9am.
 """
@@ -23,7 +21,7 @@ PAST = "https://previous-runs-api.open-meteo.com/v1/forecast"
 NBM = "ncep_nbm_conus"
 MODELS = ["ecmwf_ifs", "gfs_global", "gem_seamless", "ncep_hrrr_conus", NBM]
 STRENGTH = 0.5           # how much of each model's usual error to take off
-NAME = "The Valley Floor (ours)"
+NAME = "Parkdale Weather (ours)"
 HISTORY_DAYS = 30        # how far back each model's habit is measured
 MIN_HISTORY = 14         # nights needed before a model's correction is trusted
 MIN_OTHERS = 2           # models needed besides the NBM
@@ -91,8 +89,8 @@ def blend(now, past, measured, day, lead, before):
 
 def lows(today, days=1):
     """{evening's date: our low for that night}. Tonight only: see the test results above."""
-    import neighbor
-    measured = neighbor.morning_lows()
+    import agrimet
+    measured = agrimet.morning_lows(35)
     past = past_lows(range(1, days + 1))
     now = {}
     for m in past:

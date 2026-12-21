@@ -1,13 +1,13 @@
-"""Daily true-color picture of Mount Adams from NASA satellites ("snow on the mountain
+"""Daily true-color picture of Mount Hood from NASA satellites ("snow on the mountain
 from space").
 
 GOES (the live loop) sees the area every few minutes but only at about half a mile to a
 mile per pixel. NASA's polar-orbiting satellites pass once or twice a day and see much
 finer detail (MODIS: about 250 m, VIIRS: about 375 m), enough to see the snow line on
-Adams on a clear day.
+the mountain on a clear day.
 
 Pictures come from NASA GIBS (the service behind NASA Worldview): free, no key. Because the
-area is given in latitude and longitude, Trout Lake and the summit are marked exactly.
+area is given in latitude and longitude, town and the summit are marked exactly.
 Saves docs/space-snow.jpg and docs/space-snow.json (which day and satellite).
 """
 
@@ -29,7 +29,7 @@ LAYERS = [
     ("VIIRS_NOAA20_CorrectedReflectance_TrueColor", "NOAA-20 (VIIRS)"),
     ("VIIRS_SNPP_CorrectedReflectance_TrueColor", "Suomi NPP (VIIRS)"),
 ]
-SUMMIT = (46.2025, -121.4909)
+SUMMIT = config.SUMMIT_LATLON
 W = 900
 
 
@@ -74,7 +74,7 @@ def mark(img, s, w, n, e, h, caption):
            stroke_width=3, stroke_fill="black")
     sx, sy = _xy(*SUMMIT, s, w, n, e, h)
     d.polygon([(sx, sy - 10), (sx - 9, sy + 7), (sx + 9, sy + 7)], outline="white", width=3)
-    d.text((sx + 14, sy - 12), "Mount Adams", font=font, fill="white",
+    d.text((sx + 14, sy - 12), config.MOUNTAIN_NAME, font=font, fill="white",
            stroke_width=3, stroke_fill="black")
     d.text((10, h - 28), caption, font=small, fill="white", stroke_width=3, stroke_fill="black")
     return img
@@ -84,7 +84,7 @@ CLEAR_MAX = 40      # % midday cloud cover: above this the picture is mostly whi
 
 
 def midday_cloud(today, days_back=4):
-    """Average cloud cover over Trout Lake around the satellite passes (10am-2pm), by day."""
+    """Average cloud cover over town around the satellite passes (10am-2pm), by day."""
     r = requests.get("https://api.open-meteo.com/v1/forecast", params={
         "latitude": config.LAT, "longitude": config.LON, "hourly": "cloud_cover",
         "past_days": days_back, "forecast_days": 1, "timezone": "America/Los_Angeles"},

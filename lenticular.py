@@ -1,4 +1,4 @@
-"""Will there be lenticular (lens-shaped cap) clouds on Mount Adams, and will we see them?
+"""Will there be lenticular (lens-shaped cap) clouds on Mount Hood, and will we see them?
 
 They need three things at summit height (the 700 and 600 hPa levels, about 10,000 to
 14,000 ft): strong wind, stable air so it flows over the peak in waves, and a moist (but

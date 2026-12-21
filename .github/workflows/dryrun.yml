@@ -2,14 +2,21 @@ name: Dry run (nothing is published)
 on:
   workflow_dispatch:
 jobs:
-  dryrun:
+  preview:
     runs-on: ubuntu-latest
     env:
       GOOGLE_WEATHER_API_KEY: ${{ secrets.GOOGLE_WEATHER_API_KEY }}
+      PURPLEAIR_API_KEY: ${{ secrets.PURPLEAIR_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -q -r requirements.txt
-      - run: python tools/dryrun.py
+      - run: python satellite.py; python nasa.py; python now.py
+      - run: python tools/preview.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: site
+          path: docs

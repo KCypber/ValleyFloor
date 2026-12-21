@@ -7,8 +7,8 @@ The next morning we fetch what was measured and compare:
                        (in winter the day's low is usually just before dawn)
   - snow in town:      yesterday's forecast vs measured snowfall, when either is above zero
 
-Measured values come from the neighborhood stations on Weather Underground when
-configured; otherwise from NOAA's station at the Mount Adams Ranger Station.
+Measured values come from the AgriMet station in Parkdale. There is no measured snow in
+town yet, so snow is not scored.
 Every comparison is kept, so the page can show a running average of how far off we are.
 This is also the raw material for teaching the forecast about the valley later.
 """
@@ -20,7 +20,6 @@ import requests
 
 import config
 
-ACIS = "https://data.rcc-acis.org/StnData"
 
 
 def prediction(data, today):
@@ -62,66 +61,19 @@ def _wu_actual(day):
             "snow_in": None, "source": "neighborhood stations"}
 
 
-def _station_actual(day):
-    """High and low from the thermometer in town (station CW4887)."""
+def _agrimet_actual(day):
+    """High and morning low from the AgriMet station."""
     try:
-        import station
-        got = station.day_actual(day)
+        import agrimet
+        return agrimet.day_actual(day)
     except Exception as e:
-        print(f"Trout Lake station has no {day}: {e}")
-        return None
-    return {**got, "precip_in": None, "snow_in": None,
-            "source": "the Trout Lake weather station (CW4887)"} if got else None
-
-
-def _noaa_actual(day):
-    """The Mount Adams Ranger Station's daily report, which runs a few days behind.
-    It's read once a day; when that's in the morning, the high, rain and snow it reports
-    fell mostly on the day before, so they are matched to that day."""
-    try:
-        r = requests.post(ACIS, json={
-            "sid": config.RECORDS_STATION_ID, "sdate": day.isoformat(),
-            "edate": (day + timedelta(days=1)).isoformat(),
-            "elems": [{"name": n, "add": "t"} for n in ("maxt", "mint", "pcpn", "snow")]}, timeout=60)
-        r.raise_for_status()
-        rows = {d[0]: d[1:] for d in r.json()["data"]}
-    except Exception as e:
-        print(f"NOAA actuals unavailable: {e}")
-        return None
-    same, nxt = rows.get(day.isoformat()), rows.get((day + timedelta(days=1)).isoformat())
-
-    def num(row, i):
-        try:
-            return 0.0 if row[i][0] == "T" else float(row[i][0])
-        except (TypeError, ValueError, IndexError):
-            return None
-
-    def morning(row, i):
-        try:
-            return 0 <= int(row[i][1]) <= 12
-        except (TypeError, ValueError, IndexError):
-            return False
-
-    def pick(i):
-        return num(nxt, i) if morning(nxt, i) or morning(same, i) else num(same, i)
-    out = {"high": pick(0), "low": num(same, 1), "precip_in": pick(2), "snow_in": pick(3),
-           "source": "Mount Adams Ranger Station (NOAA)"}
-    return out if any(out[k] is not None for k in ("high", "low", "snow_in")) else None
-
-
-def _neighbor_actual(day):
-    """A neighbor's Davis station (complete days) and his hand-measured snow."""
-    try:
-        import neighbor
-        return neighbor.day_actual(day)
-    except Exception as e:
-        print(f"Neighbor's station has no {day}: {e}")
+        print(f"Parkdale station has no {day}: {e}")
         return None
 
 
 def actual(day):
-    """Best measurement for each number: the neighbor's station and snow log, then the backups."""
-    sources = [x for x in (_neighbor_actual(day), _wu_actual(day), _station_actual(day), _noaa_actual(day)) if x]
+    """Best measurement for each number: the AgriMet station, then any neighbors' stations."""
+    sources = [x for x in (_agrimet_actual(day), _wu_actual(day)) if x]
     if not sources:
         return None
     out = dict(sources[0])
@@ -173,7 +125,7 @@ def check(items, today, fetch=actual):
         if not item or not item.get("predicted"):
             continue
         have = item.get("actual") or {}
-        if all(have.get(k) is not None for k in ("high", "low", "snow_in")):
+        if all(have.get(k) is not None for k in ("high", "low")):
             continue
         measured = fetch(day)
         if measured:
