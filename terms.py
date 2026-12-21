@@ -11,13 +11,18 @@ import config
 NWS_LINK = (f"https://forecast.weather.gov/MapClick.php?lat={config.LAT}&lon={config.LON}")
 
 
+THEME_JS = ('<script>try{var t=localStorage.getItem("theme");'
+            'if(t)document.documentElement.dataset.theme=t}catch(e){}</script>')
+
+
 def counter():
-    """GoatCounter: counts visits without cookies or personal data. Added to every page."""
+    """GoatCounter: counts visits without cookies or personal data. Added to every page.
+    Also applies the visitor's light/dark choice."""
     code = getattr(config, "GOATCOUNTER_CODE", "")
     if not code:
-        return ""
+        return THEME_JS
     return (f'<script data-goatcounter="https://{code}.goatcounter.com/count" '
-            'async src="//gc.zgo.at/count.js"></script>')
+            'async src="//gc.zgo.at/count.js"></script>' + THEME_JS)
 
 
 def notice():
@@ -29,7 +34,33 @@ Mount Adams. Before heading out or making safety decisions, check the
 In an emergency, call 911. <a href="terms.html">Terms of use</a></div>""" + counter()
 
 
-NOTICE_CSS = """
+NOTICE_CSS = """html[data-theme="dark"] body{background:#0f1720;color:#e5ecf2}
+html[data-theme="dark"] main,.al,.none{background:#18232f;box-shadow:none}
+html[data-theme="dark"] .tile{background:#223040}
+html[data-theme="dark"] .tile small,small,.src,.upd,.lead{color:#9fb3c4}
+html[data-theme="dark"] .short{background:#2b2418;border-color:#6b5532;color:#f0e2c8}
+html[data-theme="dark"] a{color:#7fb8e6}
+html[data-theme="dark"] .safety{background:#2b2418;border-color:#6b5532;color:#f0e2c8}
+html[data-theme="dark"] .safety a{color:#f5b041}
+html[data-theme="dark"] header{background:#0b1622}
+html[data-theme="dark"] table,td,th{border-color:#26333f}
+html[data-theme="dark"] th{background:#223040}
+html[data-theme="dark"] .card{background:#18232f}
+@media (prefers-color-scheme:dark){
+html:not([data-theme="light"]) body{background:#0f1720;color:#e5ecf2}
+html:not([data-theme="light"]) main,.al,.none{background:#18232f;box-shadow:none}
+html:not([data-theme="light"]) .tile{background:#223040}
+html:not([data-theme="light"]) .tile small,small,.src,.upd,.lead{color:#9fb3c4}
+html:not([data-theme="light"]) .short{background:#2b2418;border-color:#6b5532;color:#f0e2c8}
+html:not([data-theme="light"]) a{color:#7fb8e6}
+html:not([data-theme="light"]) .safety{background:#2b2418;border-color:#6b5532;color:#f0e2c8}
+html:not([data-theme="light"]) .safety a{color:#f5b041}
+html:not([data-theme="light"]) header{background:#0b1622}
+html:not([data-theme="light"]) table,td,th{border-color:#26333f}
+html:not([data-theme="light"]) th{background:#223040}
+html:not([data-theme="light"]) .card{background:#18232f}
+}
+
 .safety{background:#fef5e7;border:1px solid #f5cba7;border-radius:14px;padding:12px 14px;
         margin:14px 0;font-size:.85rem;line-height:1.45;color:#6e2c00}
 .safety a{color:#a04000;font-weight:700}

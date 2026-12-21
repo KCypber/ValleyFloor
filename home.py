@@ -74,6 +74,37 @@ a.alertbar .more{font-weight:600;font-size:.85rem;opacity:.9;text-decoration:und
 .aread{margin-top:10px} .aread summary{cursor:pointer;opacity:.85;font-weight:600}
 .aread p{line-height:1.55;opacity:.95}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
+html[data-theme="dark"] body{background:#0f1720;color:#e5ecf2}
+html[data-theme="dark"] .card{background:#18232f;box-shadow:0 2px 8px #0006}
+html[data-theme="dark"] .card h2{color:#9fb3c4}
+html[data-theme="dark"] .chip,.park,.tip,.sc,.why div{background:#223040;color:#e5ecf2}
+html[data-theme="dark"] .note,.aqi small,.aqdays>small,.park small,.fdesc,.tip small,.sc small,.legend span,.why small{color:#9fb3c4}
+html[data-theme="dark"] .ftemp small{color:#7f93a5}
+html[data-theme="dark"] .fday{border-bottom-color:#26333f}
+html[data-theme="dark"] .legend b,.mk.today{color:#e5ecf2}
+html[data-theme="dark"] .tick,.mk i{background:#e5ecf2}
+html[data-theme="dark"] th{background:#223040}
+html[data-theme="dark"] td,th{border-color:#26333f}
+html[data-theme="dark"] a{color:#7fb8e6}
+html[data-theme="dark"] .hero{background:linear-gradient(160deg,#0b1622,#1a3a52)}
+html[data-theme="dark"] details{color:#e5ecf2}
+@media (prefers-color-scheme:dark){
+html:not([data-theme="light"]) body{background:#0f1720;color:#e5ecf2}
+html:not([data-theme="light"]) .card{background:#18232f;box-shadow:0 2px 8px #0006}
+html:not([data-theme="light"]) .card h2{color:#9fb3c4}
+html:not([data-theme="light"]) .chip,.park,.tip,.sc,.why div{background:#223040;color:#e5ecf2}
+html:not([data-theme="light"]) .note,.aqi small,.aqdays>small,.park small,.fdesc,.tip small,.sc small,.legend span,.why small{color:#9fb3c4}
+html:not([data-theme="light"]) .ftemp small{color:#7f93a5}
+html:not([data-theme="light"]) .fday{border-bottom-color:#26333f}
+html:not([data-theme="light"]) .legend b,.mk.today{color:#e5ecf2}
+html:not([data-theme="light"]) .tick,.mk i{background:#e5ecf2}
+html:not([data-theme="light"]) th{background:#223040}
+html:not([data-theme="light"]) td,th{border-color:#26333f}
+html:not([data-theme="light"]) a{color:#7fb8e6}
+html:not([data-theme="light"]) .hero{background:linear-gradient(160deg,#0b1622,#1a3a52)}
+html:not([data-theme="light"]) details{color:#e5ecf2}
+}
+.themebtn{background:none;border:1px solid #ffffff55;color:#fff;border-radius:999px;padding:2px 10px;margin-left:10px;cursor:pointer;font-size:.85rem}
 .hl{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
 .nowtemp{margin-left:auto;text-align:center;background:#ffffff26;border-radius:16px;padding:10px 16px;
          display:flex;flex-direction:column;align-items:center;min-width:96px}
@@ -285,7 +316,7 @@ def _hero(data, day, video_file, script="", items=None):
     now_t = data["forecast"].get("temp_now")
     now_t = "–" if now_t is None else now_t
     return f"""<div class="hero">
- <div class="brand"><b>{esc(config.SITE_NAME.upper())}</b><span><a href="about.html">About</a></span></div>
+ <div class="brand"><b>{esc(config.SITE_NAME.upper())}</b><span><a href="about.html">About</a><button class="themebtn" id="themebtn" aria-label="Light or dark mode">◐ Auto</button></span></div>
  <h1 class="vh">Trout Lake, WA weather forecast</h1>
  <div class="day">{day:%A, %B %-d} · {esc(config.TOWN)}</div>
  <div class="now">
@@ -613,7 +644,8 @@ def render(data, day, items, video_file, all_time_html="", snotel_table=""):
 <meta property="og:image" content="https://troutlakeweather.com/adams.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"The Valley Floor","alternateName":"Trout Lake Weather","url":"https://troutlakeweather.com/","description":"Free community weather forecast for Trout Lake, Washington, below Mount Adams."}}</script>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2c4a6b">
+<link rel="manifest" href="manifest.webmanifest">
+<script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script><meta name="theme-color" content="#2c4a6b">
 <link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Valley Floor">
 <title>{esc(config.SITE_NAME)} · {esc(config.TOWN)} weather</title><style>{CSS}</style></head>
 <body><div class="wrap collage">{body}</div><div id="getapp" hidden><img src="icon-192.png" alt=""><div><b>Get the Valley Floor app</b>
@@ -704,6 +736,15 @@ fetch("https://api.open-meteo.com/v1/forecast?latitude=45.9993&longitude=-121.52
   tm.textContent=f(a.currentTime)+" / "+f(a.duration);}});
  bar.parentNode.onclick=function(e){{var r=this.getBoundingClientRect();a.currentTime=(e.clientX-r.left)/r.width*a.duration;}};
  a.onerror=function(){{var c=document.querySelector(".abox");if(c)c.style.display="none";}};
+}})();
+// Light / dark / auto (follows the phone's setting).
+(function(){{var b=document.getElementById("themebtn");if(!b)return;
+ var order=["auto","dark","light"],names={{auto:"◐ Auto",dark:"☾ Dark",light:"☀ Light"}};
+ var cur="auto";try{{cur=localStorage.getItem("theme")||"auto"}}catch(e){{}}
+ b.textContent=names[cur];
+ b.onclick=function(){{cur=order[(order.indexOf(cur)+1)%3];b.textContent=names[cur];
+  if(cur==="auto"){{delete document.documentElement.dataset.theme;try{{localStorage.removeItem("theme")}}catch(e){{}}}}
+  else{{document.documentElement.dataset.theme=cur;try{{localStorage.setItem("theme",cur)}}catch(e){{}}}}}};
 }})();
 // Keep it fresh if the page is left open.
 setInterval(function(){{location.reload();}},30*60*1000);
