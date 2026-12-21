@@ -13,7 +13,7 @@ TOWN_ELEVATION_FT = 1950
 # Weather.gov asks every caller to identify itself with a contact address.
 USER_AGENT = "TroutLakeWeather (your-email@example.com)"
 
-# Neighbours' backyard stations on Weather Underground (station IDs from
+# Neighbors' backyard stations on Weather Underground (station IDs from
 # wunderground.com, e.g. "KWATROUT12"). Leave empty until you have permission.
 WU_STATION_IDS: list[str] = []
 
@@ -48,18 +48,18 @@ NO_PILE_BURNING_MONTHS = (12, 1, 2)
 # Forecast models compared and scored each day (models.py).
 MODEL_LOG_DAYS = 400            # keep a bit over a year so seasons can be compared
 
-# PurpleAir: measured air quality from neighbourhood sensors (needs PURPLEAIR_API_KEY).
+# PurpleAir: measured air quality from neighborhood sensors (needs PURPLEAIR_API_KEY).
 PURPLEAIR_RADIUS_KM = 15        # only sensors within this distance of Trout Lake
 PURPLEAIR_MAX_SENSORS = 3       # use the nearest few and take the middle reading
 
-# Satellite picture: NOAA's GOES-West, Pacific Northwest view, GeoColor (true colour by day,
+# Satellite picture: NOAA's GOES-West, Pacific Northwest view, GeoColor (true color by day,
 # infrared clouds at night). Free, public domain, updates every few minutes.
 SATELLITE_IMAGE = "https://cdn.star.nesdis.noaa.gov/GOES18/ABI/SECTOR/pnw/GEOCOLOR/1200x1200.jpg"
 # Zoomed satellite loop (satellite.py). Box and Trout Lake position are in pixels of
 # NOAA's 1200x1200 Pacific Northwest picture.
 SAT_CROP = (212, 141, 452, 381)        # x0, y0, x1, y1: Puget Sound to the Gorge, Portland to Yakima
 SAT_TROUT_LAKE_XY = (332, 261)         # calibrated against the WA/OR border and city lights
-SAT_BAND = "13"                        # infrared band 13: clouds day and night ("GEOCOLOR" = true colour)
+SAT_BAND = "13"                        # infrared band 13: clouds day and night ("GEOCOLOR" = true color)
 SAT_FRAMES = 18                        # frames in the loop
 SAT_FRAME_STEP = 2                     # take every 2nd frame (frames come every 5 min)
 SAT_FRAME_MS = 180                     # how long each frame shows
@@ -88,12 +88,12 @@ RECORDS_STATION_NAME = "Mount Adams Ranger Station, Trout Lake (1,950 ft)"
 # Presenter personality. This is what makes it feel like a real local show.
 PRESENTER_NAME = ""          # leave empty for no name; set one later, e.g. "Chester"
 PRESENTER_STYLE = (
-    "Warm, upbeat small-town TV weather presenter. Plain words, a little humour, "
+    "Warm, upbeat small-town TV weather presenter. Plain words, a little humor, "
     "no jargon. Mentions Mount Adams, the valley floor, and practical things "
     "locals care about: frost on the fields, snow on the road to Glenwood, "
     "whether it's a good day to be out on the mountain. Calls the daily forecast "
     "the 'Floorcast' and opens with 'Here's your Floorcast for' and the day. Signs off with: "
-    "'That's the weather from the valley floor. Have a good one, neighbours.'"
+    "'That's the weather from the valley floor. Have a good one, neighbors.'"
 )
 SCRIPT_SECONDS = 60                     # normal cap for the spoken script
 SCRIPT_SECONDS_BIG_DAY = 90             # allowed when there's something worth the extra time:
@@ -136,5 +136,5 @@ GOATCOUNTER_CODE = "troutlakeweather"
 # Real thermometer in Trout Lake on the weather service feed (CW4887).
 TOWN_STATION = "C4887"
 
-# Neighbour's station and snow log, used with his permission.
-NEIGHBOUR_URL = "https://deardenweather.com/"
+# Neighbor's station and snow log, used with his permission.
+NEIGHBOR_URL = "https://deardenweather.com/"

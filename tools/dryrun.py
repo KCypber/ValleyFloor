@@ -3,10 +3,10 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
-import valley, neighbour, weather, scorecard, models, webpage
+import valley, neighbor, weather, scorecard, models, webpage
 
 today = datetime.now(ZoneInfo("America/Los_Angeles")).date()
-meas, past = neighbour.morning_lows(), valley.past_lows([1])
+meas, past = neighbor.morning_lows(), valley.past_lows([1])
 err = []
 for d in sorted(meas):
     v = valley.blend({m: {d: p[1][d]} for m, p in past.items() if d in p[1]}, past, meas, d, 1, d)

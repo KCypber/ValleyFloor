@@ -7,7 +7,7 @@ The next morning we fetch what was measured and compare:
                        (in winter the day's low is usually just before dawn)
   - snow in town:      yesterday's forecast vs measured snowfall, when either is above zero
 
-Measured values come from the neighbourhood stations on Weather Underground when
+Measured values come from the neighborhood stations on Weather Underground when
 configured; otherwise from NOAA's station at the Mount Adams Ranger Station.
 Every comparison is kept, so the page can show a running average of how far off we are.
 This is also the raw material for teaching the forecast about the valley later.
@@ -59,7 +59,7 @@ def _wu_actual(day):
         return None
     avg = lambda xs: round(sum(xs) / len(xs))
     return {"high": avg(highs), "low": avg(lows), "precip_in": round(sum(precip) / len(precip), 2),
-            "snow_in": None, "source": "neighbourhood stations"}
+            "snow_in": None, "source": "neighborhood stations"}
 
 
 def _station_actual(day):
@@ -109,19 +109,19 @@ def _noaa_actual(day):
     return out if any(out[k] is not None for k in ("high", "low", "snow_in")) else None
 
 
-def _neighbour_actual(day):
-    """A neighbour's Davis station (complete days) and his hand-measured snow."""
+def _neighbor_actual(day):
+    """A neighbor's Davis station (complete days) and his hand-measured snow."""
     try:
-        import neighbour
-        return neighbour.day_actual(day)
+        import neighbor
+        return neighbor.day_actual(day)
     except Exception as e:
-        print(f"Neighbour's station has no {day}: {e}")
+        print(f"Neighbor's station has no {day}: {e}")
         return None
 
 
 def actual(day):
-    """Best measurement for each number: the neighbour's station and snow log, then the backups."""
-    sources = [x for x in (_neighbour_actual(day), _wu_actual(day), _station_actual(day), _noaa_actual(day)) if x]
+    """Best measurement for each number: the neighbor's station and snow log, then the backups."""
+    sources = [x for x in (_neighbor_actual(day), _wu_actual(day), _station_actual(day), _noaa_actual(day)) if x]
     if not sources:
         return None
     out = dict(sources[0])

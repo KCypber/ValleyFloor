@@ -1,7 +1,7 @@
 [
   {
     "date": "2026-12-21",
-    "script": "Here's your Floorcast for Monday, December twenty-first. Hello, Trout Lake!\n\nSnow today, with the snow level well below town and about an inch and a half on the valley floor. It's thirty degrees here right now, with a high near thirty-two. Tonight clears out, low around twenty-two.\n\nTomorrow is sunny, high thirty-four, low twenty-four, no snow. The models agree, so confidence is high. Snow returns Wednesday, with the big dose Wednesday night into Thursday. Keep an eye on the road to Glenwood.\n\nAir quality is one, Good. Air is mixing well today, but an inversion arrives tomorrow and lingers Wednesday.\n\nOn the mountain, Surprise Lakes has fifty-nine inches, twenty of it new, at seventy-two percent of normal. Potato Hill has fifty-one inches, at ninety-three percent.\n\nOn this day, the record low was minus five, in 1990.\n\nThat's the weather from the valley floor. Have a good one, neighbours.",
+    "script": "Here's your Floorcast for Monday, December twenty-first. Hello, Trout Lake!\n\nSnow today, with the snow level well below town and about an inch and a half on the valley floor. It's thirty degrees here right now, with a high near thirty-two. Tonight clears out, low around twenty-two.\n\nTomorrow is sunny, high thirty-four, low twenty-four, no snow. The models agree, so confidence is high. Snow returns Wednesday, with the big dose Wednesday night into Thursday. Keep an eye on the road to Glenwood.\n\nAir quality is one, Good. Air is mixing well today, but an inversion arrives tomorrow and lingers Wednesday.\n\nOn the mountain, Surprise Lakes has fifty-nine inches, twenty of it new, at seventy-two percent of normal. Potato Hill has fifty-one inches, at ninety-three percent.\n\nOn this day, the record low was minus five, in 1990.\n\nThat's the weather from the valley floor. Have a good one, neighbors.",
     "headline": "This Afternoon: 32\u00b0F",
     "alerts": [],
     "predicted": {
@@ -58,7 +58,7 @@
   },
   {
     "date": "2026-12-20",
-    "script": "Good morning, valley! Here's your Floorcast for Monday, December twenty-first.\n\nA Winter Storm Warning is in effect until ten this morning for the Cascades slopes, with heavy snow and very low visibility. Please follow the National Weather Service warnings, and expect a snowy road to Glenwood.\n\nIt's twenty-seven degrees right now. Today stays snowy, with a high near thirty-two, easing to about twenty-nine this afternoon. Snow is falling all the way down to the valley floor, with two to four inches possible in town, so the fields will be wearing white instead of frost. The models disagree on the total, anywhere from under one inch to nearly six, so it's a tough call. Tonight clears out, with a low around twenty-two.\n\nTomorrow is mostly sunny, with a high of thirty-four, a low of twenty-three, and no snow. Mount Adams should show off. Snow returns Wednesday night and Thursday, then it's rain and snow for Christmas.\n\nAir mixing is fair today, but an inversion is likely Tuesday, so smoke could sit in the valley. The air quality index is one, which is Good.\n\nUp high, Potato Hill has thirty-three inches of snow, six of it new, at seventy-three percent of normal. Surprise Lakes has seven inches, at fifty-five percent of normal.\n\nOn this day, December twentieth, we hit fifty degrees in 1965 and minus six in 1984.\n\nThat's the weather from the valley floor. Have a good one, neighbours.",
+    "script": "Good morning, valley! Here's your Floorcast for Monday, December twenty-first.\n\nA Winter Storm Warning is in effect until ten this morning for the Cascades slopes, with heavy snow and very low visibility. Please follow the National Weather Service warnings, and expect a snowy road to Glenwood.\n\nIt's twenty-seven degrees right now. Today stays snowy, with a high near thirty-two, easing to about twenty-nine this afternoon. Snow is falling all the way down to the valley floor, with two to four inches possible in town, so the fields will be wearing white instead of frost. The models disagree on the total, anywhere from under one inch to nearly six, so it's a tough call. Tonight clears out, with a low around twenty-two.\n\nTomorrow is mostly sunny, with a high of thirty-four, a low of twenty-three, and no snow. Mount Adams should show off. Snow returns Wednesday night and Thursday, then it's rain and snow for Christmas.\n\nAir mixing is fair today, but an inversion is likely Tuesday, so smoke could sit in the valley. The air quality index is one, which is Good.\n\nUp high, Potato Hill has thirty-three inches of snow, six of it new, at seventy-three percent of normal. Surprise Lakes has seven inches, at fifty-five percent of normal.\n\nOn this day, December twentieth, we hit fifty degrees in 1965 and minus six in 1984.\n\nThat's the weather from the valley floor. Have a good one, neighbors.",
     "headline": "Tonight: 23\u00b0F",
     "alerts": [
       "Winter Storm Warning"
@@ -119,7 +119,7 @@
       "low": 32,
       "precip_in": 0.02,
       "snow_in": 3.0,
-      "source": "a neighbour's weather station in Trout Lake"
+      "source": "a neighbor's weather station in Trout Lake"
     },
     "score": [
       {
@@ -133,7 +133,7 @@
   },
   {
     "date": "2026-12-19",
-    "script": "Here's your Floorcast for Sunday, December twentieth.\n\nA Winter Storm Warning is in effect until four this afternoon. Please follow the National Weather Service warnings and updates.\n\nToday is a snow day. It's cloudy with patchy freezing fog, and it's thirty-one in town right now. We'll reach about thirty-two, then slip to thirty. Snow is falling right down to the valley floor, with ten to sixteen inches possible. Expect snow on the road to Glenwood, and Mount Adams will be hiding. Whether to head out is your call.\n\nTonight brings three to five more inches, a low of twenty-four, and northwest gusts up to thirty-seven.\n\nMonday: one to three inches, a high of thirty-two, and gusts around thirty. Monday night is mostly quiet, with a low of twenty-two. Tuesday looks mostly sunny, thirty-three, with just a slight chance of snow after ten.\n\nAir and smoke: an inversion is likely today, so smoke will sit in the valley. If you're lighting the stove, burn smarter with small, hot fires and dry wood, and hold off on yard or slash piles. Monday mixes only so-so, with the best window from ten to four. Air quality today is thirty-six, which is good.\n\nUp high, Potato Hill has twenty-seven inches of snow, four of it new, at seventy-three percent of normal. Surprise Lakes has seven inches, at forty-nine percent of normal. This storm will help.\n\nThat's the weather from the valley floor. Have a good one, neighbours.",
+    "script": "Here's your Floorcast for Sunday, December twentieth.\n\nA Winter Storm Warning is in effect until four this afternoon. Please follow the National Weather Service warnings and updates.\n\nToday is a snow day. It's cloudy with patchy freezing fog, and it's thirty-one in town right now. We'll reach about thirty-two, then slip to thirty. Snow is falling right down to the valley floor, with ten to sixteen inches possible. Expect snow on the road to Glenwood, and Mount Adams will be hiding. Whether to head out is your call.\n\nTonight brings three to five more inches, a low of twenty-four, and northwest gusts up to thirty-seven.\n\nMonday: one to three inches, a high of thirty-two, and gusts around thirty. Monday night is mostly quiet, with a low of twenty-two. Tuesday looks mostly sunny, thirty-three, with just a slight chance of snow after ten.\n\nAir and smoke: an inversion is likely today, so smoke will sit in the valley. If you're lighting the stove, burn smarter with small, hot fires and dry wood, and hold off on yard or slash piles. Monday mixes only so-so, with the best window from ten to four. Air quality today is thirty-six, which is good.\n\nUp high, Potato Hill has twenty-seven inches of snow, four of it new, at seventy-three percent of normal. Surprise Lakes has seven inches, at forty-nine percent of normal. This storm will help.\n\nThat's the weather from the valley floor. Have a good one, neighbors.",
     "headline": "Tonight: 27\u00b0F",
     "alerts": [
       "Winter Storm Warning"
@@ -148,7 +148,7 @@
       "low": 32,
       "precip_in": 0.36,
       "snow_in": 6.5,
-      "source": "a neighbour's weather station in Trout Lake"
+      "source": "a neighbor's weather station in Trout Lake"
     },
     "score": []
   }

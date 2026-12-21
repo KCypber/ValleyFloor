@@ -3,7 +3,7 @@
 A daily local weather forecast for Trout Lake, WA, read by an AI presenter (the daily video is the "Floorcast").
 
 The home page is built to be glanced at, not read. On a computer it's a collage: one big window top-left (today and the Floorcast), with smaller windows around it. On a phone the windows stack. a big temperature and icon, the Floorcast
-video, Mount Adams with today's snow level drawn on it, colour-coded burning-and-air tiles,
+video, Mount Adams with today's snow level drawn on it, color-coded burning-and-air tiles,
 quick ticks for how yesterday's forecast did, and one bar comparing today with the records.
 All the tables and full text are folded under "More detail".
 
@@ -17,7 +17,7 @@ and set `PHOTO_TOP_FT` / `PHOTO_BOTTOM_FT` to the elevations at the top and bott
 the photo. The elevation lines, snow level and labels are then drawn over it.
 
 Every morning it:
-1. pulls the National Weather Service forecast for Trout Lake, plus readings from neighbours' backyard stations,
+1. pulls the National Weather Service forecast for Trout Lake, plus readings from neighbors' backyard stations,
 2. has Claude write a 60–90 second script in the presenter's voice,
 3. has HeyGen turn the script into a video,
 4. publishes it all to a free web page.
@@ -33,10 +33,10 @@ It also gives an **air and smoke outlook** for today and the next two days: is t
 mixing well, or is an inversion going to trap smoke in the valley? It uses the weather
 service's mixing height and transport wind (the numbers fire crews use for smoke), and
 gives the best window for burning. The cut-offs in `config.py` are starting values to
-tune. Set `VALLEY_STATION` and `HILLSIDE_STATION` to two neighbourhood stations to spot
+tune. Set `VALLEY_STATION` and `HILLSIDE_STATION` to two neighborhood stations to spot
 an inversion live (the hill being warmer than the valley).
 
-**Air quality (AQI)**: a big colour-coded US AQI number for right now, plus the worst hour of
+**Air quality (AQI)**: a big color-coded US AQI number for right now, plus the worst hour of
 each of the next three days, with the EPA's plain advice. It comes free from Open-Meteo's
 air quality service (the CAMS model; free for non-commercial use, no key). It's a model
 estimate, not a monitor in town, so the page says so and links to AirNow for measured readings.
@@ -54,7 +54,7 @@ and temperature. SNOTEL data is free from the USDA, no key needed. Add more site
 `SNOTEL_STATIONS` in `config.py`.
 
 **How'd we do?**: each morning the page puts yesterday's forecast high, low and snow
-next to what was actually measured (neighbourhood stations if set up, otherwise NOAA's
+next to what was actually measured (neighborhood stations if set up, otherwise NOAA's
 Mount Adams Ranger Station), marks each one "Nailed it", "Close" or "Missed by…", and
 keeps a running average of how far off the temperatures have been. Skye owns up to the
 misses on air. It needs two days of running before the first full check appears.
@@ -76,7 +76,7 @@ advice, so have a lawyer look them over.
    - `HEYGEN_API_KEY` from HeyGen's API page (makes the video; pay as you go, roughly $1–4 a minute of video).
    - `WU_API_KEY` *(optional)*: a Weather Underground key, which anyone who owns a station on Weather Underground can get for free.
 3. **Choose the presenter.** In HeyGen, pick a stock avatar and voice, then paste their IDs into `config.py` (`HEYGEN_AVATAR_ID`, `HEYGEN_VOICE_ID`). Change the name and personality there too.
-4. **Edit `config.py`**: put your email in `USER_AGENT` (the weather service asks for it), and add neighbours' station IDs to `WU_STATION_IDS` once they've said yes.
+4. **Edit `config.py`**: put your email in `USER_AGENT` (the weather service asks for it), and add neighbors' station IDs to `WU_STATION_IDS` once they've said yes.
 5. **Turn on the web page**: *Settings → Pages → Source: GitHub Actions*.
 6. **Test it**: *Actions → Daily Trout Lake forecast → Run workflow*.
 

@@ -197,14 +197,14 @@ def gather(grid, today, town_temp_f):
     except Exception as e:
         print(f"SNOTEL unavailable today ({e}).")
     depth = None
-    try:                                        # measured by a neighbour most mornings
-        import neighbour
-        depth = neighbour.depth_now(today)
+    try:                                        # measured by a neighbor most mornings
+        import neighbor
+        depth = neighbor.depth_now(today)
         if depth is not None:
             out["town_depth_source"] = "measured"
-            print(f"Town snow depth measured by a neighbour: {depth}\"")
+            print(f"Town snow depth measured by a neighbor: {depth}\"")
     except Exception as e:
-        print(f"Neighbour's snow depth unavailable ({e}).")
+        print(f"Neighbor's snow depth unavailable ({e}).")
     try:
         if depth is None:
             depth, _ = town_snow_depth(today)       # NOAA's measured depth: often days late

@@ -25,7 +25,7 @@ for n, lk in enumerate(looks, 1):
         img.thumbnail((480, 270))
     except Exception as e:
         print(n, lk["id"], "no preview", e)
-        img = Image.new("RGB", (480, 270), "grey")
+        img = Image.new("RGB", (480, 270), "gray")
     d = ImageDraw.Draw(img)
     try:
         font = ImageFont.load_default(size=40)

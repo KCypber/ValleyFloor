@@ -1,5 +1,5 @@
-"""A neighbour's Davis weather station and hand-measured snow log in Trout Lake.
-Used with his permission. The site calls it "a neighbour's weather station" until he says
+"""A neighbor's Davis weather station and hand-measured snow log in Trout Lake.
+Used with his permission. The site calls it "a neighbor's weather station" until he says
 whether he'd like to be named and linked.
 
   - the current page: temperature and barometer, refreshed every few minutes
@@ -16,8 +16,8 @@ import requests
 
 import config
 
-BASE = config.NEIGHBOUR_URL
-SOURCE = "a neighbour's weather station in Trout Lake"
+BASE = config.NEIGHBOR_URL
+SOURCE = "a neighbor's weather station in Trout Lake"
 
 
 @functools.lru_cache(maxsize=None)
@@ -88,7 +88,7 @@ def daily():
         try:
             out.update(parse_month(_get(name).text))
         except Exception as e:
-            print(f"Neighbour's {name} unavailable ({e}).")
+            print(f"Neighbor's {name} unavailable ({e}).")
     return out
 
 
@@ -144,6 +144,6 @@ def day_actual(day):
     try:
         got["snow_in"] = snow_for(day)
     except Exception as e:
-        print(f"Neighbour's snow log unavailable ({e}).")
+        print(f"Neighbor's snow log unavailable ({e}).")
         got["snow_in"] = None
     return {**got, "source": SOURCE} if any(v is not None for v in got.values()) else None

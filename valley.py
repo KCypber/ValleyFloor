@@ -91,8 +91,8 @@ def blend(now, past, measured, day, lead, before):
 
 def lows(today, days=1):
     """{evening's date: our low for that night}. Tonight only: see the test results above."""
-    import neighbour
-    measured = neighbour.morning_lows()
+    import neighbor
+    measured = neighbor.morning_lows()
     past = past_lows(range(1, days + 1))
     now = {}
     for m in past:

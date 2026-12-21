@@ -1,7 +1,7 @@
 """Zoomed-in satellite loop around Trout Lake.
 
 Every run downloads the latest frames of NOAA's GOES-West "Pacific Northwest" view
-(GeoColor: true colour by day, infrared clouds and city lights at night), crops them to
+(GeoColor: true color by day, infrared clouds and city lights at night), crops them to
 a box around Mount Adams and the Gorge, marks Trout Lake, and saves a small looping
 animation to docs/sat-loop.webp plus the newest still frame to docs/sat-latest.jpg.
 
@@ -19,7 +19,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 import config
 
-BAND = config.SAT_BAND          # "GEOCOLOR" (true colour) or "13" (infrared, day and night)
+BAND = config.SAT_BAND          # "GEOCOLOR" (true color) or "13" (infrared, day and night)
 BASE = f"https://cdn.star.nesdis.noaa.gov/GOES18/ABI/SECTOR/pnw/{BAND}/"
 HEADERS = {"User-Agent": config.USER_AGENT}
 

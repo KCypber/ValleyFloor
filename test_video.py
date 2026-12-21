@@ -12,7 +12,7 @@ from video import API, _headers, make_video
 
 SCRIPT = ("Good afternoon, Trout Lake. This is a quick test of your Floorcast. "
           "Snow's easing this evening, with another inch or two possible on the valley floor "
-          "tonight. That's the weather from the valley floor. Have a good one, neighbours.")
+          "tonight. That's the weather from the valley floor. Have a good one, neighbors.")
 
 
 def find_looks(needle_id, name="chester"):

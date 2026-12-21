@@ -33,7 +33,7 @@ def _clean(features):
         near = [rows[j][1] for j in (i - 1, i + 1)
                 if 0 <= j < len(rows) and abs(rows[j][0] - t) <= timedelta(minutes=45)]
         if len(near) == 2 and all(abs(v - n) > 10 for n in near):
-            continue                      # a single jump away from both neighbours
+            continue                      # a single jump away from both neighbors
         out.append((t, v))
     return out
 

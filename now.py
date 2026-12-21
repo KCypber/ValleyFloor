@@ -41,17 +41,17 @@ def _fetch():
            "time": datetime.now(timezone.utc).isoformat(timespec="minutes")}
     got = None                 # a real thermometer in town beats the model's estimate
     try:
-        import neighbour
-        n = neighbour.latest()
+        import neighbor
+        n = neighbor.latest()
         if n:
             got = (n["temp"], n["time"])
             out["station"] = True              # the page prefers this over the backup station
             if n["pressure_in"]:
                 out["pressure_in"] = n["pressure_in"]
                 out["trend"] = n["trend"] or out["trend"]
-            print("Using the neighbour's station.")
+            print("Using the neighbor's station.")
     except Exception as e:
-        print("Neighbour's station skipped:", e)
+        print("Neighbor's station skipped:", e)
     try:
         import station
         got = got or station.latest()

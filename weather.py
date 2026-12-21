@@ -1,5 +1,5 @@
 """Pull the forecast for Trout Lake from the National Weather Service,
-plus current readings from any neighbourhood stations."""
+plus current readings from any neighborhood stations."""
 
 import os
 import requests
@@ -58,7 +58,7 @@ def nws_forecast():
 
 
 def local_stations():
-    """Current conditions from neighbours' Weather Underground stations.
+    """Current conditions from neighbors' Weather Underground stations.
     Needs WU_API_KEY (free to anyone who owns a station on Weather Underground)."""
     key = os.environ.get("WU_API_KEY")
     if not key or not config.WU_STATION_IDS:
@@ -73,7 +73,7 @@ def local_stations():
                 timeout=20).json()["observations"][0]
             out.append({
                 "station": sid,
-                "neighbourhood": obs.get("neighborhood"),
+                "neighborhood": obs.get("neighborhood"),
                 "temp_f": obs["imperial"]["temp"],
                 "wind_mph": obs["imperial"]["windSpeed"],
                 "rain_today_in": obs["imperial"]["precipTotal"],
@@ -138,13 +138,13 @@ def gather(today):
         print(f"Valley correction skipped, using the weather service's lows ({e}).")
     got = None
     try:
-        import neighbour
-        n = neighbour.latest()
+        import neighbor
+        n = neighbor.latest()
         if n:
             got = (n["temp"], n["time"].astimezone(snow.TZ))
-            print("Using the neighbour's station.")
+            print("Using the neighbor's station.")
     except Exception as e:
-        print(f"Neighbour's station unavailable ({e}).")
+        print(f"Neighbor's station unavailable ({e}).")
     try:
         import station
         got = got or station.latest()
@@ -158,7 +158,7 @@ def gather(today):
         print(f"Trout Lake station unavailable ({e}).")
     stations = local_stations()
     grid = forecast.pop("_grid")
-    # Town temperature: neighbours' stations if we have them, else the forecast.
+    # Town temperature: neighbors' stations if we have them, else the forecast.
     town_temp = (sum(s["temp_f"] for s in stations) / len(stations)
                  if stations else forecast["temp_now"])
     try:

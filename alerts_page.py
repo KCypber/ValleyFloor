@@ -1,7 +1,7 @@
 """alerts.html: the full text of any active weather service warnings for Trout Lake.
 
 The page shows the copy saved at build time, then asks the weather service for the latest
-in the browser, so a warning issued or cancelled during the day shows up right away.
+in the browser, so a warning issued or canceled during the day shows up right away.
 """
 from html import escape as esc
 

@@ -55,7 +55,7 @@ def _page(title, body):
 <nav><a href="index.html">Today</a><a href="records.html">Weather records</a><a href="about.html">About</a></nav></header>
 {body}
 {terms.notice()}
-<p class="note">Forecasts: National Weather Service and neighbourhood stations.
+<p class="note">Forecasts: National Weather Service and neighborhood stations.
 Records: NOAA, {esc(config.RECORDS_STATION_NAME)}. Satellite: NOAA GOES-West. The presenter is AI-generated.</p>
 </body></html>"""
 

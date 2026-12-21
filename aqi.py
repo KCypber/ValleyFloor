@@ -20,7 +20,7 @@ import config
 URL = "https://air-quality-api.open-meteo.com/v1/air-quality"
 TZ = ZoneInfo("America/Los_Angeles")
 
-# EPA categories: (top of range, name, colour, text colour, advice)
+# EPA categories: (top of range, name, color, text color, advice)
 CATEGORIES = [
     (50, "Good", "#00b050", "#fff", "Air is clean. Enjoy being outside."),
     (100, "Moderate", "#f4d03f", "#1c2833",
@@ -37,13 +37,13 @@ CATEGORIES = [
 
 
 def category(aqi):
-    for top, name, colour, text, advice in CATEGORIES:
+    for top, name, color, text, advice in CATEGORIES:
         if aqi <= top:
-            return {"name": name, "colour": colour, "text": text, "advice": advice}
+            return {"name": name, "color": color, "text": text, "advice": advice}
     return None
 
 
-# ---------- PurpleAir: measured readings from neighbourhood sensors ----------
+# ---------- PurpleAir: measured readings from neighborhood sensors ----------
 
 PURPLEAIR = "https://api.purpleair.com/v1/sensors"
 
@@ -90,10 +90,10 @@ def purpleair_now():
     r.raise_for_status()
     js = r.json()
     rows = [dict(zip(js["fields"], row)) for row in js.get("data", [])]
-    return summarise_purpleair(rows, time.time())
+    return summarize_purpleair(rows, time.time())
 
 
-def summarise_purpleair(rows, now_ts):
+def summarize_purpleair(rows, now_ts):
     good = []
     for s in rows:
         if s.get("pm2.5_cf_1") is None or s.get("latitude") is None:
@@ -124,7 +124,7 @@ def fetch(today):
         "hourly": "us_aqi,pm2_5", "timezone": "America/Los_Angeles", "forecast_days": 3,
     }, headers={"User-Agent": config.USER_AGENT}, timeout=30)
     r.raise_for_status()
-    out = summarise(r.json()["hourly"], today, datetime.now(TZ))
+    out = summarize(r.json()["hourly"], today, datetime.now(TZ))
     # Prefer real readings from nearby PurpleAir sensors for "right now".
     try:
         measured = purpleair_now()
@@ -140,7 +140,7 @@ def fetch(today):
     return out
 
 
-def summarise(hourly, today, now):
+def summarize(hourly, today, now):
     rows = [(datetime.fromisoformat(t), a, p) for t, a, p in
             zip(hourly["time"], hourly["us_aqi"], hourly.get("pm2_5", [None] * len(hourly["time"])))
             if a is not None]

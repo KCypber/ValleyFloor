@@ -1,4 +1,4 @@
-"""Daily true-colour picture of Mount Adams from NASA satellites ("snow on the mountain
+"""Daily true-color picture of Mount Adams from NASA satellites ("snow on the mountain
 from space").
 
 GOES (the live loop) sees the area every few minutes but only at about half a mile to a

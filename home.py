@@ -2,7 +2,7 @@ import re
 """The visual home page. Built to be glanced at, not read:
   1. Hero: big temperature, an icon, one line, and the Floorcast video
   2. Mount Adams with today's snow level drawn on it
-  3. Burn and air: three days, colour-coded
+  3. Burn and air: three days, color-coded
   4. How'd we do?: three quick ticks
   5. Today vs the record books: one bar
   6. Everything else (tables, full text) folded away under "More detail"
@@ -403,7 +403,7 @@ def _satellite():
 <p class="note" id="nasanote">Sharper picture from NASA on the last clear day. You can see the
 snow line on Adams.</p></div>
 <p class="note">Infrared satellite, updated about every hour. Orange dot is Trout Lake.
-Bright, colourful clouds are storms. <a href="{loop}">Wider view →</a></p>
+Bright, colorful clouds are storms. <a href="{loop}">Wider view →</a></p>
 <script>
 // The NASA picture only shows when it was clear enough to see the ground.
 fetch("space-snow.json?"+Date.now()).then(r=>r.json()).then(function(j){{
@@ -433,7 +433,7 @@ BURN_TIPS = {
     "fair": [("🔥", "Woodstoves", "Smoke may linger. Burn small, hot fires with dry wood."),
              ("🍂", "Yard and slash piles", "Better to wait for a clearer day.")],
     "poor": [("🔥", "Woodstoves", "Smoke will sit in the valley. Burn dry wood hot, and try not "
-                                  "to damp it down to smoulder overnight."),
+                                  "to damp it down to smolder overnight."),
              ("🍂", "Yard and slash piles", "Hold off until the inversion breaks.")],
 }
 
@@ -442,10 +442,10 @@ def _aqi(q):
     if not q:
         return ""
     n = q["now"]
-    days = "".join(f'<span class="aqd" style="background:{d["colour"]};color:{d["text"]}">'
+    days = "".join(f'<span class="aqd" style="background:{d["color"]};color:{d["text"]}">'
                    f'{esc(d["day"])}<b>{d["worst_aqi"]}</b></span>' for d in q["days"])
     return f"""<div class="aqi">
- <div class="aqibig" style="background:{n["colour"]};color:{n["text"]}"><small>{"Measured" if q.get("measured") else "AQI now"}</small><b>{n["aqi"]}</b></div>
+ <div class="aqibig" style="background:{n["color"]};color:{n["text"]}"><small>{"Measured" if q.get("measured") else "AQI now"}</small><b>{n["aqi"]}</b></div>
  <div><div class="aqiname">{esc(n["name"])}</div><small>{esc(n["advice"])}</small></div></div>
 <div class="aqdays"><small>Worst hour each day</small>{days}</div>"""
 
@@ -624,7 +624,7 @@ def _detail(data, items, all_time_html, snotel_table):
 <div class="card"><h2>Forecast</h2><table>{periods}</table></div>
 {(data.get("models") or {}).get("_table", "")}{snotel_table}{all_time_html}
 {'<div class="card"><h2>Recent days</h2><table>' + past + '</table></div>' if past else ''}
-<p class="note">Forecasts: National Weather Service and neighbourhood stations. Snow: USDA SNOTEL. Satellite: NOAA GOES-West.
+<p class="note">Forecasts: National Weather Service and neighborhood stations. Snow: USDA SNOTEL. Satellite: NOAA GOES-West.
 Records: NOAA, {esc(config.RECORDS_STATION_NAME)}. The presenter is AI-generated.</p>
 </details>"""
 
@@ -680,7 +680,7 @@ def render(data, day, items, video_file, all_time_html="", snotel_table=""):
   shown=shown.slice(-2);cs.forEach(function(c){{c.classList.toggle("on",shown.indexOf(c)>=0);}});}}
  v.addEventListener("timeupdate",tick);v.addEventListener("seeked",tick);}})();
 </script><script>
-// Temperature: the neighbour's station (rank 3), then CW4887 (rank 2), then the model (rank 1).
+// Temperature: the neighbor's station (rank 3), then CW4887 (rank 2), then the model (rank 1).
 var tempRank=0,lastNow=null,baro=null;
 function showTemp(t,when,rank){{
  if(rank<tempRank)return; tempRank=rank;
