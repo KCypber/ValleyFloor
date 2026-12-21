@@ -128,7 +128,7 @@
      "date": "2026-12-21",
      "high": 32,
      "low": null,
-     "snow_in": 3.3
+     "snow_in": 1.6
     },
     {
      "date": "2026-12-22",
@@ -139,7 +139,7 @@
     {
      "date": "2026-12-23",
      "high": 35,
-     "low": 23,
+     "low": 24,
      "snow_in": null
     }
    ],
@@ -147,40 +147,40 @@
     {
      "date": "2026-12-21",
      "high": 33,
-     "low": 29,
-     "snow_in": 0.7
+     "low": 28,
+     "snow_in": 1.1
     },
     {
      "date": "2026-12-22",
-     "high": 35,
-     "low": 30,
-     "snow_in": 0.1
+     "high": 36,
+     "low": 29,
+     "snow_in": 0.0
     },
     {
      "date": "2026-12-23",
      "high": 38,
-     "low": 27,
-     "snow_in": 1.6
+     "low": 30,
+     "snow_in": 0.8
     }
    ],
    "American (GFS)": [
     {
      "date": "2026-12-21",
-     "high": 34,
-     "low": 20,
-     "snow_in": 3.7
+     "high": 35,
+     "low": 22,
+     "snow_in": 2.9
     },
     {
      "date": "2026-12-22",
-     "high": 35,
-     "low": 16,
+     "high": 36,
+     "low": 18,
      "snow_in": 0.0
     },
     {
      "date": "2026-12-23",
      "high": 36,
-     "low": 17,
-     "snow_in": 0.1
+     "low": 27,
+     "snow_in": 0.4
     }
    ],
    "Canadian (GEM)": [
@@ -206,14 +206,14 @@
    "High-res (HRRR)": [
     {
      "date": "2026-12-21",
-     "high": 34,
-     "low": 20,
-     "snow_in": 3.7
+     "high": 35,
+     "low": 22,
+     "snow_in": 2.9
     },
     {
      "date": "2026-12-22",
-     "high": 35,
-     "low": 16,
+     "high": 36,
+     "low": 18,
      "snow_in": 0.0
     },
     {
@@ -226,9 +226,9 @@
    "Google (WeatherNext)": [
     {
      "date": "2026-12-21",
-     "high": 32,
-     "low": 24,
-     "snow_in": 1.1
+     "high": 31,
+     "low": 25,
+     "snow_in": 4.3
     },
     {
      "date": "2026-12-22",
@@ -238,9 +238,9 @@
     },
     {
      "date": "2026-12-23",
-     "high": 33,
+     "high": 32,
      "low": 29,
-     "snow_in": 7.6
+     "snow_in": 6.9
     }
    ]
   }

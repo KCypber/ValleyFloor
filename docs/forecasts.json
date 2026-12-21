@@ -3,13 +3,11 @@
     "date": "2026-12-21",
     "script": "Here's your Floorcast for Monday, December twenty-first. Good morning, valley!\n\nFirst, a Winter Storm Warning from the National Weather Service in Pendleton, covering the slopes of the Eastern Washington Cascades until ten this morning. Expect heavy snow and low visibility. Please follow the National Weather Service warnings and think hard about any travel, including the road to Glenwood.\n\nIt's twenty-four degrees right now. Today stays snowy, with a high near thirty-two, sliding to twenty-nine this afternoon. We could see two to four inches in town. The snow level sits below the valley, so it's all snow here. Tonight, a little snow early, then clearing, with a low around twenty-two.\n\nTomorrow looks mostly sunny, with a high of thirty-four, a low of twenty-three and no snow. The models agree, so confidence is high. Mount Adams should show off.\n\nSnow returns late Wednesday. Thursday, Christmas Eve, brings three to five more inches, then a rain and snow mix on Christmas Day.\n\nAir: mixing is so-so today. Tomorrow and Wednesday, an inversion is likely, which means trapped smoke. Air quality right now is five, Good.\n\nUp the mountain, Potato Hill has fifty-one inches, eighteen of it new in the last day, at ninety-three percent of normal. Surprise Lakes has seven inches, seventy-two percent of normal.\n\nOn this day, the record high was fifty-four in 1933, and the record low was minus five in 1990.\n\nThat's the weather from the valley floor. Have a good one, neighbours.",
     "headline": "Today: 32\u00b0F",
-    "alerts": [
-      "Winter Storm Warning"
-    ],
+    "alerts": [],
     "predicted": {
       "high": 32,
       "low": 22,
-      "snow_in": 3.3
+      "snow_in": 1.6
     },
     "video_url": null,
     "audio": "floorcast.mp3",
