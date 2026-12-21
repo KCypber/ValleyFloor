@@ -28,6 +28,8 @@ def main():
     ap.add_argument("--no-video", action="store_true")
     ap.add_argument("--force-video", action="store_true", help="make a video even on a non-video day")
     ap.add_argument("--sample", action="store_true")
+    ap.add_argument("--new-audio", action="store_true",
+                    help="write a fresh script and audio even if today's audio already exists")
     args = ap.parse_args()
 
     today = datetime.now(ZoneInfo("America/Los_Angeles")).date()
@@ -55,7 +57,16 @@ def main():
 
     if today.weekday() == 4:
         data["weekend_edition"] = True
-    script = write_script(data)
+    done = next((i for i in items if i["date"] == today.isoformat() and i.get("audio")), None)
+    reuse = done and not args.new_audio and not args.force_video
+    if reuse:
+        # Today's Floorcast is already recorded: keep it (and its script) so a page rebuild
+        # doesn't pay for new audio or leave the read-along out of step with the recording.
+        script = done["script"]
+        data["cues"] = done.get("cues") or []
+        print("Keeping today's recorded Floorcast.")
+    else:
+        script = write_script(data)
     print("\n--- SCRIPT ---\n" + script + "\n--------------\n")
 
     video_file = video_url = None
@@ -76,7 +87,9 @@ def main():
             video_file = None
 
     audio_file = None
-    if not video_url and getattr(config, "AUDIO_DAILY", False):
+    if reuse:
+        audio_file = done["audio"]
+    elif not video_url and getattr(config, "AUDIO_DAILY", False):
         from audio import make_audio
         try:
             os.makedirs(config.SITE_DIR, exist_ok=True)
