@@ -104,6 +104,8 @@ def summarise_purpleair(rows, now_ts):
         if dist > config.PURPLEAIR_RADIUS_KM:
             continue
         pm = epa_correct(s["pm2.5_cf_1"], s.get("humidity"))
+        print(f"PurpleAir {s.get('name')}: {dist:.1f} km, raw {s['pm2.5_cf_1']}, "
+              f"humidity {s.get('humidity')}, corrected {pm:.1f}")
         good.append((dist, pm, s.get("name") or "sensor"))
     if not good:
         return None

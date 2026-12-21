@@ -20,6 +20,7 @@ from html import escape
 import config
 
 W, H = 800, 460
+PAD = 46          # a strip of ground under the picture, so low snow-level labels aren't cut off
 TOP_FT, BOTTOM_FT = 13000, 1500
 SUMMIT_FT = 12276
 
@@ -85,7 +86,7 @@ def _level_line(ft, label, dashed, top, bottom, color):
     dash = ' stroke-dasharray="10 6"' if dashed else ""
     return (f'<line x1="0" x2="{W}" y1="{yy:.1f}" y2="{yy:.1f}" stroke="{color}" '
             f'stroke-width="3"{dash}/>'
-            f'<text x="24" y="{yy + 5:.1f}" class="pill" stroke="{color}">{escape(label)}</text>')
+            f'<text x="24" y="{min(yy + 5, H + PAD - 12):.1f}" class="pill" stroke="{color}">{escape(label)}</text>')
 
 
 def _precip(level_ft, snow_text, rain_text):
@@ -203,7 +204,8 @@ def svg(data):
                               True, top, bottom, "#7d3c98")
 
     precip = _precip(level, snow_text, rain_text) if wet else ""
-    return f"""<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img"
+    ground = f'<rect x="0" y="{H - 1}" width="{W}" height="{PAD + 1}" fill="#3e5049"/>'
+    return f"""<svg viewBox="0 0 {W} {H + PAD}" xmlns="http://www.w3.org/2000/svg" role="img"
  aria-label="Mount Adams with today's snow level" class="mtn">
 <style>
  .el{{font:700 12px system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:#0007;stroke-width:3px}}
@@ -219,6 +221,7 @@ def svg(data):
  }}
 </style>
 {scene}
+{ground}
 {_lines(top, bottom, W - 8)}
 {'' if photo or config.MOUNTAIN_TRUE_SCALE else f'<text x="{W - 8}" y="{H - 8}" text-anchor="end" class="el sm" opacity=".7">heights stretched below 7,000 ft</text>'}
 {precip}

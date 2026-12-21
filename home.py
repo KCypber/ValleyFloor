@@ -194,7 +194,12 @@ def _video_box(item):
 def _hero(data, day, video_file, script="", items=None):
     periods = data["forecast"]["periods"]
     p = periods[0]
-    low = next((q["temp"] for q in periods if q.get("is_daytime") is False), None)
+    if p.get("is_daytime"):          # morning: today's high, then tonight's low
+        hi_lo_label = "Today's high / low"
+        low = next((q["temp"] for q in periods if q.get("is_daytime") is False), None)
+    else:                            # built in the evening: today's high has passed
+        hi_lo_label = "Tonight's low"
+        low = None
     short = p.get("short") or (p.get("detail") or "").split(".")[0]
     alerts = "".join(f'<div class="alertbar">⚠ {esc(a["event"])}</div>'
                      for a in data["forecast"]["alerts"])
@@ -214,7 +219,7 @@ def _hero(data, day, video_file, script="", items=None):
  <div class="brand"><b>{esc(config.SITE_NAME.upper())}</b><span><a href="about.html">About</a> · <a href="records.html">Records →</a></span></div>
  <div class="day">{day:%A, %B %-d} · {esc(config.TOWN)}</div>
  <div class="now"><div class="icon">{_icon(short + ' ' + p.get('detail', ''))}</div>
-  <div><div class="hl">Today's high / low</div><div class="temp">{p["temp"]}°{low_html}</div>
+  <div><div class="hl">{hi_lo_label}</div><div class="temp">{p["temp"]}°{low_html}</div>
   <div class="cond">{esc(short)}</div></div>{now_html}</div>
  {alerts}{video}
 </div>"""
