@@ -12,6 +12,7 @@ from datetime import date, timedelta
 import config
 import home
 import terms
+import about
 
 INDEX = os.path.join(config.SITE_DIR, "forecasts.json")
 esc = html.escape
@@ -50,7 +51,7 @@ def _page(title, body):
 <title>{esc(title)}</title><style>{CSS}{terms.NOTICE_CSS}</style></head><body>
 <header><h1>{config.TOWN} Weather</h1>
 <p>Your daily local forecast for {config.TOWN} and {config.REGION.split(",")[0]}.</p>
-<nav><a href="index.html">Today</a><a href="records.html">Weather records</a></nav></header>
+<nav><a href="index.html">Today</a><a href="records.html">Weather records</a><a href="about.html">About</a></nav></header>
 {body}
 {terms.notice()}
 <p class="note">Forecasts: National Weather Service and neighbourhood stations.
@@ -103,6 +104,7 @@ def add_forecast(day, script, video_file, data, recs=None, items=None, predicted
                                      all_time_html=_all_time(recs),
                                      snotel_table=_snotel_table(data.get("snow"))))
     _write("terms.html", terms.page())
+    _write("about.html", about.page())
     if config.MOUNTAIN_PHOTO and os.path.exists(os.path.join("assets", config.MOUNTAIN_PHOTO)):
         shutil.copy(os.path.join("assets", config.MOUNTAIN_PHOTO),
                     os.path.join(config.SITE_DIR, config.MOUNTAIN_PHOTO))

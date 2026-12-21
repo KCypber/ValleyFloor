@@ -171,7 +171,7 @@ def _hero(data, day, video_file, script="", items=None):
               f'{esc(script).replace(chr(10), "<br>")}</div>' if script else ""))
     low_html = f" <small>/ {low}°</small>" if low is not None else ""
     return f"""<div class="hero">
- <div class="brand"><b>{esc(config.SITE_NAME.upper())}</b><span><a href="#why">About</a> · <a href="records.html">Records →</a></span></div>
+ <div class="brand"><b>{esc(config.SITE_NAME.upper())}</b><span><a href="about.html">About</a> · <a href="records.html">Records →</a></span></div>
  <div class="day">{day:%A, %B %-d} · {esc(config.TOWN)}</div>
  <div class="now"><div class="icon">{_icon(short + ' ' + p.get('detail', ''))}</div>
   <div><div class="temp">{p["temp"]}°{low_html}</div><div class="cond">{esc(short)}</div></div></div>
@@ -394,8 +394,8 @@ def _records_bar(data):
 def _why():
     return """<div class="card" id="why"><h2>Built for Trout Lake</h2><div class="why">
  <div><span class="big">🏔️</span><b>Made for the valley</b>
-  <small>Six major forecast models, from NOAA to Europe to Google, checked every day against
-  real readings on the ground here. We learn which ones get the valley right.</small></div>
+  <small>Six major forecast models, checked every day against real readings on the ground
+  here. We learn which ones get the valley right, and adjust our prediction models accordingly.</small></div>
  <div><span class="big">🔥</span><b>What locals need</b>
   <small>Burn days and inversions, the snow line on Adams, Sno-Park conditions.</small></div>
  <div><span class="big">✅</span><b>We show our work</b>
