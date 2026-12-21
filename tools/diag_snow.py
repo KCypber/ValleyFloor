@@ -1,26 +1,26 @@
-"""One-off check of data sources: measured temps/snow for town, and distinct model ids."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from datetime import date, timedelta
+from datetime import datetime, date, timedelta
+from zoneinfo import ZoneInfo
 import requests, config
-today = date.today()
-def t(name, f):
-    try: print("DIAG", name, f())
-    except Exception as e: print("DIAG", name, "ERR", str(e)[:200])
-def ncei():
-    r = requests.get("https://www.ncei.noaa.gov/access/services/data/v1", params={"dataset":"daily-summaries","stations":config.RECORDS_STATION_ID,"dataTypes":"TMAX,TMIN,PRCP,SNOW,SNWD","startDate":(today-timedelta(days=40)).isoformat(),"endDate":today.isoformat(),"units":"standard","format":"json"},timeout=60).json()
-    return len(r), r[-4:]
-def acis(sid):
-    r = requests.post("https://data.rcc-acis.org/StnData", json={"sid":sid,"sdate":(today-timedelta(days=12)).isoformat(),"edate":today.isoformat(),"elems":["maxt","mint","pcpn","snow","snwd"],"meta":["name","ll","elev"]},timeout=60)
-    return r.text[:1200]
-def near():
-    r = requests.post("https://data.rcc-acis.org/MultiStnData", json={"bbox":"-121.85,45.70,-121.15,46.25","sdate":(today-timedelta(days=3)).isoformat(),"edate":today.isoformat(),"elems":["maxt","mint","snow","snwd"],"meta":["name","ll","elev","sids"]},timeout=60).json()
-    return "\n".join("DIAG   "+str((x["meta"].get("name"),x["meta"].get("elev"),x["meta"].get("ll"),x["meta"].get("sids",[None])[0],x["data"])) for x in r["data"] if any(v!="M" for d in x["data"] for v in d[:2]))
-def nws():
-    p=requests.get(f"https://api.weather.gov/points/{config.LAT},{config.LON}/stations",headers={"User-Agent":config.USER_AGENT},timeout=60).json()
-    return [(f["properties"]["stationIdentifier"],f["properties"]["name"],f["geometry"]["coordinates"]) for f in p["features"][:12]]
-def model(m):
-    r=requests.get("https://api.open-meteo.com/v1/forecast",params={"latitude":config.LAT,"longitude":config.LON,"models":m,"daily":"temperature_2m_max,temperature_2m_min,snowfall_sum","temperature_unit":"fahrenheit","timezone":"America/Los_Angeles","forecast_days":3},timeout=45)
-    return r.status_code, r.json().get("daily", r.text[:150])
-t("ncei", ncei); t("acis", lambda: acis(config.RECORDS_STATION_ID)); t("acis near", near); t("nws stations", nws)
-for m in ("gfs_seamless","gfs_global","gfs025","ncep_gfs_global","ncep_gfs013","ncep_hrrr_conus","gfs_hrrr","gem_seamless","ecmwf_ifs"): t(m, lambda: model(m))
+H={"User-Agent":config.USER_AGENT}
+Z=ZoneInfo("America/Los_Angeles")
+r=requests.get("https://api.weather.gov/stations/C4887",headers=H,timeout=60).json()
+print("DIAG meta", r["properties"].get("name"), r["properties"].get("elevation"), r["geometry"])
+start=(datetime.now(Z)-timedelta(days=7)).isoformat(timespec="seconds")
+r=requests.get("https://api.weather.gov/stations/C4887/observations",headers=H,params={"start":start,"limit":500},timeout=60)
+print("DIAG status",r.status_code, r.headers.get("access-control-allow-origin"))
+fs=r.json().get("features",[])
+print("DIAG n",len(fs))
+if fs: print("DIAG sample",{k:v for k,v in fs[0]["properties"].items() if k not in("station",)})
+days={}
+for f in fs:
+    p=f["properties"]; t=datetime.fromisoformat(p["timestamp"]).astimezone(Z); v=p["temperature"]["value"]
+    days.setdefault(t.date().isoformat(),[]).append((t.strftime("%H:%M"),v,p["temperature"].get("qualityControl"),p["windSpeed"]["value"]))
+for d,x in sorted(days.items()):
+    vs=[a[1] for a in x if a[1] is not None]
+    print("DIAG day",d,"n",len(x),"temps",len(vs),"max/min F",(round(max(vs)*1.8+32),round(min(vs)*1.8+32)) if vs else None, x[0],x[-1], {a[2] for a in x}, "maxwind",max([a[3] or 0 for a in x]))
+r=requests.post("https://data.rcc-acis.org/StnData", json={"sid":config.RECORDS_STATION_ID,"sdate":(date.today()-timedelta(days=12)).isoformat(),"edate":date.today().isoformat(),"elems":["maxt","mint","pcpn","snow","snwd"],"meta":["name"]},timeout=60).json()
+print("DIAG acis",r["data"])
+o=requests.get("https://archive-api.open-meteo.com/v1/archive",params={"latitude":config.LAT,"longitude":config.LON,"start_date":(date.today()-timedelta(days=7)).isoformat(),"end_date":date.today().isoformat(),"daily":"temperature_2m_max,temperature_2m_min","temperature_unit":"fahrenheit","timezone":"America/Los_Angeles"},timeout=60).json()
+print("DIAG reanalysis",o.get("daily"))
