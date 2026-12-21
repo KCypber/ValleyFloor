@@ -511,6 +511,9 @@ def _five(data):
     days = data.get("five_day") or []
     if not days:
         return ""
+    own = ('<p class="note">Overnight lows are our own, corrected with readings from the valley '
+           'floor. The rest comes from the National Weather Service.</p>'
+           if data["forecast"].get("lows_by") else "")
     rows = ""
     for d in days:
         hi = "–" if d["high"] is None else f'{d["high"]}°'
@@ -521,7 +524,7 @@ def _five(data):
                  f'<span class="ficon">{_icon(d["short"])}</span>'
                  f'<span class="fdesc">{esc(d["short"])}<br>{chance}{snow}</span>'
                  f'<span class="ftemp">{hi}<small>{lo}</small></span></div>')
-    return f'<div class="card"><h2>Next 5 days</h2><div class="five">{rows}</div></div>'
+    return f'<div class="card"><h2>Next 5 days</h2><div class="five">{rows}</div>{own}</div>'
 
 
 

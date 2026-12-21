@@ -31,6 +31,8 @@ Rules:
 - No more than {words} words (about {seconds} seconds). Shorter is fine; never pad. Written to be spoken aloud. No headings, no stage directions, no emoji.
 - Open with a greeting and the date, then today, tonight, and tomorrow. Give tomorrow's
   high, low, sky and any snow clearly (use "five_day"), then a quick nod to the days after.
+- Lows: use the ones in "periods" and "five_day". They're our own, corrected for the cold
+  valley floor. Ignore "nws_temp" and don't quote another model's low.
 - If there are weather alerts, lead with them clearly and calmly, and tell people to follow
   the National Weather Service warnings. Never tell anyone a trip, climb, drive or burn is
   safe; describe the weather and leave the decision to them.

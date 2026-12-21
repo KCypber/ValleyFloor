@@ -48,12 +48,12 @@ def readings(start, end=None):
 
 
 def day_from(rows, day):
-    """Measured high and low for `day`. Each is None unless its key hours were covered."""
+    """Measured high and morning low (midnight to 10am) for `day`. Each is None unless its key hours were covered."""
     rows = [(t, v) for t, v in rows if t.date() == day]
     hours = {t.hour for t, _ in rows}
     ok = len(hours) >= 14
     return {"high": round(max(v for _, v in rows)) if ok and len(hours & {12, 13, 14, 15, 16}) >= 4 else None,
-            "low": round(min(v for _, v in rows)) if ok and len(hours & {2, 3, 4, 5, 6, 7}) >= 4 else None}
+            "low": round(min(v for t, v in rows if t.hour <= 9)) if ok and len(hours & {2, 3, 4, 5, 6, 7}) >= 4 else None}
 
 
 def day_actual(day):

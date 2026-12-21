@@ -131,6 +131,11 @@ def drop_overnight(periods, today):
 def gather(today):
     forecast = nws_forecast()
     forecast["periods"] = drop_overnight(forecast["periods"], today)
+    try:
+        import valley
+        valley.apply(forecast, valley.lows(today))
+    except Exception as e:
+        print(f"Valley correction skipped, using the weather service's lows ({e}).")
     got = None
     try:
         import neighbour

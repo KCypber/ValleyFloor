@@ -21,6 +21,7 @@ from datetime import date, timedelta
 import requests
 
 import config
+import valley
 
 URL = "https://api.open-meteo.com/v1/forecast"
 LOG = os.path.join(config.SITE_DIR, "model_log.json")
@@ -75,7 +76,8 @@ def _nws_days(data, today):
         if p.get("is_daytime"):
             highs.setdefault(t.date(), p["temp"])
         else:
-            lows.setdefault(t.date() + timedelta(days=1) if t.hour >= 12 else t.date(), p["temp"])
+            lows.setdefault(t.date() + timedelta(days=1) if t.hour >= 12 else t.date(),
+                            p.get("nws_temp", p["temp"]))      # theirs, not our corrected one
     snow = {f["day"]: f["town_snow_in"] for f in (data.get("snow") or {}).get("forecast", [])}
     out = []
     for i in range(3):
@@ -182,6 +184,30 @@ def score_day(log, day, measured):
         log["scores"][day.isoformat()] = scores
 
 
+def _our_days(data, today):
+    """Our corrected lows in the log's shape, so they're scored head to head with the rest."""
+    from datetime import datetime
+    lows = {}
+    for p in data["forecast"]["periods"]:
+        if "nws_temp" in p:
+            lows[datetime.fromisoformat(p["start"]).date() + timedelta(days=1)] = p["temp"]
+    days = [today + timedelta(days=i) for i in range(3)]
+    return [{"date": d.isoformat(), "high": None, "low": lows.get(d), "snow_in": None}
+            for d in days] if lows else None
+
+
+def low_duel(log):
+    """Overnight lows, ours against the weather service's, on nights when both were scored."""
+    both = [(s[valley.NAME]["low"], s[NWS]["low"]) for s in log["scores"].values()
+            if "low" in s.get(valley.NAME, {}) and "low" in s.get(NWS, {})]
+    if not both:
+        return None
+    avg = lambda i: round(sum(abs(x[i]) for x in both) / len(both), 1)
+    return {"nights": len(both), "ours_miss": avg(0), "nws_miss": avg(1),
+            "ours_closer": sum(abs(a) < abs(b) for a, b in both),
+            "nws_closer": sum(abs(b) < abs(a) for a, b in both)}
+
+
 def leaderboard(log):
     """Average miss per model across all scored days, best first."""
     totals = {}
@@ -195,7 +221,7 @@ def leaderboard(log):
                 t["snow"].append(abs(s["snow_in"]))
     board = []
     for name, t in totals.items():
-        if t["temp"]:
+        if t["temp"] and name != valley.NAME:      # ours is lows only: see low_duel
             board.append({"model": name,
                           "temp_miss": round(sum(t["temp"]) / len(t["temp"]), 1),
                           "snow_miss": round(sum(t["snow"]) / len(t["snow"]), 1) if t["snow"] else None,
@@ -227,11 +253,17 @@ def run(data, today, items):
     log = load_log()
     # The first run of the day is the one that gets scored; later rebuilds only add models
     # that were missing, so nobody gets credit for a forecast made after the fact.
+    fresh = today.isoformat() not in log["runs"]
     first = log["runs"].setdefault(today.isoformat(), {})
+    ours = _our_days(data, today)
+    if fresh and ours:                    # logged only when made at the same time as the rest
+        first[valley.NAME] = ours
     for name, days in forecasts.items():
         first.setdefault(name, days)
     for i in items:                       # includes days whose measurements arrived late
         if i.get("actual") and i["date"] < today.isoformat():
             score_day(log, date.fromisoformat(i["date"]), i["actual"])
+    log["low_duel"] = low_duel(log)
+    print("Overnight lows, ours vs the weather service:", log["low_duel"] or "no scored nights yet")
     save_log(log, today)
     return summary(forecasts, log)

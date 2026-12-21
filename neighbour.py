@@ -72,7 +72,12 @@ def parse_month(text):
         if m:
             hi, lo = float(m[3]), float(m[5])
             if -35 <= lo <= hi <= 118:
-                out[date(year, month, int(m[1]))] = {"high": round(hi), "low": round(lo),
+                # A morning low counts as last night's. One late in the evening belongs to
+                # the next night, so it isn't used to judge the forecast.
+                t = re.match(r"(\d{1,2}):\d\d([ap])$", m[6])
+                am = bool(t) and t[2] == "a" and (int(t[1]) % 12) <= 9
+                out[date(year, month, int(m[1]))] = {"high": round(hi), "low": round(lo) if am else None,
+                                                     "morning_low": lo if am else None,
                                                      "precip_in": float(m[7])}
     return out
 
@@ -85,6 +90,11 @@ def daily():
         except Exception as e:
             print(f"Neighbour's {name} unavailable ({e}).")
     return out
+
+
+def morning_lows():
+    """{date: low} for mornings when the day's low came between midnight and 10am."""
+    return {d: v["morning_low"] for d, v in daily().items() if v["morning_low"] is not None}
 
 
 # ---------- snow log ----------
@@ -130,6 +140,7 @@ def depth_now(today):
 
 def day_actual(day):
     got = dict(daily().get(day) or {"high": None, "low": None, "precip_in": None})
+    got.pop("morning_low", None)
     try:
         got["snow_in"] = snow_for(day)
     except Exception as e:
