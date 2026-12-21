@@ -402,7 +402,7 @@ def _satellite():
  style="aspect-ratio:auto" alt="Latest clear-day NASA satellite picture of Mount Adams and Trout Lake">
 <p class="note" id="nasanote">Sharper picture from NASA on the last clear day. You can see the
 snow line on Adams.</p></div>
-<p class="note">Infrared satellite, updated every 20 minutes. Orange dot is Trout Lake.
+<p class="note">Infrared satellite, updated about every hour. Orange dot is Trout Lake.
 Bright, colourful clouds are storms. <a href="{loop}">Wider view →</a></p>
 <script>
 // The NASA picture only shows when it was clear enough to see the ground.
