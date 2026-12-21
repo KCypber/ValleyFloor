@@ -518,10 +518,13 @@ def _five(data):
     for d in days:
         hi = "–" if d["high"] is None else f'{d["high"]}°'
         lo = "–" if d["low"] is None else f'{d["low"]}°'
-        snow = f'<span class="fsnow">❄️ {d["snow_in"]:.0f}"</span>' if d["snow_in"] >= 0.5 else ""
+        amount = "<1" if d["snow_in"] < 1 else f'{d["snow_in"]:.0f}'
+        snow = f'<span class="fsnow">❄️ {amount}"</span>' if d["snow_in"] >= 0.5 else ""
+        # "Mostly Sunny then Slight Chance Snow" at 16% deserves the sun, not a snowflake
+        look = d["short"].split(" then ")[0] if (d["chance"] or 0) < 30 else d["short"]
         chance = f'<span class="fpop">💧 {d["chance"]}%</span>' if d["chance"] else ""
         rows += (f'<div class="fday"><b class="fname">{esc(d["label"])}</b>'
-                 f'<span class="ficon">{_icon(d["short"])}</span>'
+                 f'<span class="ficon">{_icon(look)}</span>'
                  f'<span class="fdesc">{esc(d["short"])}<br>{chance}{snow}</span>'
                  f'<span class="ftemp">{hi}<small>{lo}</small></span></div>')
     return f'<div class="card"><h2>Next 5 days</h2><div class="five">{rows}</div>{own}</div>'

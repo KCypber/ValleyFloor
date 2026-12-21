@@ -72,11 +72,11 @@ SATELLITE_LOOP_PAGE = ("https://www.star.nesdis.noaa.gov/GOES/sector_band.php"
 # Sno-Parks on the Parkdale side: (name, elevation in ft, x position on the mountain picture).
 # Elevations from the Mt. Hood National Forest's Sno-Park list.
 SNO_PARKS = [
-    ("Little John", 3300, 640),
-    ("Pocket Creek", 3800, 585),
+    ("Little John", 3300, 650),
+    ("Pocket Creek", 3800, 612),
     ("Cooper Spur", 4000, 300),
-    ("Teacup Lake", 4250, 690),
-    ("Hood River Meadows", 4500, 745),
+    ("Teacup Lake", 4250, 645),
+    ("Hood River Meadows", 4500, 682),
 ]
 PARK_COLORS = ["#e67e22", "#8e44ad", "#16a085", "#c0392b", "#2471a3"]   # one per Sno-Park, in order
 SNO_PARK_INFO_URL = "https://www.oregon.gov/odot/DMV/pages/vehicle/sno_park_permits.aspx"

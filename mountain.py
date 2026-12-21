@@ -202,7 +202,8 @@ def svg(data):
     if today:
         levels += _level_line(today["lowest_ft"], f"Snow level today · {today['lowest_ft']:,.0f} ft",
                               False, top, bottom, "#1f618d")
-    if tomorrow and (not today or abs(tomorrow["lowest_ft"] - today["lowest_ft"]) >= 300):
+    if tomorrow and (not today or (abs(tomorrow["lowest_ft"] - today["lowest_ft"]) >= 700
+                                   and max(tomorrow["lowest_ft"], today["lowest_ft"]) > config.TOWN_ELEVATION_FT)):
         levels += _level_line(tomorrow["lowest_ft"], f"Tomorrow · {tomorrow['lowest_ft']:,.0f} ft",
                               True, top, bottom, "#7d3c98")
 
@@ -215,12 +216,12 @@ def svg(data):
  .lbl{{font:700 14px system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:#0006;stroke-width:3px}}
  .sm{{font-size:12px}}
  .site{{fill:#1b2f45;stroke:#fff;stroke-width:4px}}
- .parklbl{{font-size:11px}}
+ .parklbl{{display:none}}
  .pnum{{font:800 11px system-ui,sans-serif;fill:#fff}}
  .pill{{font:700 14px system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke-width:14px;
         stroke-linejoin:round}}
  @media (max-width:600px){{
-  .el{{font-size:22px}} .lbl{{font-size:26px}} .sm{{font-size:22px}} .pill{{font-size:25px;stroke-width:20px}}
+  .el{{font-size:22px}} .lbl{{font-size:26px}} .sm{{font-size:17px}} .pill{{font-size:25px;stroke-width:20px}}
   .parklbl{{display:none}}
   .pdot{{r:15px}} .pnum{{font-size:18px}}
  }}
