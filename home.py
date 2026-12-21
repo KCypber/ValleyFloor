@@ -27,6 +27,19 @@ body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#eef2f5;
 .temp{font-size:72px;font-weight:800;line-height:1}
 .temp small{font-size:28px;font-weight:600;opacity:.75}
 .cond{font-size:1.25rem;font-weight:600;margin-top:6px}
+.vbox{position:relative;border-radius:14px;overflow:hidden;background:#000}
+.vbox video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.cues{position:absolute;left:4%;top:8%;width:36%;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.cue{display:flex;align-items:center;gap:12px;background:#0d1b2acc;color:#fff;border-radius:14px;
+     padding:10px 14px;backdrop-filter:blur(4px);opacity:0;transform:translateX(-14px);
+     transition:opacity .5s,transform .5s;max-height:0;padding-block:0;overflow:hidden}
+.cue.on{opacity:1;transform:none;max-height:90px;padding-block:10px}
+.cue span{font-size:30px} .cue small{display:block;font-size:.75rem;text-transform:uppercase;
+     letter-spacing:.06em;opacity:.8} .cue b{font-size:1.35rem}
+@media(max-width:700px){
+ .vbox video{aspect-ratio:9/16;object-position:72% 50%;max-height:78vh}
+ .cues{left:4%;right:4%;top:auto;bottom:70px;width:auto}
+ .cue b{font-size:1.15rem}}
 .hl{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
 .nowtemp{margin-left:auto;text-align:center;background:#ffffff26;border-radius:16px;padding:10px 16px;
          display:flex;flex-direction:column;align-items:center;min-width:96px}
@@ -158,8 +171,24 @@ def _latest_video(items, day):
             else:
                 label = (f"{d:%A}'s weekend Floorcast" if d.weekday() == 4
                          else f"{d:%A}'s Floorcast")
-            return i["video_url"], label
+            return i, label
     return None, None
+
+
+def _video_box(item):
+    """The video, with data cards that pop up as the presenter mentions each number.
+    Each card's time comes from where its phrase sits in the script."""
+    words = item.get("script", "").lower().split()
+    cards = ""
+    for c in item.get("cues") or []:
+        says = c["says"].lower().split()
+        at = next((i for i in range(len(words)) if words[i:i + len(says)] == says), None)
+        if at is None or not words:
+            continue
+        cards += (f'<div class="cue" data-at="{at / len(words):.4f}"><span>{esc(c.get("icon", ""))}</span>'
+                  f'<div><small>{esc(c.get("label", ""))}</small><b>{esc(c["value"])}</b></div></div>')
+    return (f'<div class="vbox"><video id="cast" controls playsinline preload="metadata" '
+            f'src="{esc(item["video_url"])}"></video><div class="cues">{cards}</div></div>')
 
 
 def _hero(data, day, video_file, script="", items=None):
@@ -169,9 +198,9 @@ def _hero(data, day, video_file, script="", items=None):
     short = p.get("short") or (p.get("detail") or "").split(".")[0]
     alerts = "".join(f'<div class="alertbar">⚠ {esc(a["event"])}</div>'
                      for a in data["forecast"]["alerts"])
-    vurl, vlabel = _latest_video(items or [], day)
-    video = (f'<div class="cast">{esc(vlabel)}</div>'
-             f'<video controls playsinline preload="metadata" src="{esc(vurl)}"></video>'
+    vitem, vlabel = _latest_video(items or [], day)
+    vurl = vitem["video_url"] if vitem else None
+    video = (f'<div class="cast">{esc(vlabel)}</div>' + _video_box(vitem)
              if vurl else
              (f'<div class="cast">Today\'s Floorcast</div><div class="castext">'
               f'{esc(script).replace(chr(10), "<br>")}</div>' if script else ""))
@@ -252,10 +281,8 @@ def _satellite():
  onerror="document.getElementById('nasa').style.display='none'">
 <p class="note">Sharper picture from NASA, taken once a day. On a clear day you can see the
 snow line on Adams. Cloudy days just show the tops of the clouds.</p></div>
-<p class="note">The loop above: NOAA's GOES-West satellite, zoomed in on Mount Adams and the Gorge, updated every
-20 minutes. The orange dot is Trout Lake; the line is the Columbia River. This is the infrared view
-(band 13), which shows clouds day and night: the colder and higher the cloud tops, the brighter
-and more colourful they look, so storms stand out. <a href="{loop}">Wider view →</a></p>
+<p class="note">Infrared satellite, updated every 20 minutes. Orange dot is Trout Lake.
+Bright, colourful clouds are storms. <a href="{loop}">Wider view →</a></p>
 <script>(function(){{var i=document.getElementById('sat');if(!i)return;var t=Date.now();
 i.src='sat-loop.webp?t='+t;i.onerror=function(){{
  if(!i.dataset.f){{i.dataset.f=1;i.src='{still}?t='+t;return;}}
@@ -483,6 +510,13 @@ def render(data, day, items, video_file, all_time_html="", snotel_table=""):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(config.SITE_NAME)} · {esc(config.TOWN)} weather</title><style>{CSS}</style></head>
 <body><div class="wrap collage">{body}</div><script>
+(function(){{var v=document.getElementById("cast");if(!v)return;
+ var cs=[].slice.call(document.querySelectorAll(".cue"));
+ function tick(){{if(!v.duration)return;var f=v.currentTime/v.duration,shown=[];
+  cs.forEach(function(c){{var a=+c.dataset.at;if(f>=a-0.01&&f<a+0.22)shown.push(c);}});
+  shown=shown.slice(-2);cs.forEach(function(c){{c.classList.toggle("on",shown.indexOf(c)>=0);}});}}
+ v.addEventListener("timeupdate",tick);v.addEventListener("seeked",tick);}})();
+</script><script>
 fetch("now.json?"+Date.now()).then(r=>r.json()).then(d=>{{
  const age=(Date.now()-new Date(d.time))/60000; if(!(age<120))return;
  document.getElementById("nowtemp").textContent=d.temp+"°";

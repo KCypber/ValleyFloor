@@ -29,18 +29,16 @@ Date: {today:%A, %B %-d, %Y}.
 
 Rules:
 - No more than {words} words (about {seconds} seconds). Shorter is fine; never pad. Written to be spoken aloud. No headings, no stage directions, no emoji.
-- Open with a greeting and the date, then today, tonight, and a quick look at the next day or two.
+- Open with a greeting and the date, then today, tonight, and tomorrow. Give tomorrow's
+  high, low, sky and any snow clearly (use "five_day"), then a quick nod to the days after.
 - If there are weather alerts, lead with them clearly and calmly, and tell people to follow
   the National Weather Service warnings. Never tell anyone a trip, climb, drive or burn is
   safe; describe the weather and leave the decision to them.
 - When the neighbourhood station readings differ from the regional forecast, trust them
   for what is happening right now, and say so in a natural way ("our station on the valley floor is reading...").
-- Always include a short "air and smoke" line from "air": is the air mixing well today, and
-  is an inversion coming in the next two days? People use this to decide whether to burn
-  or be outside. Most homes here heat with woodstoves, so frame it as burning smarter, not
-  "don't burn": when an inversion is likely, say so plainly and which day, and suggest
-  small hot fires with dry wood (in winter, don't mention yard or slash piles). If there's a best
-  window for lighting up, give it. If "live" says there's an inversion right now, mention it.
+- Include one short "air" line from "air": is the air mixing well today, and is an inversion
+  (trapped smoke) coming in the next two days? Say which day. Do NOT give burning advice:
+  no tips on fires, wood, or the best time to light up. That's on the website, not in the video.
 - Use "aqi" (US Air Quality Index): give today's number and category in one short line.
   If it's above 100 on any day, say which day and give its advice plainly.
 - Use "snow": when rain or snow is in the forecast, say where the snow level sits
@@ -54,7 +52,7 @@ Rules:
 - If "yesterday_check" has results, include one quick, good-humoured line on how
   yesterday's forecast did ("I said thirty-eight, we hit forty-one"). Own the misses.
 - If "weekend_edition" is true, this is the Friday weekend Floorcast: cover today, then
-  Saturday and Sunday in a bit more detail (snow at the Sno-Parks, the drive up, burning),
+  Saturday and Sunday in a bit more detail (snow at the Sno-Parks, the drive up),
   and call it the weekend Floorcast.
 - If "on_this_day" is present, close with one short "on this day" note: the record high or
   low for today's date and the year it happened. If "record_watch" has anything, mention it
@@ -75,3 +73,41 @@ def write_script(data):
         messages=[{"role": "user", "content": build_prompt(data)}],
     )
     return "".join(b.text for b in msg.content if b.type == "text").strip()
+
+
+def make_cues(script, data):
+    """On-screen data cards that pop up beside the presenter as he talks.
+
+    Returns a list like [{"says": "four to six inches", "icon": "❄️", "label": "Snow today",
+    "value": "4-6\""}]. "says" is a short phrase copied word for word from the script; the
+    page shows the card when the video reaches it. Never raises: returns [] on any problem.
+    """
+    try:
+        client = anthropic.Anthropic()
+        prompt = f"""Here is a weather video script and the data behind it.
+Pick 4 to 7 moments where a small on-screen card would help viewers: today's high/low,
+snow amounts, snow level, tonight's low, tomorrow's numbers, alerts, a record.
+For each, give:
+- "says": 2 to 6 words copied EXACTLY from the script, where the card should appear
+- "icon": one emoji
+- "label": 1 to 3 words (e.g. "Tonight's low", "Tomorrow")
+- "value": the number(s), short (e.g. "22°", "4–6\" snow", "34° / 22° · Snow")
+Use only numbers from the data. Keep cards in script order.
+Answer with only a JSON list, nothing else.
+
+SCRIPT:
+{script}
+
+DATA:
+{json.dumps({k: data.get(k) for k in ("forecast", "five_day", "snow", "aqi", "on_this_day")}, default=str)[:12000]}
+"""
+        msg = client.messages.create(model=config.CLAUDE_MODEL, max_tokens=1500,
+                                     messages=[{"role": "user", "content": prompt}])
+        text = "".join(b.text for b in msg.content if b.type == "text")
+        cues = json.loads(text[text.index("["):text.rindex("]") + 1])
+        low = script.lower()
+        return [c for c in cues if isinstance(c, dict) and c.get("says")
+                and c["says"].lower() in low and c.get("value")][:7]
+    except Exception as e:
+        print("On-screen cards skipped:", e)
+        return []
