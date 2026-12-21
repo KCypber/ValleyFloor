@@ -110,6 +110,9 @@ def add_forecast(day, script, video_file, data, recs=None, items=None, predicted
                                      snotel_table=_snotel_table(data.get("snow"))))
     _write("terms.html", terms.page())
     _write("about.html", about.page())
+    app = os.path.join(os.path.dirname(__file__), "assets", "app")
+    for f in os.listdir(app):                 # install-as-app files: manifest, icons, offline worker
+        shutil.copy(os.path.join(app, f), os.path.join(config.SITE_DIR, f))
     if config.MOUNTAIN_PHOTO and os.path.exists(os.path.join("assets", config.MOUNTAIN_PHOTO)):
         shutil.copy(os.path.join("assets", config.MOUNTAIN_PHOTO),
                     os.path.join(config.SITE_DIR, config.MOUNTAIN_PHOTO))

@@ -13,11 +13,20 @@ import config
 
 
 def main():
+    for attempt in range(3):
+        try:
+            return _fetch()
+        except requests.RequestException as e:
+            print(f"Try {attempt + 1}: {e}")
+    raise RuntimeError("Open-Meteo didn't answer")
+
+
+def _fetch():
     r = requests.get("https://api.open-meteo.com/v1/forecast", params={
         "latitude": config.LAT, "longitude": config.LON,
         "current": "temperature_2m,apparent_temperature,pressure_msl",
         "hourly": "pressure_msl", "past_hours": 3, "forecast_hours": 1,
-        "temperature_unit": "fahrenheit", "timezone": "UTC"}, timeout=30)
+        "temperature_unit": "fahrenheit", "timezone": "UTC"}, timeout=45)
     r.raise_for_status()
     cur = r.json()["current"]
     hp = [v for v in r.json()["hourly"]["pressure_msl"] if v is not None]

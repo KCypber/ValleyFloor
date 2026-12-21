@@ -186,12 +186,13 @@ def svg(data):
 
     # Sno-Parks: small markers at their elevations (drawn last so lines don't cover them)
     parks = ""
-    for name, elev, px in getattr(config, "SNO_PARKS", []):
+    for n, (name, elev, px) in enumerate(getattr(config, "SNO_PARKS", []), 1):
         py = y(elev, top, bottom)
         if not photo:
             px = _left_slope_x(elev) - 40 if px < 400 else px
-        parks += (f'<rect x="{px - 5}" y="{py - 5:.1f}" width="10" height="10" rx="2" fill="#16a085" '
-                  f'stroke="#fff" stroke-width="2" transform="rotate(45 {px} {py:.1f})"/>'
+        col = config.PARK_COLORS[(n - 1) % len(config.PARK_COLORS)]
+        parks += (f'<circle cx="{px}" cy="{py:.1f}" r="9" class="pdot" fill="{col}" stroke="#fff" stroke-width="2"/>'
+                  f'<text x="{px}" y="{py:.1f}" class="pnum" text-anchor="middle" dominant-baseline="central">{n}</text>'
                   f'<text x="{px}" y="{py - 11:.1f}" text-anchor="middle" class="lbl parklbl">'
                   f'{escape(name)} {elev:,}\'</text>')
 
@@ -213,11 +214,13 @@ def svg(data):
  .sm{{font-size:12px}}
  .site{{fill:#1b2f45;stroke:#fff;stroke-width:4px}}
  .parklbl{{font-size:11px}}
+ .pnum{{font:800 11px system-ui,sans-serif;fill:#fff}}
  .pill{{font:700 14px system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke-width:14px;
         stroke-linejoin:round}}
  @media (max-width:600px){{
   .el{{font-size:22px}} .lbl{{font-size:26px}} .sm{{font-size:22px}} .pill{{font-size:25px;stroke-width:20px}}
   .parklbl{{display:none}}
+  .pdot{{r:15px}} .pnum{{font-size:18px}}
  }}
 </style>
 {scene}

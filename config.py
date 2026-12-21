@@ -78,6 +78,7 @@ SNO_PARKS = [
     ("Snow King", 3225, 505),
     ("Smith Butte", 3850, 680),
 ]
+PARK_COLORS = ["#e67e22", "#8e44ad", "#16a085", "#c0392b", "#2471a3"]   # one per Sno-Park, in order
 SNO_PARK_INFO_URL = "https://parks.wa.gov/find-sno-parks"
 
 # Historical records come from NOAA's long-running station in Trout Lake.

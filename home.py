@@ -45,6 +45,14 @@ a.alertbar{display:flex;justify-content:space-between;align-items:center;gap:10p
 a.alertbar .more{font-weight:600;font-size:.85rem;opacity:.9;text-decoration:underline}
 .baro{font-size:.75rem;font-weight:600;margin-top:6px;opacity:.9;white-space:nowrap}
 .baro:empty{display:none}
+.pbadge{display:inline-block;width:1.35em;height:1.35em;border-radius:50%;color:#fff;
+ font-size:.8em;text-align:center;line-height:1.35em;margin-right:6px;vertical-align:.1em}
+#getapp{position:fixed;left:10px;right:10px;bottom:10px;z-index:50;display:flex;align-items:center;gap:10px;
+ background:#1b2f45;color:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 6px 24px #0005}
+#getapp[hidden]{display:none} #getapp img{width:42px;height:42px;border-radius:10px}
+#getapp div{flex:1} #getapp small{display:block;opacity:.85;font-size:.8rem}
+#getapp button{border:0;border-radius:10px;font-weight:700;cursor:pointer}
+#getapp-go{background:#f5b041;color:#1b2f45;padding:8px 14px} #getapp-x{background:none;color:#fff;font-size:1rem}
 .hl{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
 .nowtemp{margin-left:auto;text-align:center;background:#ffffff26;border-radius:16px;padding:10px 16px;
          display:flex;flex-direction:column;align-items:center;min-width:96px}
@@ -263,7 +271,8 @@ def _sno_parks(sn):
         return ""
     lo, hi = today["lowest_ft"], today["highest_ft"]
     cells = ""
-    for name, elev, _ in parks:
+    for n, (name, elev, _) in enumerate(parks, 1):
+        col = config.PARK_COLORS[(n - 1) % len(config.PARK_COLORS)]
         if elev >= hi:
             what = "❄️ Snow"
         elif elev < lo - 300:
@@ -272,7 +281,8 @@ def _sno_parks(sn):
             what = "🌨️ Mix"
         depth = (sn.get("park_depth_in") or {}).get(name)
         depth_html = f'<small>~{depth}" on the ground</small>' if depth is not None else ""
-        cells += (f'<div class="park"><b>{esc(name)}</b><small>{elev:,} ft</small>'
+        cells += (f'<div class="park" style="border-left:6px solid {col}"><b><span class="pbadge" '
+                  f'style="background:{col}">{n}</span>{esc(name)}</b><small>{elev:,} ft</small>'
                   f'{depth_html}<span>{what}</span></div>')
     est = (' Snow on the ground is estimated from the depth in town and the mountain snow '
            'sites, by elevation, so treat it as a rough guide.' if sn.get("park_depth_in") else "")
@@ -522,8 +532,27 @@ def render(data, day, items, video_file, all_time_html="", snotel_table=""):
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2c4a6b">
+<link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Valley Floor">
 <title>{esc(config.SITE_NAME)} · {esc(config.TOWN)} weather</title><style>{CSS}</style></head>
-<body><div class="wrap collage">{body}</div><script>
+<body><div class="wrap collage">{body}</div><div id="getapp" hidden><img src="icon-192.png" alt=""><div><b>Get the Valley Floor app</b>
+<small id="getapp-how">Add it to your home screen. It's free.</small></div>
+<button id="getapp-go">Add</button><button id="getapp-x" aria-label="Close">✕</button></div>
+<script>
+(function(){{
+ if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+ var b=document.getElementById("getapp"), go=document.getElementById("getapp-go"), ev=null;
+ var installed=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+ var seen=false; try{{seen=localStorage.getItem("getapp-x")}}catch(e){{}}
+ if(installed||seen||!/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent))return;
+ var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+ function show(){{b.hidden=false;}}
+ if(ios){{document.getElementById("getapp-how").textContent="Tap the Share button, then \u201cAdd to Home Screen\u201d.";go.hidden=true;setTimeout(show,4000);}}
+ window.addEventListener("beforeinstallprompt",function(e){{e.preventDefault();ev=e;setTimeout(show,4000);}});
+ go.onclick=function(){{if(ev){{ev.prompt();ev.userChoice.then(function(){{b.hidden=true;}});}}}};
+ document.getElementById("getapp-x").onclick=function(){{b.hidden=true;try{{localStorage.setItem("getapp-x","1")}}catch(e){{}}}};
+}})();
+</script><script>
 (function(){{var v=document.getElementById("cast");if(!v)return;
  var cs=[].slice.call(document.querySelectorAll(".cue"));
  function tick(){{if(!v.duration)return;var f=v.currentTime/v.duration,shown=[];
