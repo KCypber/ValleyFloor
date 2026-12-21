@@ -65,3 +65,14 @@ presenter ("Skye") delivering a daily "Floorcast". Domain to use: troutlakeweath
   missed by 2.2, our gentle blend 2.3, the other models 3.5. The weather service's own forecast
   can't be tested on past days, so docs/model_log.json ("low_duel") now scores ours against it
   every night. Revisit after about 30 nights: keep ours only if it wins. Consider the NBM alone.
+
+## Parkdale Weather (separate site, separate repo)
+Free for now, possibly with a voluntary "support" button. No "free" or "no ads" wording.
+Data found Dec 21, 2026:
+- Town station: AgriMet PARO (1,480 ft, about 2 miles from town), every 15 minutes: temperature,
+  humidity, wind, gusts, rain. CSV: usbr.gov/pn-bin/instant.pl and daily.pl (MX, MN, PP).
+  Backups: DEFO (Dee Flat), MMRO3 (Middle Mountain).
+- Snow: SNOTEL 712 Red Hill 4,410 ft; 504 Greenpoint 3,320 ft; 651 Mt Hood Test Site 5,380 ft.
+- Air: PurpleAir at Parkdale Elementary, 0.6 km from town.
+- Records: NOAA co-op stations 356464 (1912-69), 356468 (1969-81), 356466 (1981-2013).
+- No live measured snow in town yet: a neighbor or CoCoRaHS volunteer would fill that.
