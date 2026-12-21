@@ -11,13 +11,22 @@ import config
 NWS_LINK = (f"https://forecast.weather.gov/MapClick.php?lat={config.LAT}&lon={config.LON}")
 
 
+def counter():
+    """GoatCounter: counts visits without cookies or personal data. Added to every page."""
+    code = getattr(config, "GOATCOUNTER_CODE", "")
+    if not code:
+        return ""
+    return (f'<script data-goatcounter="https://{code}.goatcounter.com/count" '
+            'async src="//gc.zgo.at/count.js"></script>')
+
+
 def notice():
     """The short notice that sits at the bottom of every page, always visible."""
     return f"""<div class="safety">
 <b>⚠️ Estimates only, not an official forecast.</b> Weather can change fast, especially on
 Mount Adams. Before heading out or making safety decisions, check the
 <a href="{NWS_LINK}">National Weather Service</a> and its warnings.
-In an emergency, call 911. <a href="terms.html">Terms of use</a></div>"""
+In an emergency, call 911. <a href="terms.html">Terms of use</a></div>""" + counter()
 
 
 NOTICE_CSS = """
