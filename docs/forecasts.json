@@ -1,7 +1,7 @@
 [
   {
     "date": "2026-12-21",
-    "script": "Here's your Floorcast for Monday, December twenty-first. Good morning, valley!\n\nFirst, a Winter Storm Warning from the National Weather Service in Pendleton, covering the slopes of the Eastern Washington Cascades until ten this morning. Expect heavy snow and low visibility. Please follow the National Weather Service warnings and think hard about any travel, including the road to Glenwood.\n\nIt's twenty-four degrees right now. Today stays snowy, with a high near thirty-two, sliding to twenty-nine this afternoon. We could see two to four inches in town. The snow level sits below the valley, so it's all snow here. Tonight, a little snow early, then clearing, with a low around twenty-two.\n\nTomorrow looks mostly sunny, with a high of thirty-four, a low of twenty-three and no snow. The models agree, so confidence is high. Mount Adams should show off.\n\nSnow returns late Wednesday. Thursday, Christmas Eve, brings three to five more inches, then a rain and snow mix on Christmas Day.\n\nAir: mixing is so-so today. Tomorrow and Wednesday, an inversion is likely, which means trapped smoke. Air quality right now is five, Good.\n\nUp the mountain, Potato Hill has fifty-one inches, eighteen of it new in the last day, at ninety-three percent of normal. Surprise Lakes has seven inches, seventy-two percent of normal.\n\nOn this day, the record high was fifty-four in 1933, and the record low was minus five in 1990.\n\nThat's the weather from the valley floor. Have a good one, neighbours.",
+    "script": "Here's your Floorcast for Monday, December twenty-first. Hello, Trout Lake!\n\nSnow today, with the snow level well below town and about an inch and a half on the valley floor. It's thirty degrees here right now, with a high near thirty-two. Tonight clears out, low around twenty-two.\n\nTomorrow is sunny, high thirty-four, low twenty-four, no snow. The models agree, so confidence is high. Snow returns Wednesday, with the big dose Wednesday night into Thursday. Keep an eye on the road to Glenwood.\n\nAir quality is one, Good. Air is mixing well today, but an inversion arrives tomorrow and lingers Wednesday.\n\nOn the mountain, Surprise Lakes has fifty-nine inches, twenty of it new, at seventy-two percent of normal. Potato Hill has fifty-one inches, at ninety-three percent.\n\nOn this day, the record low was minus five, in 1990.\n\nThat's the weather from the valley floor. Have a good one, neighbours.",
     "headline": "This Afternoon: 32\u00b0F",
     "alerts": [],
     "predicted": {
@@ -13,28 +13,22 @@
     "audio": "floorcast.mp3",
     "cues": [
       {
-        "says": "Winter Storm Warning",
-        "icon": "\u26a0\ufe0f",
-        "label": "Warning",
-        "value": "Until 10 AM"
-      },
-      {
-        "says": "twenty-four degrees right now",
-        "icon": "\ud83c\udf21\ufe0f",
-        "label": "Right now",
-        "value": "24\u00b0"
-      },
-      {
-        "says": "high near thirty-two",
-        "icon": "\u2744\ufe0f",
-        "label": "Today's high",
-        "value": "32\u00b0 \u00b7 Snow"
-      },
-      {
-        "says": "two to four inches in town",
+        "says": "snow level well below town",
         "icon": "\ud83c\udf28\ufe0f",
-        "label": "Town snow",
-        "value": "2\u20134\" snow"
+        "label": "Snow level",
+        "value": "400\u20131,000 ft"
+      },
+      {
+        "says": "about an inch and a half",
+        "icon": "\u2744\ufe0f",
+        "label": "Valley snow",
+        "value": "1.6\" today"
+      },
+      {
+        "says": "a high near thirty-two",
+        "icon": "\ud83c\udf21\ufe0f",
+        "label": "Today's high",
+        "value": "32\u00b0"
       },
       {
         "says": "low around twenty-two",
@@ -43,16 +37,22 @@
         "value": "22\u00b0"
       },
       {
-        "says": "Tomorrow looks mostly sunny",
+        "says": "Tomorrow is sunny",
         "icon": "\u2600\ufe0f",
         "label": "Tomorrow",
-        "value": "34\u00b0 / 23\u00b0 \u00b7 Sunny"
+        "value": "34\u00b0 / 24\u00b0 \u00b7 Sunny"
       },
       {
-        "says": "record high was fifty-four",
-        "icon": "\ud83c\udfc6",
-        "label": "Record high",
-        "value": "54\u00b0 (1933)"
+        "says": "the big dose Wednesday night",
+        "icon": "\ud83c\udf28\ufe0f",
+        "label": "Wed night",
+        "value": "5\u20139\" snow"
+      },
+      {
+        "says": "the record low was minus five",
+        "icon": "\ud83e\udd76",
+        "label": "Record low",
+        "value": "\u22125\u00b0 \u00b7 1990"
       }
     ]
   },
@@ -126,6 +126,14 @@
       "high": null,
       "low": 27,
       "snow_in": null
-    }
+    },
+    "actual": {
+      "high": 36,
+      "low": 30,
+      "precip_in": null,
+      "snow_in": null,
+      "source": "the Trout Lake weather station (CW4887)"
+    },
+    "score": []
   }
 ]
