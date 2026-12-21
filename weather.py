@@ -117,8 +117,31 @@ def five_day(periods, grid, today, days=5):
     return out
 
 
+def drop_overnight(periods, today):
+    """Before about 6am the first period is "Overnight", the tail end of last night. Skip it,
+    or the page would show last night's low all day instead of today's high."""
+    from datetime import datetime
+    if len(periods) > 1 and periods[0].get("start") and not periods[0]["is_daytime"]:
+        first, nxt = (datetime.fromisoformat(p["start"]) for p in periods[:2])
+        if first.hour < 12 and periods[1]["is_daytime"] and nxt.date() == today:
+            return periods[1:]
+    return periods
+
+
 def gather(today):
     forecast = nws_forecast()
+    forecast["periods"] = drop_overnight(forecast["periods"], today)
+    try:
+        import station
+        got = station.latest()
+        if got:
+            forecast["temp_now"] = got[0]
+            forecast["temp_now_source"] = f"measured in Trout Lake at {got[1]:%-I:%M %p}"
+            print(f"Trout Lake station: {got[0]}°F at {got[1]:%-I:%M %p}")
+        else:
+            print("Trout Lake station: no recent reading.")
+    except Exception as e:
+        print(f"Trout Lake station unavailable ({e}).")
     stations = local_stations()
     grid = forecast.pop("_grid")
     # Town temperature: neighbours' stations if we have them, else the forecast.

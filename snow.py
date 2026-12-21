@@ -60,6 +60,33 @@ def _series(station_json, element):
     return []
 
 
+def _day(v):
+    return date.fromisoformat(v["date"][:10])
+
+
+def bad_pair(d, swe):
+    """Does this depth fit the snow's water content that day (a separate sensor)? Settled or
+    fresh, real snow is roughly 3% to 60% water; outside that, the depth reading is wrong."""
+    w = next((x["value"] for x in swe if _day(x) == _day(d)), None)
+    if w is None or w < 1:
+        return False
+    return d["value"] <= 0 or not 0.03 <= w / d["value"] <= 0.60
+
+
+def depth_problem(depth, swe, today):
+    """Why the newest depth can't be trusted, or None if it looks right."""
+    if not depth:
+        return None
+    if (today - _day(depth[-1])).days > 2:
+        return "no recent depth reading"
+    if bad_pair(depth[-1], swe):
+        return "depth reading looks wrong"
+    if (len(depth) >= 4 and len({d["value"] for d in depth[-4:]}) == 1 and len(swe) >= 4
+            and swe[-1]["value"] - swe[-4]["value"] >= 0.5):
+        return "depth sensor not updating"
+    return None
+
+
 def snotel(today):
     triplets = ",".join(config.SNOTEL_STATIONS)
     meta = {s["stationTriplet"]: s for s in _get("stations", stationTriplets=triplets)}
@@ -91,14 +118,15 @@ def snotel(today):
                 "temp_time": temp[-1]["date"] if temp else None}
         if swe and swe[-1].get("median"):
             site["pct_of_normal"] = round(100 * swe[-1]["value"] / swe[-1]["median"])
-        # A stuck depth sensor: the same depth for 4+ days while the snow's water content
-        # (a separate sensor) keeps rising. Don't show or use a depth we can't trust.
-        if (len(depth) >= 4 and len({d["value"] for d in depth[-4:]}) == 1 and len(swe) >= 4
-                and swe[-1]["value"] - swe[-4]["value"] >= 0.5):
-            print(f"{site['name']}: depth sensor stuck at {depth[-1]['value']}\" "
-                  f"while water content rose {swe[-1]['value'] - swe[-4]['value']:.1f}\"")
+        note = depth_problem(depth, swe, today)
+        if note:
+            print(f"{site['name']}: {note}; last depths {[d['value'] for d in depth[-4:]]}, "
+                  f"water {[w['value'] for w in swe[-4:]]}")
             site.update(snow_depth_in=None, new_snow_24h_in=None, depth_change_7d_in=None,
-                        depth_note="depth sensor not updating")
+                        depth_note=note)
+        elif len(depth) >= 2 and (_day(depth[-1]) - _day(depth[-2]) != timedelta(days=1)
+                                  or bad_pair(depth[-2], swe)):
+            site["new_snow_24h_in"] = None       # nothing trustworthy to compare against
         sites.append(site)
     return sorted(sites, key=lambda s: s["elevation_ft"] or 0)
 
@@ -137,7 +165,7 @@ def town_snow_depth(today):
     once a day, so it can lag a day or two)."""
     r = requests.get("https://www.ncei.noaa.gov/access/services/data/v1", params={
         "dataset": "daily-summaries", "stations": config.RECORDS_STATION_ID,
-        "dataTypes": "SNWD", "startDate": (today - timedelta(days=7)).isoformat(),
+        "dataTypes": "SNWD", "startDate": (today - timedelta(days=1)).isoformat(),   # older is no use after a storm
         "endDate": today.isoformat(), "units": "standard", "format": "json"},
         headers={"User-Agent": config.USER_AGENT}, timeout=60)
     r.raise_for_status()

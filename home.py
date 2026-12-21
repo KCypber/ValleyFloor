@@ -534,7 +534,7 @@ def _score(check):
         v = {"Nailed it": "✅", "Close": "👍"}.get(r["verdict"], "🙈")
         cells += (f'<div class="sc"><div class="v">{v}</div><b>{esc(r["what"])}</b>'
                   f'<small>Said {r["forecast"]:.0f}{unit} · got {r["actual"]:.0f}{unit}</small></div>')
-    return f'<div class="card"><h2>How\'d we do yesterday?</h2><div class="score">{cells}</div></div>'
+    return f'<div class="card"><h2>How\'d we do?</h2><div class="score">{cells}</div></div>'
 
 
 def _records_bar(data):
@@ -544,7 +544,7 @@ def _records_bar(data):
     lo, hi = otd["record_low"], otd["record_high"]
     span = (hi["value"] - lo["value"]) or 1
     pos = lambda v: max(0, min(100, (v - lo["value"]) / span * 100))
-    today_hi = next((p["temp"] for p in data["forecast"]["periods"] if p.get("is_daytime")), None)
+    today_hi = ((data.get("five_day") or [{}])[0]).get("high")
     marks = ""
     if today_hi is not None:
         marks += (f'<div class="mk today" style="left:{pos(today_hi):.0f}%">today {today_hi}°<i></i></div>')
@@ -679,8 +679,10 @@ def render(data, day, items, video_file, all_time_html="", snotel_table=""):
 </script><script>
 function showNow(d){{
  const age=(Date.now()-new Date(d.time))/60000; if(!(age<120))return;
+ if(!window.measured||d.measured){{
  document.getElementById("nowtemp").textContent=d.temp+"°";
- document.getElementById("nowtime").textContent="· "+new Date(d.time).toLocaleTimeString([],{{hour:"numeric",minute:"2-digit"}});
+ document.getElementById("nowtime").textContent="· "+new Date(d.temp_time||d.time).toLocaleTimeString([],{{hour:"numeric",minute:"2-digit"}});}}
+ if(d.measured)return;
  var x="";
  if(d.wind!=null){{x+='<span>💨 '+(d.wind<3?"Calm":d.wind_from+" "+d.wind+" mph")+
    (d.gust>=d.wind+8?'<i>gusts '+d.gust+'</i>':"")+'</span>';}}
@@ -688,6 +690,15 @@ function showNow(d){{
    x+='<span>⏲️ '+d.pressure_in.toFixed(2)+' in <i>'+a+' '+d.trend+'</i></span>';}}
  document.getElementById("nowx").innerHTML=x;
 }}
+// The real thermometer in Trout Lake (CW4887): newest good reading from the last 75 minutes.
+fetch("https://api.weather.gov/stations/C4887/observations?limit=8").then(r=>r.json()).then(function(j){{
+ var ok=(j.features||[]).map(f=>f.properties).filter(function(p){{var t=p.temperature;
+  return t&&t.value!=null&&"VSCG".indexOf(t.qualityControl)>=0&&Date.now()-new Date(p.timestamp)<75*60000;}});
+ if(!ok.length)return;
+ ok.sort((a,b)=>new Date(b.timestamp)-new Date(a.timestamp));
+ window.measured=true;
+ showNow({{temp:Math.round(ok[0].temperature.value*9/5+32),time:ok[0].timestamp,measured:true}});
+}}).catch(()=>{{}});
 function fromSaved(){{fetch("now.json?"+Date.now()).then(r=>r.json()).then(showNow).catch(()=>{{}});}}
 // Fresh reading straight from Open-Meteo when the page opens; the saved copy is the backup.
 (function(){{

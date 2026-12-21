@@ -20,17 +20,20 @@ import requests
 
 import config
 
-NCEI = "https://www.ncei.noaa.gov/access/services/data/v1"
+ACIS = "https://data.rcc-acis.org/StnData"
 
 
 def prediction(data, today):
-    """What we're forecasting today, to be checked tomorrow."""
-    periods = data["forecast"]["periods"]
-    hi = next((p["temp"] for p in periods if p.get("is_daytime")), None)
-    lo = next((p["temp"] for p in periods if p.get("is_daytime") is False), None)
+    """What we're forecasting for today's high, tonight's low and today's snow. Anything that
+    has already gone by (a build run in the evening) is left empty, never borrowed from tomorrow."""
+    def temp(daytime):
+        return next((p["temp"] for p in data["forecast"]["periods"]
+                     if p.get("is_daytime") is daytime and (p.get("start") or "")[:10] == today.isoformat()
+                     and (daytime or int(p["start"][11:13]) >= 12)), None)
+    hi = temp(True)
     snow_fc = (data.get("snow") or {}).get("forecast") or []
     snow_today = next((f["town_snow_in"] for f in snow_fc if f["day"] == "Today"), None)
-    return {"high": hi, "low": lo, "snow_in": snow_today}
+    return {"high": hi, "low": temp(False), "snow_in": snow_today if hi is not None else None}
 
 
 # ---------- what actually happened ----------
@@ -59,30 +62,64 @@ def _wu_actual(day):
             "snow_in": None, "source": "neighbourhood stations"}
 
 
-def _noaa_actual(day):
-    """NOAA's co-op station reports once a day, and can lag by a day or so."""
+def _station_actual(day):
+    """High and low from the thermometer in town (station CW4887)."""
     try:
-        rows = requests.get(NCEI, params={
-            "dataset": "daily-summaries", "stations": config.RECORDS_STATION_ID,
-            "dataTypes": "TMAX,TMIN,PRCP,SNOW", "startDate": day.isoformat(),
-            "endDate": day.isoformat(), "units": "standard", "format": "json"},
-            headers={"User-Agent": config.USER_AGENT}, timeout=60).json()
+        import station
+        got = station.day_actual(day)
+    except Exception as e:
+        print(f"Trout Lake station has no {day}: {e}")
+        return None
+    return {**got, "precip_in": None, "snow_in": None,
+            "source": "the Trout Lake weather station (CW4887)"} if got else None
+
+
+def _noaa_actual(day):
+    """The Mount Adams Ranger Station's daily report, which runs a few days behind.
+    It's read once a day; when that's in the morning, the high, rain and snow it reports
+    fell mostly on the day before, so they are matched to that day."""
+    try:
+        r = requests.post(ACIS, json={
+            "sid": config.RECORDS_STATION_ID, "sdate": day.isoformat(),
+            "edate": (day + timedelta(days=1)).isoformat(),
+            "elems": [{"name": n, "add": "t"} for n in ("maxt", "mint", "pcpn", "snow")]}, timeout=60)
+        r.raise_for_status()
+        rows = {d[0]: d[1:] for d in r.json()["data"]}
     except Exception as e:
         print(f"NOAA actuals unavailable: {e}")
         return None
-    if not rows:
-        return None
-    r = rows[0]
-    num = lambda k: float(r[k]) if r.get(k) not in (None, "") else None
-    return {"high": num("TMAX"), "low": num("TMIN"), "precip_in": num("PRCP"),
-            "snow_in": num("SNOW"), "source": "Mount Adams Ranger Station (NOAA)"}
+    same, nxt = rows.get(day.isoformat()), rows.get((day + timedelta(days=1)).isoformat())
+
+    def num(row, i):
+        try:
+            return 0.0 if row[i][0] == "T" else float(row[i][0])
+        except (TypeError, ValueError, IndexError):
+            return None
+
+    def morning(row, i):
+        try:
+            return 0 <= int(row[i][1]) <= 12
+        except (TypeError, ValueError, IndexError):
+            return False
+
+    def pick(i):
+        return num(nxt, i) if morning(nxt, i) or morning(same, i) else num(same, i)
+    out = {"high": pick(0), "low": num(same, 1), "precip_in": pick(2), "snow_in": pick(3),
+           "source": "Mount Adams Ranger Station (NOAA)"}
+    return out if any(out[k] is not None for k in ("high", "low", "snow_in")) else None
 
 
 def actual(day):
-    wu, noaa = _wu_actual(day), _noaa_actual(day)
-    if wu and noaa and noaa.get("snow_in") is not None:
-        wu["snow_in"] = noaa["snow_in"]          # stations don't measure snowfall
-    return wu or noaa
+    """Best measurement for each number: neighbours' stations, then the town station, then NOAA."""
+    sources = [x for x in (_wu_actual(day), _station_actual(day), _noaa_actual(day)) if x]
+    if not sources:
+        return None
+    out = dict(sources[0])
+    for x in sources[1:]:
+        for k in ("high", "low", "precip_in", "snow_in"):
+            if out.get(k) is None:
+                out[k] = x.get(k)
+    return out
 
 
 # ---------- compare ----------
@@ -97,43 +134,54 @@ def _verdict(miss, close=3, ok=6):
     return f"Missed by {abs(miss):.0f}°"
 
 
-def check(items, today, fetch=actual):
-    """items: saved forecasts, newest first. Fills in the result for yesterday and
-    returns the scorecard for the page and the script (or None)."""
-    by_date = {i["date"]: i for i in items}
-    yday, two_ago = today - timedelta(days=1), today - timedelta(days=2)
-    y_item, t_item = by_date.get(yday.isoformat()), by_date.get(two_ago.isoformat())
-    if not y_item or not y_item.get("predicted"):
-        return None
-
-    measured = fetch(yday)
-    if not measured:
-        return {"date": yday.isoformat(), "status": "waiting",
-                "note": "Measurements for yesterday aren't in yet."}
-
+def _rows(item, before, measured, day):
     rows = []
-    hi_fc = y_item["predicted"].get("high")
-    if hi_fc is not None and measured.get("high") is not None:
-        miss = measured["high"] - hi_fc
-        rows.append({"what": f"{yday:%A}'s high", "forecast": hi_fc,
-                     "actual": measured["high"], "miss": miss, "verdict": _verdict(miss)})
-    lo_fc = (t_item or {}).get("predicted", {}).get("low")
-    if lo_fc is not None and measured.get("low") is not None:
-        miss = measured["low"] - lo_fc
-        rows.append({"what": f"{yday:%A} morning's low", "forecast": lo_fc,
-                     "actual": measured["low"], "miss": miss, "verdict": _verdict(miss)})
-    sn_fc, sn_act = y_item["predicted"].get("snow_in"), measured.get("snow_in")
-    if sn_act is not None and sn_fc is not None and (sn_fc or sn_act):
-        miss = sn_act - sn_fc
-        rows.append({"what": f"{yday:%A}'s snow in town", "forecast": sn_fc,
-                     "actual": sn_act, "miss": miss, "unit": "in",
+    said, said_before = item.get("predicted") or {}, (before or {}).get("predicted") or {}
+    for what, fc, key in ((f"{day:%A}'s high", said.get("high"), "high"),
+                          (f"{day:%A} morning's low", said_before.get("low"), "low")):
+        if fc is not None and measured.get(key) is not None:
+            miss = measured[key] - fc
+            rows.append({"what": what, "forecast": fc, "actual": measured[key], "miss": miss,
+                         "verdict": _verdict(miss)})
+    fc, got = said.get("snow_in"), measured.get("snow_in")
+    if got is not None and fc is not None and (fc or got):
+        miss = got - fc
+        rows.append({"what": f"{day:%A}'s snow in town", "forecast": fc, "actual": got,
+                     "miss": miss, "unit": "in",
                      "verdict": "Nailed it" if abs(miss) <= 1 else
                                 ("Close" if abs(miss) <= 2 else f"Missed by {abs(miss):.0f}\"")})
+    return rows
 
-    y_item["actual"] = measured
-    y_item["score"] = rows
-    return {"date": yday.isoformat(), "status": "done", "rows": rows,
-            "source": measured["source"], "running": running_average(items)}
+
+def check(items, today, fetch=actual):
+    """items: saved forecasts, newest first. Scores yesterday, and goes back over the last two
+    weeks for days whose measurements came in late. Returns the newest result (or None)."""
+    by_date = {i["date"]: i for i in items}
+    for back in range(1, 15):
+        day = today - timedelta(days=back)
+        item, before = by_date.get(day.isoformat()), by_date.get((day - timedelta(days=1)).isoformat())
+        if not item or not item.get("predicted"):
+            continue
+        have = item.get("actual") or {}
+        if all(have.get(k) is not None for k in ("high", "low", "snow_in")):
+            continue
+        measured = fetch(day)
+        if measured:
+            for k in ("high", "low", "precip_in", "snow_in"):      # keep what we already had
+                if measured.get(k) is None:
+                    measured[k] = have.get(k)
+            item["actual"] = measured
+            item["score"] = _rows(item, before, measured, day)
+            print(f"Measured {day}: high {measured['high']}, low {measured['low']}, "
+                  f"snow {measured['snow_in']}")
+    for back in range(1, 4):
+        day = today - timedelta(days=back)
+        item = by_date.get(day.isoformat()) or {}
+        if item.get("score"):
+            return {"date": day.isoformat(), "status": "done", "rows": item["score"],
+                    "source": item["actual"]["source"], "running": running_average(items)}
+    return {"date": (today - timedelta(days=1)).isoformat(), "status": "waiting",
+            "note": "Measurements for yesterday aren't in yet."}
 
 
 def running_average(items):

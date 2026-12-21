@@ -39,6 +39,13 @@ def _fetch():
            "pressure_in": round(cur["pressure_msl"] * 0.02953, 2), "trend": trend,
            "feels": round(cur["apparent_temperature"]),
            "time": datetime.now(timezone.utc).isoformat(timespec="minutes")}
+    try:                       # the real thermometer in town beats the model's estimate
+        import station
+        got = station.latest()
+        if got:
+            out["temp"], out["temp_time"] = got[0], got[1].isoformat(timespec="minutes")
+    except Exception as e:
+        print("Trout Lake station skipped:", e)
     os.makedirs(config.SITE_DIR, exist_ok=True)
     with open(os.path.join(config.SITE_DIR, "now.json"), "w") as f:
         json.dump(out, f)

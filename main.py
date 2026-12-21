@@ -42,7 +42,10 @@ def main():
 
     items = webpage.load_items()
     data["yesterday_check"] = scorecard.check(items, today)
-    predicted = scorecard.prediction(data, today)
+    # Score the first forecast of the day, not a later rebuild that has already seen the weather.
+    predicted = next((i["predicted"] for i in items
+                      if i["date"] == today.isoformat() and i.get("predicted")),
+                     None) or scorecard.prediction(data, today)
     try:
         data["models"] = models.run(data, today, items)
     except Exception as e:

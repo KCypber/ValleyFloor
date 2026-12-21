@@ -28,7 +28,7 @@ LOG = os.path.join(config.SITE_DIR, "model_log.json")
 # Display name -> Open-Meteo model ids to try, first one that works wins.
 MODELS = {
     "European (ECMWF)": ["ecmwf_ifs", "ecmwf_ifs025"],
-    "American (GFS)": ["gfs_seamless"],
+    "American (GFS)": ["gfs_global"],     # not gfs_seamless: near term that IS the HRRR
     "Canadian (GEM)": ["gem_seamless"],
     "High-res (HRRR)": ["ncep_hrrr_conus", "gfs_hrrr"],
 }
@@ -225,9 +225,13 @@ def run(data, today, items):
     """Called from main.py: gather, log, score yesterday, return the summary."""
     forecasts = gather(data, today)
     log = load_log()
-    log["runs"][today.isoformat()] = forecasts
-    yday = (today - timedelta(days=1)).isoformat()
-    measured = next((i.get("actual") for i in items if i["date"] == yday), None)
-    score_day(log, today - timedelta(days=1), measured)
+    # The first run of the day is the one that gets scored; later rebuilds only add models
+    # that were missing, so nobody gets credit for a forecast made after the fact.
+    first = log["runs"].setdefault(today.isoformat(), {})
+    for name, days in forecasts.items():
+        first.setdefault(name, days)
+    for i in items:                       # includes days whose measurements arrived late
+        if i.get("actual") and i["date"] < today.isoformat():
+            score_day(log, date.fromisoformat(i["date"]), i["actual"])
     save_log(log, today)
     return summary(forecasts, log)
