@@ -13,6 +13,7 @@ import config
 import home
 import terms
 import about
+import alerts_page
 
 INDEX = os.path.join(config.SITE_DIR, "forecasts.json")
 esc = html.escape
@@ -110,6 +111,7 @@ def add_forecast(day, script, video_file, data, recs=None, items=None, predicted
                                      snotel_table=_snotel_table(data.get("snow"))))
     _write("terms.html", terms.page())
     _write("about.html", about.page())
+    _write("alerts.html", alerts_page.page(data["forecast"].get("alerts") or []))
     app = os.path.join(os.path.dirname(__file__), "assets", "app")
     for f in os.listdir(app):                 # install-as-app files: manifest, icons, offline worker
         shutil.copy(os.path.join(app, f), os.path.join(config.SITE_DIR, f))

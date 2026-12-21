@@ -22,7 +22,15 @@ body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#eef2f5;
       border-radius:0 0 22px 22px;margin:0 -12px 14px}
 .brand{display:flex;justify-content:space-between;align-items:baseline;opacity:.9}
 .brand b{font-size:1.05rem;letter-spacing:.04em} .brand a{color:#aed6f1;text-decoration:none;font-weight:600}
-.now{display:flex;align-items:center;gap:16px;margin-top:10px}
+.now{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.panel{background:#ffffff1f;border:1px solid #ffffff26;border-radius:16px;padding:12px 14px;
+ display:flex;flex-direction:column;gap:6px;min-width:0}
+.plbl{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;opacity:.8}
+.plbl span{font-weight:500;text-transform:none;letter-spacing:0;margin-left:4px}
+.pbig{font-size:52px;font-weight:800;line-height:1}
+.pbig small{font-size:26px;font-weight:600;opacity:.7;margin-left:2px}
+.prow{display:flex;align-items:center;gap:8px;font-size:.95rem;font-weight:600}
+.picon{font-size:24px;line-height:1}
 .icon{font-size:72px;line-height:1}
 .temp{font-size:72px;font-weight:800;line-height:1}
 .temp small{font-size:28px;font-weight:600;opacity:.75}
@@ -43,8 +51,7 @@ body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#eef2f5;
 a.alertbar{display:flex;justify-content:space-between;align-items:center;gap:10px;
  flex-wrap:wrap;text-decoration:none;color:inherit}
 a.alertbar .more{font-weight:600;font-size:.85rem;opacity:.9;text-decoration:underline}
-.nowx{display:flex;flex-direction:column;gap:3px;margin-top:8px;padding-top:8px;
- border-top:1px solid #ffffff40;font-size:.8rem;font-weight:700;white-space:nowrap;text-align:left}
+.nowx{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;white-space:nowrap}
 .nowx:empty{display:none} .nowx i{font-style:normal;font-weight:500;opacity:.8;margin-left:5px}
 .pbadge{display:inline-block;width:1.35em;height:1.35em;border-radius:50%;color:#fff;
  font-size:.8em;text-align:center;line-height:1.35em;margin-right:6px;vertical-align:.1em}
@@ -60,7 +67,7 @@ a.alertbar .more{font-weight:600;font-size:.85rem;opacity:.9;text-decoration:und
 .nowtemp .big{font-size:48px;font-weight:800;line-height:1.05}
 .nowtemp .lbl{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
 .day{opacity:.8}
-.alertbar{background:#c0392b;border-radius:10px;padding:8px 12px;margin-top:12px;font-weight:700}
+.alertbar{background:#c0392b;border-radius:12px;padding:10px 14px;margin-top:10px;font-weight:700}
 video{width:100%;border-radius:14px;margin-top:14px;background:#000;display:block}
 .cast{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;opacity:.7;margin-top:14px}
 .card{background:#fff;border-radius:18px;padding:14px;margin:14px 0;box-shadow:0 2px 6px #0001}
@@ -121,7 +128,7 @@ th,td{padding:6px;border-bottom:1px solid #e5e8e8;text-align:left} th{background
 .why .big{font-size:34px} .why b{display:block;margin:4px 0} .why small{color:#5d6d7e}
 @media(max-width:520px){.why{grid-template-columns:1fr}.why div{display:grid;grid-template-columns:44px 1fr;
  text-align:left;align-items:center;column-gap:8px}.why .big{grid-row:span 2;font-size:30px}.why b{margin:0}}
-@media(max-width:520px){.nowtemp{min-width:78px;padding:8px 10px}.nowtemp .big{font-size:36px}
+@media(max-width:520px){.pbig{font-size:42px}.pbig small{font-size:22px}.nowx{font-size:.78rem}.prow{font-size:.85rem}
  .icon,.temp{font-size:54px}.tile .big{font-size:30px}}
 .castext{background:#ffffff14;border-radius:14px;padding:12px 14px;margin-top:8px;line-height:1.55;
          max-height:320px;overflow:auto}
@@ -152,8 +159,8 @@ th,td{padding:6px;border-bottom:1px solid #e5e8e8;text-align:left} th{background
  .collage>section{display:flex;flex-direction:column;min-width:0}
  .collage>section>.card,.collage>section>.hero,.collage>section>.safety{margin:0;flex:1}
  .collage .hero{border-radius:22px;padding:26px 28px}
- .collage .icon,.collage .temp{font-size:96px} .collage .temp small{font-size:36px}
- .collage .cond{font-size:1.5rem} .collage .nowtemp .big{font-size:64px}
+ .collage .pbig{font-size:68px} .collage .pbig small{font-size:32px}
+ .collage .panel{padding:16px 18px} .collage .nowx,.collage .prow{font-size:1rem}
  .collage .why{grid-template-columns:repeat(3,1fr)}
  .collage .w-hero .hero{display:flex;flex-direction:column}
  .collage .tiles{grid-template-columns:repeat(3,1fr)}
@@ -215,11 +222,10 @@ def _hero(data, day, video_file, script="", items=None):
         hi_lo_label = "Tonight's low"
         low = None
     short = p.get("short") or (p.get("detail") or "").split(".")[0]
-    nws = f"https://forecast.weather.gov/MapClick.php?lat={config.LAT}&lon={config.LON}"
-    alerts = "".join(f'<a class="alertbar" href="{nws}" target="_blank" rel="noopener" '
-                     f'title="{esc(a.get("headline") or "")}">⚠ {esc(a["event"])}'
-                     f'<span class="more">Details from the weather service →</span></a>'
-                     for a in data["forecast"]["alerts"])
+    alerts = ('<div id="alertbars">' + "".join(
+        f'<a class="alertbar" href="alerts.html">⚠ {esc(a["event"])}'
+        f'<span class="more">Read the full warning →</span></a>'
+        for a in data["forecast"]["alerts"]) + '</div>')
     vitem, vlabel = _latest_video(items or [], day)
     vurl = vitem["video_url"] if vitem else None
     video = (f'<div class="cast">{esc(vlabel)}</div>' + _video_box(vitem)
@@ -228,17 +234,23 @@ def _hero(data, day, video_file, script="", items=None):
               f'{esc(script).replace(chr(10), "<br>")}</div>' if script else ""))
     low_html = f" <small>/ {low}°</small>" if low is not None else ""
     now_t = data["forecast"].get("temp_now")
-    now_html = (f'<div class="nowtemp" id="nowbox"><span class="lbl">Right now</span>'
-                f'<span class="big" id="nowtemp">{now_t}°</span>'
-                f'<span class="lbl" id="nowtime">this morning</span>'
-                f'<span class="nowx" id="nowx"></span></div>'
-                if now_t is not None else "")
+    now_t = data["forecast"].get("temp_now")
+    now_t = "–" if now_t is None else now_t
     return f"""<div class="hero">
  <div class="brand"><b>{esc(config.SITE_NAME.upper())}</b><span><a href="about.html">About</a> · <a href="records.html">Records →</a></span></div>
  <div class="day">{day:%A, %B %-d} · {esc(config.TOWN)}</div>
- <div class="now"><div class="icon">{_icon(short + ' ' + p.get('detail', ''))}</div>
-  <div><div class="hl">{hi_lo_label}</div><div class="temp">{p["temp"]}°{low_html}</div>
-  <div class="cond">{esc(short)}</div></div>{now_html}</div>
+ <div class="now">
+  <div class="panel">
+   <div class="plbl">{hi_lo_label}</div>
+   <div class="pbig">{p["temp"]}°{low_html}</div>
+   <div class="prow"><span class="picon">{_icon(short + ' ' + p.get('detail', ''))}</span>{esc(short)}</div>
+  </div>
+  <div class="panel" id="nowbox">
+   <div class="plbl">Right now <span id="nowtime"></span></div>
+   <div class="pbig" id="nowtemp">{now_t}°</div>
+   <div class="nowx" id="nowx"></div>
+  </div>
+ </div>
  {alerts}{video}
 </div>"""
 
@@ -564,7 +576,7 @@ def render(data, day, items, video_file, all_time_html="", snotel_table=""):
 function showNow(d){{
  const age=(Date.now()-new Date(d.time))/60000; if(!(age<120))return;
  document.getElementById("nowtemp").textContent=d.temp+"°";
- document.getElementById("nowtime").textContent=new Date(d.time).toLocaleTimeString([],{{hour:"numeric",minute:"2-digit"}});
+ document.getElementById("nowtime").textContent="· "+new Date(d.time).toLocaleTimeString([],{{hour:"numeric",minute:"2-digit"}});
  var x="";
  if(d.wind!=null){{x+='<span>💨 '+(d.wind<3?"Calm":d.wind_from+" "+d.wind+" mph")+
    (d.gust>=d.wind+8?'<i>gusts '+d.gust+'</i>':"")+'</span>';}}
@@ -587,6 +599,12 @@ function fromSaved(){{fetch("now.json?"+Date.now()).then(r=>r.json()).then(showN
    time:new Date().toISOString()}});
  }}).catch(fromSaved);
 }})();
+// Warnings change through the day: check the weather service live and update the red bars.
+fetch("https://api.weather.gov/alerts/active?point=45.9993,-121.5281").then(r=>r.json()).then(function(j){{
+ var box=document.getElementById("alertbars"); if(!box)return;
+ box.innerHTML=(j.features||[]).map(function(f){{var e=f.properties.event.replace(/[<>&]/g,"");
+  return '<a class="alertbar" href="alerts.html">⚠ '+e+'<span class="more">Read the full warning →</span></a>';}}).join("");
+}}).catch(()=>{{}});
 // Keep it fresh if the page is left open.
 setInterval(function(){{location.reload();}},30*60*1000);
 </script></body></html>"""

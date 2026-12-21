@@ -45,7 +45,15 @@ def nws_forecast():
         "overnight_low_hourly": min(h["temperature"] for h in hourly),
         "_grid": grid,
         "alerts": [{"event": a["properties"]["event"],
-                    "headline": a["properties"]["headline"]} for a in alerts],
+                    "headline": a["properties"]["headline"],
+                    "description": a["properties"].get("description") or "",
+                    "instruction": a["properties"].get("instruction") or "",
+                    "severity": a["properties"].get("severity") or "",
+                    "onset": a["properties"].get("onset") or a["properties"].get("effective"),
+                    "ends": a["properties"].get("ends") or a["properties"].get("expires"),
+                    "areas": a["properties"].get("areaDesc") or "",
+                    "sender": a["properties"].get("senderName") or "National Weather Service"}
+                   for a in alerts],
     }
 
 
