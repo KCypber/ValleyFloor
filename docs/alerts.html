@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weather warnings · The Valley Floor</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2c4a6b">
+<style>
+ body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:1rem 1rem 3rem;
+      color:#1c2833;line-height:1.6;background:#eef2f5}
+ a{color:#2e86c1} h1{margin:.3rem 0 1rem}
+ .al{background:#fff;border-radius:18px;padding:1.1rem 1.3rem;box-shadow:0 2px 6px #0001;
+     border-top:8px solid #c0392b;margin-bottom:1rem}
+ .al h2{margin:.1rem 0;color:#a93226} .al h3{font-size:1rem;margin:1rem 0 .2rem}
+ .hd{font-weight:700} .src{font-size:.85rem;color:#5d6d7e} .none{background:#fff;border-radius:18px;padding:1rem 1.3rem}
+ .upd{font-size:.85rem;color:#5d6d7e}
+
+.safety{background:#fef5e7;border:1px solid #f5cba7;border-radius:14px;padding:12px 14px;
+        margin:14px 0;font-size:.85rem;line-height:1.45;color:#6e2c00}
+.safety a{color:#a04000;font-weight:700}
+
+</style></head><body>
+<p><a href="index.html">← Back to today's forecast</a></p>
+<h1>Weather warnings</h1>
+<p class="upd" id="upd">Saved with this morning's forecast.</p>
+<div id="list"><article class="al"><h2>⚠ Winter Storm Warning</h2><p class="hd">Winter Storm Warning issued December 20 at 7:50PM PST until December 21 at 10:00AM PST by NWS Pendleton OR</p><p>* WHAT...Heavy snow and low visibilities. Additional snow accumulations between 3 and 6 inches.</p><p>* WHERE...Upper and Lower Slopes of the Eastern Washington Cascades Crest.</p><p>* WHEN...Until 10 AM PST Monday.</p><p>* IMPACTS...Heavy snowfall and very low visibility will create extremely dangerous driving conditions.</p><p>* ADDITIONAL DETAILS...Low visibilities will make driving difficult, especially along highways and interstates. Leave extra space while driving.</p><h3>What to do</h3><p>Persons should consider delaying all travel. If travel is absolutely necessary, drive with extreme caution. Consider taking a winter storm kit along with you, including such items as tire chains, booster cables, flashlight, shovel, blankets and extra clothing. Also take water, a first aid kit, and anything else that would help you survive in case you become stranded.</p><p>Do not touch downed lines and report any power outages to your electric company. Travel is highly discouraged due to slick roadways and the possibility of downed trees and power lines.</p><p class="src">Issued by NWS Pendleton OR. Areas: Upper Slopes of the Eastern Washington Cascades Crest; Lower Slopes of the Eastern Washington Cascades Crest</p></article></div>
+<p class="upd">Straight from the National Weather Service. For the official page, see
+<a href="https://forecast.weather.gov/MapClick.php?lat=45.9993&lon=-121.5281">weather.gov</a>.</p>
+<div class="safety">
+<b>⚠️ Estimates only, not an official forecast.</b> Weather can change fast, especially on
+Mount Adams. Before heading out or making safety decisions, check the
+<a href="https://forecast.weather.gov/MapClick.php?lat=45.9993&lon=-121.5281">National Weather Service</a> and its warnings.
+In an emergency, call 911. <a href="terms.html">Terms of use</a></div>
+<script>
+function esc(t){return (t||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function paras(t){return (t||"").split(/\n\s*\n/).map(function(x){x=x.replace(/\n/g," ").trim();return x?"<p>"+esc(x)+"</p>":"";}).join("");}
+fetch("https://api.weather.gov/alerts/active?point=45.9993,-121.5281").then(r=>r.json()).then(function(j){
+ var f=j.features||[];
+ document.getElementById("list").innerHTML=f.length?f.map(function(a){var p=a.properties;
+  return '<article class="al"><h2>⚠ '+esc(p.event)+'</h2><p class="hd">'+esc(p.headline)+'</p>'+paras(p.description)+
+   (p.instruction?'<h3>What to do</h3>'+paras(p.instruction):"")+
+   '<p class="src">Issued by '+esc(p.senderName)+'. Areas: '+esc(p.areaDesc)+'</p></article>';}).join("")
+  :'<p class="none">No active warnings for Trout Lake right now.</p>';
+ document.getElementById("upd").textContent="Up to date as of "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+".";
+}).catch(function(){});
+</script>
+</body></html>

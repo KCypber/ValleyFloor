@@ -15,7 +15,15 @@ body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#eef2f5;
       border-radius:0 0 22px 22px;margin:0 -12px 14px}
 .brand{display:flex;justify-content:space-between;align-items:baseline;opacity:.9}
 .brand b{font-size:1.05rem;letter-spacing:.04em} .brand a{color:#aed6f1;text-decoration:none;font-weight:600}
-.now{display:flex;align-items:center;gap:16px;margin-top:10px}
+.now{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.panel{background:#ffffff1f;border:1px solid #ffffff26;border-radius:16px;padding:12px 14px;
+ display:flex;flex-direction:column;gap:6px;min-width:0}
+.plbl{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;opacity:.8}
+.plbl span{font-weight:500;text-transform:none;letter-spacing:0;margin-left:4px}
+.pbig{font-size:52px;font-weight:800;line-height:1}
+.pbig small{font-size:26px;font-weight:600;opacity:.7;margin-left:2px}
+.prow{display:flex;align-items:center;gap:8px;font-size:.95rem;font-weight:600}
+.picon{font-size:24px;line-height:1}
 .icon{font-size:72px;line-height:1}
 .temp{font-size:72px;font-weight:800;line-height:1}
 .temp small{font-size:28px;font-weight:600;opacity:.75}
@@ -36,8 +44,7 @@ body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#eef2f5;
 a.alertbar{display:flex;justify-content:space-between;align-items:center;gap:10px;
  flex-wrap:wrap;text-decoration:none;color:inherit}
 a.alertbar .more{font-weight:600;font-size:.85rem;opacity:.9;text-decoration:underline}
-.nowx{display:flex;flex-direction:column;gap:3px;margin-top:8px;padding-top:8px;
- border-top:1px solid #ffffff40;font-size:.8rem;font-weight:700;white-space:nowrap;text-align:left}
+.nowx{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600;white-space:nowrap}
 .nowx:empty{display:none} .nowx i{font-style:normal;font-weight:500;opacity:.8;margin-left:5px}
 .pbadge{display:inline-block;width:1.35em;height:1.35em;border-radius:50%;color:#fff;
  font-size:.8em;text-align:center;line-height:1.35em;margin-right:6px;vertical-align:.1em}
@@ -53,7 +60,7 @@ a.alertbar .more{font-weight:600;font-size:.85rem;opacity:.9;text-decoration:und
 .nowtemp .big{font-size:48px;font-weight:800;line-height:1.05}
 .nowtemp .lbl{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
 .day{opacity:.8}
-.alertbar{background:#c0392b;border-radius:10px;padding:8px 12px;margin-top:12px;font-weight:700}
+.alertbar{background:#c0392b;border-radius:12px;padding:10px 14px;margin-top:10px;font-weight:700}
 video{width:100%;border-radius:14px;margin-top:14px;background:#000;display:block}
 .cast{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;opacity:.7;margin-top:14px}
 .card{background:#fff;border-radius:18px;padding:14px;margin:14px 0;box-shadow:0 2px 6px #0001}
@@ -114,7 +121,7 @@ th,td{padding:6px;border-bottom:1px solid #e5e8e8;text-align:left} th{background
 .why .big{font-size:34px} .why b{display:block;margin:4px 0} .why small{color:#5d6d7e}
 @media(max-width:520px){.why{grid-template-columns:1fr}.why div{display:grid;grid-template-columns:44px 1fr;
  text-align:left;align-items:center;column-gap:8px}.why .big{grid-row:span 2;font-size:30px}.why b{margin:0}}
-@media(max-width:520px){.nowtemp{min-width:78px;padding:8px 10px}.nowtemp .big{font-size:36px}
+@media(max-width:520px){.pbig{font-size:42px}.pbig small{font-size:22px}.nowx{font-size:.78rem}.prow{font-size:.85rem}
  .icon,.temp{font-size:54px}.tile .big{font-size:30px}}
 .castext{background:#ffffff14;border-radius:14px;padding:12px 14px;margin-top:8px;line-height:1.55;
          max-height:320px;overflow:auto}
@@ -145,8 +152,8 @@ th,td{padding:6px;border-bottom:1px solid #e5e8e8;text-align:left} th{background
  .collage>section{display:flex;flex-direction:column;min-width:0}
  .collage>section>.card,.collage>section>.hero,.collage>section>.safety{margin:0;flex:1}
  .collage .hero{border-radius:22px;padding:26px 28px}
- .collage .icon,.collage .temp{font-size:96px} .collage .temp small{font-size:36px}
- .collage .cond{font-size:1.5rem} .collage .nowtemp .big{font-size:64px}
+ .collage .pbig{font-size:68px} .collage .pbig small{font-size:32px}
+ .collage .panel{padding:16px 18px} .collage .nowx,.collage .prow{font-size:1rem}
  .collage .why{grid-template-columns:repeat(3,1fr)}
  .collage .w-hero .hero{display:flex;flex-direction:column}
  .collage .tiles{grid-template-columns:repeat(3,1fr)}
@@ -158,10 +165,19 @@ th,td{padding:6px;border-bottom:1px solid #e5e8e8;text-align:left} th{background
 <body><div class="wrap collage"><section class="w-hero"><div class="hero">
  <div class="brand"><b>THE VALLEY FLOOR</b><span><a href="about.html">About</a> · <a href="records.html">Records →</a></span></div>
  <div class="day">Sunday, December 20 · Trout Lake</div>
- <div class="now"><div class="icon">❄️</div>
-  <div><div class="hl">Tonight's low</div><div class="temp">23°</div>
-  <div class="cond">Snow</div></div><div class="nowtemp" id="nowbox"><span class="lbl">Right now</span><span class="big" id="nowtemp">29°</span><span class="lbl" id="nowtime">this morning</span><span class="nowx" id="nowx"></span></div></div>
- <a class="alertbar" href="https://forecast.weather.gov/MapClick.php?lat=45.9993&lon=-121.5281" target="_blank" rel="noopener" title="Winter Storm Warning issued December 20 at 7:50PM PST until December 21 at 10:00AM PST by NWS Pendleton OR">⚠ Winter Storm Warning<span class="more">Details from the weather service →</span></a><div class="cast">Today&#x27;s Floorcast</div><div class="vbox"><video id="cast" controls playsinline preload="metadata" src="https://files2.heygen.ai/aws_pacific/avatar_tmp/9582fda90a9d466d8a8e9553f69c429a/944c473a796c736b153a05edd27bf707.mp4?download_id=5a151b85-4d52-4bce-a420-48c00346aebe&amp;Expires=1798502400&amp;Signature=Ns2iYoQMMrad7HtY-DcyC-cfgUNfWjKUEX8xDm7mrO8udWY~h5X6ZAkYO0BXPyNFqkfjvrzlHl4lrfYRyFv2ohmrE8lln3S5JT85rNpipVbsd7wuhNdmTcuJOM03Qnrn2zTo7ruLdbJNauwgbeePqlPLPL62vmx9MFxYYnCngHxTwqsrssHu3NpDR3IReHpaNFh7Zb7rUIENXic8fxY15AHvPS-6ofJ-vReXGpQv-B3GWsgCq53v98v9-axtOTnuruB1Y9vLtiRpkqZ~WhTb89tm3XcRs54Prl5EX445bWOl~x9fGoBvfSN3gQD1SqsOc9Jsn420EJCXym8NsrbgQQ__&amp;Key-Pair-Id=K3H8X2ML80PLF9"></video><div class="cues"></div></div>
+ <div class="now">
+  <div class="panel">
+   <div class="plbl">Tonight's low</div>
+   <div class="pbig">23°</div>
+   <div class="prow"><span class="picon">❄️</span>Snow</div>
+  </div>
+  <div class="panel" id="nowbox">
+   <div class="plbl">Right now <span id="nowtime"></span></div>
+   <div class="pbig" id="nowtemp">29°</div>
+   <div class="nowx" id="nowx"></div>
+  </div>
+ </div>
+ <div id="alertbars"><a class="alertbar" href="alerts.html">⚠ Winter Storm Warning<span class="more">Read the full warning →</span></a></div><div class="cast">Today&#x27;s Floorcast</div><div class="vbox"><video id="cast" controls playsinline preload="metadata" src="https://files2.heygen.ai/aws_pacific/avatar_tmp/9582fda90a9d466d8a8e9553f69c429a/944c473a796c736b153a05edd27bf707.mp4?download_id=5a151b85-4d52-4bce-a420-48c00346aebe&amp;Expires=1798502400&amp;Signature=Ns2iYoQMMrad7HtY-DcyC-cfgUNfWjKUEX8xDm7mrO8udWY~h5X6ZAkYO0BXPyNFqkfjvrzlHl4lrfYRyFv2ohmrE8lln3S5JT85rNpipVbsd7wuhNdmTcuJOM03Qnrn2zTo7ruLdbJNauwgbeePqlPLPL62vmx9MFxYYnCngHxTwqsrssHu3NpDR3IReHpaNFh7Zb7rUIENXic8fxY15AHvPS-6ofJ-vReXGpQv-B3GWsgCq53v98v9-axtOTnuruB1Y9vLtiRpkqZ~WhTb89tm3XcRs54Prl5EX445bWOl~x9fGoBvfSN3gQD1SqsOc9Jsn420EJCXym8NsrbgQQ__&amp;Key-Pair-Id=K3H8X2ML80PLF9"></video><div class="cues"></div></div>
 </div></section><section class="w-five"><div class="card"><h2>Next 5 days</h2><div class="five"><div class="fday"><b class="fname">Tonight</b><span class="ficon">❄️</span><span class="fdesc">Snow<br><span class="fpop">💧 96%</span><span class="fsnow">❄️ 4"</span></span><span class="ftemp">–<small>23°</small></span></div><div class="fday"><b class="fname">Mon</b><span class="ficon">❄️</span><span class="fdesc">Light Snow<br><span class="fpop">💧 99%</span><span class="fsnow">❄️ 3"</span></span><span class="ftemp">32°<small>22°</small></span></div><div class="fday"><b class="fname">Tue</b><span class="ficon">⛅</span><span class="fdesc">Mostly Sunny<br><span class="fpop">💧 15%</span></span><span class="ftemp">34°<small>23°</small></span></div><div class="fday"><b class="fname">Wed</b><span class="ficon">❄️</span><span class="fdesc">Mostly Cloudy then Chance Light Snow<br><span class="fpop">💧 96%</span></span><span class="ftemp">35°<small>24°</small></span></div><div class="fday"><b class="fname">Thu</b><span class="ficon">❄️</span><span class="fdesc">Snow<br><span class="fpop">💧 98%</span><span class="fsnow">❄️ 5"</span></span><span class="ftemp">36°<small>28°</small></span></div></div></div></section><section class="w-mtn"><div class="card"><h2>Snow on the mountain</h2><svg viewBox="0 0 800 496" xmlns="http://www.w3.org/2000/svg" role="img"
  aria-label="Mount Adams with today's snow level" class="mtn">
 <style>
@@ -230,9 +246,9 @@ i.src='sat-loop.webp?t='+t;i.onerror=function(){
 Mount Adams. Before heading out or making safety decisions, check the
 <a href="https://forecast.weather.gov/MapClick.php?lat=45.9993&lon=-121.5281">National Weather Service</a> and its warnings.
 In an emergency, call 911. <a href="terms.html">Terms of use</a></div></section><section class="w-more"><details><summary>More detail</summary>
-<div class="card"><h2>Today's Floorcast, written out</h2><p>Good morning, Trout Lake. Here&#x27;s your Floorcast for Monday, December twenty-first.<br><br>First, a Winter Storm Warning from the National Weather Service in Pendleton runs until ten this morning. Please follow the National Weather Service warnings, and check conditions on the road to Glenwood before you head out. I&#x27;ll leave that call to you.<br><br>Today is snowy and mostly cloudy. It&#x27;s twenty-nine right now, with a high near thirty-two. Gusts could reach thirty-five. The snow level sits around fifteen hundred feet or lower, so it&#x27;s all snow on the valley floor, with two to four more inches in town. The models disagree, anywhere from about one and a half to five and a half inches, so it&#x27;s a tough call.<br><br>Up the mountain, Potato Hill, at forty-five hundred feet, has thirty-three inches on the ground. Six of those fell in the last day, and it&#x27;s still only seventy-three percent of normal. Surprise Lakes has seven inches, about fifty-five percent of normal.<br><br>Tonight the snow fades and skies clear, with a low near twenty-two. That means frost on the fields by morning.<br><br>Tomorrow, Tuesday, is mostly sunny and dry, with a high of thirty-four and a low of twenty-three. No snow.<br><br>After that, snow returns Wednesday evening, and Christmas Eve looks snowy.<br><br>Air quality is good, a one today. The air mixes so-so today, but an inversion is likely Tuesday, so smoke will sit in the valley.<br><br>That&#x27;s the weather from the valley floor. Have a good one, neighbours.</p></div>
+<div class="card"><h2>Today's Floorcast, written out</h2><p>Good morning, Trout Lake! Here&#x27;s your Floorcast for Monday, December twenty-first.<br><br>First, a Winter Storm Warning is in effect from the National Weather Service in Pendleton for the Eastern Washington Cascades slopes until ten this morning. It brings heavy snow and low visibility, and the Weather Service says to consider delaying travel. Please follow their warnings.<br><br>It&#x27;s twenty-nine degrees right now. Today is snowy, with a high near thirty-two, falling to twenty-nine this afternoon. Expect about three inches in town, and snow all the way down to the valley floor. West wind gusts could reach thirty-five. The models disagree on the snow total, anywhere from one and a half to five and a half inches, so it&#x27;s a tough call.<br><br>Tonight, snow ends early, then skies clear and we drop to about twenty-two. Frost on the fields, for sure.<br><br>Tomorrow looks mostly sunny and dry, with a high of thirty-four and a low of twenty-three. Mountain-lookers, rejoice.<br><br>Snowpack: Potato Hill, around forty-five hundred feet, has thirty-three inches, six of it new, but that&#x27;s still only seventy-three percent of normal.<br><br>Air: mixing is so-so today, and an inversion is likely Tuesday. Air quality is one, Good.<br><br>After that, more snow arrives Wednesday night and Thursday, with Christmas Eve looking snowy.<br><br>On December twentieth, the record low was minus six, back in 1984. Brrr.<br><br>That&#x27;s the weather from the valley floor. Have a good one, neighbours.</p></div>
 <div class="card"><h2>Forecast</h2><table><tr><td><b>Tonight</b></td><td>Snow. Mostly cloudy, with a low around 23. West wind 2 to 17 mph, with gusts as high as 44 mph. Chance of precipitation is 100%. New snow accumulation of 3 to 7 inches possible.</td></tr><tr><td><b>Monday</b></td><td>Snow. Mostly cloudy. High near 32, with temperatures falling to around 29 in the afternoon. West wind 8 to 13 mph, with gusts as high as 35 mph. Chance of precipitation is 100%. New snow accumulation of 2 to 4 inches possible.</td></tr><tr><td><b>Monday Night</b></td><td>A chance of snow before 7pm. Mostly clear. Low around 22, with temperatures rising to around 24 overnight. West wind around 7 mph, with gusts as high as 22 mph. Chance of precipitation is 40%. Little or no snow accumulation expected.</td></tr><tr><td><b>Tuesday</b></td><td>Mostly sunny, with a high near 34. West wind around 5 mph.</td></tr><tr><td><b>Tuesday Night</b></td><td>A slight chance of snow between 10pm and 4am. Mostly cloudy, with a low around 23. Northwest wind 0 to 3 mph. Chance of precipitation is 20%.</td></tr><tr><td><b>Wednesday</b></td><td>A chance of snow after 4pm. Mostly cloudy, with a high near 35. Chance of precipitation is 40%. Little or no snow accumulation expected.</td></tr><tr><td><b>Wednesday Night</b></td><td>Snow. Mostly cloudy, with a low around 24. Chance of precipitation is 100%. New snow accumulation of 3 to 5 inches possible.</td></tr><tr><td><b>Thursday</b></td><td>Snow before 1pm, then rain and snow. Cloudy, with a high near 36. Chance of precipitation is 100%. New snow accumulation of 3 to 7 inches possible.</td></tr><tr><td><b>Thursday Night</b></td><td>Rain and snow. Mostly cloudy, with a low around 28. New snow accumulation of around one inch possible.</td></tr><tr><td><b>Christmas Day</b></td><td>Rain and snow. Mostly cloudy, with a high near 38. New snow accumulation of less than half an inch possible.</td></tr><tr><td><b>Friday Night</b></td><td>A chance of rain and snow. Mostly cloudy, with a low around 26. New snow accumulation of less than one inch possible.</td></tr><tr><td><b>Saturday</b></td><td>Snow before 1pm, then rain and snow. Mostly cloudy, with a high near 36. New snow accumulation of 1 to 2 inches possible.</td></tr><tr><td><b>Saturday Night</b></td><td>Rain and snow. Cloudy, with a low around 28. New snow accumulation of 1 to 3 inches possible.</td></tr><tr><td><b>Sunday</b></td><td>Snow likely before 7am, then rain and snow likely. Mostly cloudy, with a high near 38. New snow accumulation of less than one inch possible.</td></tr></table></div>
-<div class="card"><h2>Tomorrow by model</h2><table><tr><th>Model</th><th>High / low</th><th>Snow</th><th>Avg miss</th></tr><tr><td>Weather Service (NWS)</td><td>32° / 23°</td><td>3"</td><td>–</td></tr><tr><td>European (ECMWF)</td><td>34° / 30°</td><td>1"</td><td>–</td></tr><tr><td>American (GFS)</td><td>35° / 19°</td><td>4"</td><td>–</td></tr><tr><td>Canadian (GEM)</td><td>35° / 22°</td><td>6"</td><td>–</td></tr><tr><td>High-res (HRRR)</td><td>35° / 19°</td><td>4"</td><td>–</td></tr><tr><td>Google (WeatherNext)</td><td>32° / 25°</td><td>3"</td><td>–</td></tr></table><p class="note">Each model's day-ahead forecast is checked against what was measured in town. The last column is its average miss so far; the best one for the valley rises to the top.</p></div><div class="card"><h2 style='margin-top:1rem'>Mountain snow sites (SNOTEL)</h2><table><tr><th>Site</th><th>Elevation</th><th>Snow depth</th><th>New (24h)</th><th>7-day change</th><th>Snowpack vs normal</th><th>Temp</th></tr><tr><td>Surprise Lakes</td><td>4,280 ft</td><td>7"</td><td>0"</td><td>–</td><td>55%</td><td>30°</td></tr><tr><td>Potato Hill</td><td>4,480 ft</td><td>33"</td><td>6"</td><td>+17"</td><td>73%</td><td>26°</td></tr></table></div><section><h2>All-time Trout Lake records</h2><div class="grid">
+<div class="card"><h2>Tomorrow by model</h2><table><tr><th>Model</th><th>High / low</th><th>Snow</th><th>Avg miss</th></tr><tr><td>Weather Service (NWS)</td><td>32° / 23°</td><td>3"</td><td>–</td></tr><tr><td>European (ECMWF)</td><td>34° / 30°</td><td>1"</td><td>–</td></tr><tr><td>American (GFS)</td><td>34° / 19°</td><td>3"</td><td>–</td></tr><tr><td>Canadian (GEM)</td><td>35° / 22°</td><td>6"</td><td>–</td></tr><tr><td>High-res (HRRR)</td><td>34° / 19°</td><td>3"</td><td>–</td></tr><tr><td>Google (WeatherNext)</td><td>32° / 25°</td><td>3"</td><td>–</td></tr></table><p class="note">Each model's day-ahead forecast is checked against what was measured in town. The last column is its average miss so far; the best one for the valley rises to the top.</p></div><div class="card"><h2 style='margin-top:1rem'>Mountain snow sites (SNOTEL)</h2><table><tr><th>Site</th><th>Elevation</th><th>Snow depth</th><th>New (24h)</th><th>7-day change</th><th>Snowpack vs normal</th><th>Temp</th></tr><tr><td>Surprise Lakes</td><td>4,280 ft</td><td>7"</td><td>0"</td><td>–</td><td>55%</td><td>30°</td></tr><tr><td>Potato Hill</td><td>4,480 ft</td><td>33"</td><td>6"</td><td>+17"</td><td>73%</td><td>26°</td></tr></table></div><section><h2>All-time Trout Lake records</h2><div class="grid">
  <div class="stat hot"><small>Hottest</small><b>109°F</b><small>Jun 30, 2021</small></div>
  <div class="stat cold"><small>Coldest</small><b>-42°F</b><small>Dec 7, 2000</small></div>
  <div class="stat cold"><small>Snowiest day</small><b>48.0"</b><small>Feb 14, 2019</small></div>
@@ -269,7 +285,7 @@ Records: NOAA, Mount Adams Ranger Station, Trout Lake (1,950 ft). The presenter 
 function showNow(d){
  const age=(Date.now()-new Date(d.time))/60000; if(!(age<120))return;
  document.getElementById("nowtemp").textContent=d.temp+"°";
- document.getElementById("nowtime").textContent=new Date(d.time).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+ document.getElementById("nowtime").textContent="· "+new Date(d.time).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
  var x="";
  if(d.wind!=null){x+='<span>💨 '+(d.wind<3?"Calm":d.wind_from+" "+d.wind+" mph")+
    (d.gust>=d.wind+8?'<i>gusts '+d.gust+'</i>':"")+'</span>';}
@@ -292,6 +308,12 @@ function fromSaved(){fetch("now.json?"+Date.now()).then(r=>r.json()).then(showNo
    time:new Date().toISOString()});
  }).catch(fromSaved);
 })();
+// Warnings change through the day: check the weather service live and update the red bars.
+fetch("https://api.weather.gov/alerts/active?point=45.9993,-121.5281").then(r=>r.json()).then(function(j){
+ var box=document.getElementById("alertbars"); if(!box)return;
+ box.innerHTML=(j.features||[]).map(function(f){var e=f.properties.event.replace(/[<>&]/g,"");
+  return '<a class="alertbar" href="alerts.html">⚠ '+e+'<span class="more">Read the full warning →</span></a>';}).join("");
+}).catch(()=>{});
 // Keep it fresh if the page is left open.
 setInterval(function(){location.reload();},30*60*1000);
 </script></body></html>
