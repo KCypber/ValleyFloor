@@ -15,6 +15,50 @@ URL = "https://texttospeech.googleapis.com/v1/text:synthesize"
 
 
 def make_audio(script, out_path):
+    """Try the presenter's own HeyGen voice first, then Google as a backup."""
+    if getattr(config, "TTS_PROVIDER", "heygen") == "heygen":
+        try:
+            return heygen_audio(script, out_path)
+        except Exception as e:
+            print(f"HeyGen voice failed ({e}); trying Google.")
+    return google_audio(script, out_path)
+
+
+def heygen_audio(script, out_path):
+    """HeyGen text-to-speech with the same voice the video presenter used."""
+    import shutil
+    import subprocess
+    import tempfile
+    key = os.environ.get("HEYGEN_API_KEY")
+    if not key:
+        raise RuntimeError("no HeyGen key")
+    r = requests.post("https://api.heygen.com/v3/voices/speech", timeout=180,
+                      headers={"x-api-key": key},
+                      json={"text": script, "voice_id": config.HEYGEN_VOICE_ID})
+    if r.status_code >= 400:
+        raise RuntimeError(f"HeyGen {r.status_code}: {' '.join(r.text.split())[:600]}")
+    js = r.json()
+    d = js.get("data", js)
+    url = d.get("audio_url") or d.get("url")
+    if not url:
+        raise RuntimeError(f"no audio link in reply: {str(js)[:300]}")
+    print(f"HeyGen voice: {d.get('duration')} s")
+    raw = requests.get(url, timeout=120)
+    raw.raise_for_status()
+    ext = os.path.splitext(url.split("?")[0])[1] or ".wav"
+    if ext.lower() == ".mp3":
+        open(out_path, "wb").write(raw.content)
+        return out_path
+    with tempfile.NamedTemporaryFile(suffix=ext, delete=False) as f:
+        f.write(raw.content)
+    if not shutil.which("ffmpeg"):
+        raise RuntimeError("ffmpeg needed to convert the audio")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f.name, "-ac", "1",
+                    "-b:a", "64k", out_path], check=True)
+    return out_path
+
+
+def google_audio(script, out_path):
     key = os.environ.get("GOOGLE_TTS_API_KEY") or os.environ.get("GOOGLE_WEATHER_API_KEY")
     if not key:
         raise RuntimeError("no Google API key")
