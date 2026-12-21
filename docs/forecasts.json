@@ -1,7 +1,7 @@
 [
   {
     "date": "2026-12-20",
-    "script": "Here's your Floorcast for Monday, December twenty-first.\n\nA Winter Storm Warning from the Weather Service in Pendleton runs until ten this morning for the Eastern Washington Cascades slopes. Heavy snow and very low visibility are the worry. Please follow the National Weather Service warnings.\n\nToday is a snow day. Our valley floor is at twenty-seven degrees now. We'll reach about thirty-two, then slip to twenty-nine this afternoon. Expect two to four inches in town, with snow falling right down to the valley floor. Gusts could hit thirty-five. The models disagree, anywhere from one to nearly six inches, so it's a tough call. The road to Glenwood will be snowy, and Mount Adams will be hiding in the cloud.\n\nTonight the snow ends early, skies clear, and we drop to twenty-two. Hello, frost on the fields.\n\nTomorrow, Tuesday, is mostly sunny with no snow, a high of thirty-four and a low of twenty-three. Look up and say hi to the mountain.\n\nAfter that, snow returns late Wednesday. Christmas Eve looks snowy, then rain and snow for Christmas Day.\n\nAir: mixing is so-so today, and an inversion is likely Tuesday, so smoke will sit in the valley. Air quality is one, Good.\n\nSnowpack: Potato Hill has thirty-three inches, six of them new, at seventy-three percent of normal. Surprise Lakes has seven inches, at fifty-five percent.\n\nOn this day, December twentieth: fifty degrees in 1965, and minus six in 1984.\n\nThat's the weather from the valley floor. Have a good one, neighbours.",
+    "script": "Good morning, Trout Lake. Here's your Floorcast for Monday, December twenty-first.\n\nFirst, a Winter Storm Warning is in place until ten this morning for the Eastern Washington Cascades slopes. Expect heavy snow and low visibility. The Weather Service says to consider delaying travel, so please follow their warnings, especially for the road to Glenwood and anything up on the mountain.\n\nToday, it's twenty-seven degrees right now. Snow continues, with a high near thirty-two, easing to twenty-nine this afternoon. Expect two to four inches in town, with gusts up to thirty-five. Snow reaches right down the valley, and it's below freezing at every height. The models disagree on the total, from about one and a half to five and a half inches, so it's a tough call.\n\nTonight, a little snow early, then clearing, with a low around twenty-two.\n\nTomorrow, Tuesday, brings mostly sunny skies, a high of thirty-four, a low of twenty-three, and no snow.\n\nAfter that, light snow returns Wednesday night. Thursday could bring three to five inches, turning to rain and snow for Christmas.\n\nAir: mixing is so-so today, but an inversion is likely Tuesday, so smoke will sit in the valley. Air quality index is one, which is good.\n\nUp high, Potato Hill has thirty-three inches, with six new, seventy-three percent of normal. Surprise Lakes has seven inches, fifty-five percent of normal.\n\nLooking back, the record low for December twentieth was minus six, in 1984.\n\nThat's the weather from the valley floor. Have a good one, neighbours.",
     "headline": "Tonight: 23\u00b0F",
     "alerts": [
       "Winter Storm Warning"
@@ -9,11 +9,48 @@
     "predicted": {
       "high": 32,
       "low": 23,
-      "snow_in": 3.8
+      "snow_in": 4.5
     },
     "video_url": "https://files2.heygen.ai/aws_pacific/avatar_tmp/9582fda90a9d466d8a8e9553f69c429a/944c473a796c736b153a05edd27bf707.mp4?download_id=5a151b85-4d52-4bce-a420-48c00346aebe&Expires=1798502400&Signature=Ns2iYoQMMrad7HtY-DcyC-cfgUNfWjKUEX8xDm7mrO8udWY~h5X6ZAkYO0BXPyNFqkfjvrzlHl4lrfYRyFv2ohmrE8lln3S5JT85rNpipVbsd7wuhNdmTcuJOM03Qnrn2zTo7ruLdbJNauwgbeePqlPLPL62vmx9MFxYYnCngHxTwqsrssHu3NpDR3IReHpaNFh7Zb7rUIENXic8fxY15AHvPS-6ofJ-vReXGpQv-B3GWsgCq53v98v9-axtOTnuruB1Y9vLtiRpkqZ~WhTb89tm3XcRs54Prl5EX445bWOl~x9fGoBvfSN3gQD1SqsOc9Jsn420EJCXym8NsrbgQQ__&Key-Pair-Id=K3H8X2ML80PLF9",
-    "audio": null,
-    "cues": []
+    "audio": "floorcast.mp3",
+    "cues": [
+      {
+        "says": "Winter Storm Warning",
+        "icon": "\u26a0\ufe0f",
+        "label": "Winter Storm Warning",
+        "value": "Until 10 AM"
+      },
+      {
+        "says": "a high near thirty-two",
+        "icon": "\ud83c\udf21\ufe0f",
+        "label": "Today",
+        "value": "32\u00b0 / 29\u00b0 \u00b7 Snow"
+      },
+      {
+        "says": "two to four inches in town",
+        "icon": "\u2744\ufe0f",
+        "label": "Town snow",
+        "value": "2\u20134\" snow"
+      },
+      {
+        "says": "with a low around twenty-two",
+        "icon": "\ud83c\udf19",
+        "label": "Tonight's low",
+        "value": "22\u00b0"
+      },
+      {
+        "says": "a high of thirty-four",
+        "icon": "\u2600\ufe0f",
+        "label": "Tomorrow",
+        "value": "34\u00b0 / 23\u00b0 \u00b7 Sunny"
+      },
+      {
+        "says": "the record low for December twentieth",
+        "icon": "\ud83c\udfc6",
+        "label": "Record low",
+        "value": "-6\u00b0 \u00b7 1984"
+      }
+    ]
   },
   {
     "date": "2026-12-19",
