@@ -23,6 +23,21 @@ def get(path, **params):
     return r.json()
 
 
+if os.environ.get("CHECK") == "yes":
+    for path in ("me", "sites", "stats/total", "stats/hits", "stats/toprefs", "paths"):
+        r = requests.get(f"https://{code}.goatcounter.com/api/v0/{path}", timeout=45,
+                         headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+        try:
+            j = r.json()
+        except ValueError:
+            j = {}
+        # names of sites and counts only: never the account's email or the key
+        info = [(x.get("code"), x.get("state"), x.get("created_at"), x.get("first_hit_at")) for x in j.get("sites") or []] or \
+               {k: v for k, v in j.items() if k in ("total", "error", "more")} or list(j)
+        perms = (j.get("token") or {}).get("permissions")
+        print("TRAFFIC check", path, r.status_code, info, "permissions" if perms else "", perms or "")
+    sys.exit()
+
 print(f"TRAFFIC {code}, last {days} days ({start} to {end})")
 total = get("stats/total")
 print("TRAFFIC visitors:", total.get("total"))
