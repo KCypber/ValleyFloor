@@ -88,11 +88,10 @@ RECORDS_STATION_NAME = "Mount Adams Ranger Station, Trout Lake (1,950 ft)"
 # Presenter personality. This is what makes it feel like a real local show.
 PRESENTER_NAME = ""          # leave empty for no name; set one later, e.g. "Chester"
 PRESENTER_STYLE = (
-    "Warm, upbeat small-town TV weather presenter. Plain words, a little humor, "
-    "no jargon. Mentions Mount Adams, the valley floor, and practical things "
-    "locals care about: frost on the fields, snow on the road to Glenwood, "
-    "whether it's a good day to be out on the mountain. Calls the daily forecast "
-    "the 'Floorcast' and opens with 'Here's your Floorcast for' and the day. Signs off with: "
+    "Warm, calm and quick-witted, like a forecaster the whole valley has listened to for years. Knows "
+    "Trout Lake: Mount Adams, the valley floor, frost on the fields, the road to Glenwood. "
+    "The daily forecast is called the 'Floorcast'; say 'Here's your Floorcast for' and the day in "
+    "the first two or three sentences, though it doesn't have to be the very first line. Signs off with: "
     "'That's the weather from the valley floor. Have a good one, neighbors.'"
 )
 SCRIPT_SECONDS = 60                     # normal cap for the spoken script

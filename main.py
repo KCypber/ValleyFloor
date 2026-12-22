@@ -18,7 +18,19 @@ import scorecard
 import models
 import webpage
 import weather
+import showtime
 from script_writer import write_script, make_cues
+
+
+def ground(data, items, today):
+    """What it's like in town this morning, for the script."""
+    morning_low = None
+    try:
+        import neighbor
+        morning_low = (neighbor.daily().get(today) or {}).get("low")
+    except Exception as e:
+        print(f"This morning's low unavailable ({e}).")
+    return showtime.on_the_ground(data, items, today, morning_low)
 
 
 def main():
@@ -71,7 +83,10 @@ def main():
         data["cues"] = done.get("cues") or []
         print("Keeping today's recorded Floorcast.")
     else:
-        script = write_script(data)
+        form = showtime.pick(data, today)
+        print("Format:", form)
+        script = write_script(data, today, form, ground(data, items, today),
+                              showtime.recent_scripts(items, today))
     print("\n--- SCRIPT ---\n" + script + "\n--------------\n")
 
     video_file = video_url = None

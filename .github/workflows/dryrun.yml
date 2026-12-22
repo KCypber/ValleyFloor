@@ -5,13 +5,15 @@ on:
       script:
         description: Which check to run
         type: choice
-        options: [dryrun.py, look.py]
+        options: [dryrun.py, look.py, scripts.py]
         default: dryrun.py
 jobs:
   dryrun:
     runs-on: ubuntu-latest
     env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       GOOGLE_WEATHER_API_KEY: ${{ secrets.GOOGLE_WEATHER_API_KEY }}
+      PURPLEAIR_API_KEY: ${{ secrets.PURPLEAIR_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
