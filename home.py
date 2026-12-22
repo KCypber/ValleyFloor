@@ -664,7 +664,7 @@ def render(data, day, items, video_file, all_time_html="", snotel_table=""):
 <link rel="manifest" href="manifest.webmanifest">
 <script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script><meta name="theme-color" content="#2c4a6b">
 <link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Valley Floor">
-<title>{esc(config.SITE_NAME)} · {esc(config.TOWN)} weather</title><style>{CSS}</style></head>
+<title>Trout Lake, WA Weather Forecast · The Valley Floor</title><style>{CSS}</style></head>
 <body><div class="wrap collage">{body}</div><div id="getapp" hidden><img src="icon-192.png" alt=""><div><b>Get the Valley Floor app</b>
 <small id="getapp-how">Add it to your home screen. It's free.</small></div>
 <button id="getapp-go">Add</button><button id="getapp-x" aria-label="Close">✕</button></div>

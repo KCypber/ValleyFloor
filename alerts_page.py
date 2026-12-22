@@ -27,7 +27,9 @@ def page(alerts):
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Weather warnings · {esc(config.SITE_NAME)}</title>
+<title>Trout Lake, WA Weather Warnings · The Valley Floor</title>
+<meta name="description" content="Current National Weather Service warnings, watches and advisories for Trout Lake, Washington and the Mount Adams area.">
+<link rel="canonical" href="https://troutlakeweather.com/alerts.html">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2c4a6b">
 <style>
  body{{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:1rem 1rem 3rem;
