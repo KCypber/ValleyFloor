@@ -1,8 +1,8 @@
 [
   {
     "date": "2026-12-22",
-    "script": "Good morning! Here's your Floorcast for Tuesday, December twenty-second.\n\nOur station on the valley floor is reading fifteen degrees right now. Today is mostly sunny, with a high near thirty-five. Tonight brings freezing fog after seven, and a low of twenty-six.\n\nTomorrow starts with freezing fog, then a chance of light snow. High thirty-five, low twenty-six, under an inch in town, with the snow level below us. The models disagree on highs, anywhere from thirty-two to thirty-eight, so it's a tough call.\n\nThursday brings about five inches of snow, then rain and snow through Christmas. Watch the road to Glenwood.\n\nAir mixing is so-so today, with an inversion likely tomorrow and Thursday. Air quality is three, Good.\n\nI promised three inches of snow yesterday. We got none. Oops!\n\nOn this day in 1983, we hit nine below.\n\nThat's the weather from the valley floor. Have a good one, neighbors.",
-    "headline": "Tuesday: 35\u00b0F",
+    "script": "Good morning! Here's your Floorcast for Tuesday, December twenty-second. Yesterday I said three inches of snow and we got nearly nine. I own that one.\n\nOur station on the valley floor is reading seventeen degrees right now. Today is mostly sunny, with a high near thirty-five. Tonight brings freezing fog and a low of twenty-six.\n\nTomorrow: high thirty-five, low twenty-eight, foggy, with maybe an inch of snow in town. The models disagree, anywhere from none to six inches. Snow arrives Wednesday night and sticks around Thursday.\n\nAir mixing is so-so today, and an inversion is likely tomorrow. Air quality is thirty-eight, Good.\n\nSurprise Lakes has fifty-nine inches, eighty percent of normal.\n\nOn this day, the record low was nine below zero, in 1983.\n\nThat's the weather from the valley floor. Have a good one, neighbors.",
+    "headline": "Today: 35\u00b0F",
     "alerts": [],
     "predicted": {
       "high": 35,
@@ -13,40 +13,46 @@
     "audio": "floorcast.mp3",
     "cues": [
       {
-        "says": "a high near thirty-five",
+        "says": "seventeen degrees right now",
+        "icon": "\ud83c\udf21\ufe0f",
+        "label": "Right now",
+        "value": "17\u00b0"
+      },
+      {
+        "says": "high near thirty-five",
         "icon": "\u2600\ufe0f",
         "label": "Today's high",
         "value": "35\u00b0"
       },
       {
         "says": "a low of twenty-six",
-        "icon": "\ud83c\udf19",
+        "icon": "\ud83c\udf2b\ufe0f",
         "label": "Tonight's low",
         "value": "26\u00b0"
       },
       {
-        "says": "High thirty-five, low twenty-six",
+        "says": "Tomorrow: high thirty-five",
         "icon": "\ud83d\udcc5",
         "label": "Tomorrow",
-        "value": "35\u00b0 / 26\u00b0 \u00b7 Fog, light snow"
+        "value": "35\u00b0 / 28\u00b0 \u00b7 Fog"
       },
       {
-        "says": "snow level below us",
-        "icon": "\ud83c\udfd4\ufe0f",
-        "label": "Snow level",
-        "value": "600\u20131,300 ft"
-      },
-      {
-        "says": "about five inches of snow",
+        "says": "Snow arrives Wednesday night",
         "icon": "\u2744\ufe0f",
-        "label": "Thursday",
+        "label": "Wed night",
         "value": "3\u20135\" snow"
       },
       {
-        "says": "we hit nine below",
-        "icon": "\ud83e\udd76",
+        "says": "Air quality is thirty-eight",
+        "icon": "\ud83c\udf43",
+        "label": "Air quality",
+        "value": "38 \u00b7 Good"
+      },
+      {
+        "says": "nine below zero, in 1983",
+        "icon": "\ud83c\udfc6",
         "label": "Record low",
-        "value": "-9\u00b0 (1983)"
+        "value": "-9\u00b0 \u00b7 1983"
       }
     ]
   },
@@ -110,7 +116,7 @@
       "high": 35,
       "low": 30,
       "precip_in": 0.01,
-      "snow_in": 0.0,
+      "snow_in": 8.8,
       "source": "a neighbor's weather station in Trout Lake"
     },
     "score": [
@@ -131,10 +137,10 @@
       {
         "what": "Monday's snow in town",
         "forecast": 3.3,
-        "actual": 0.0,
-        "miss": -3.3,
+        "actual": 8.8,
+        "miss": 5.500000000000001,
         "unit": "in",
-        "verdict": "Missed by 3\""
+        "verdict": "Missed by 6\""
       }
     ]
   },
@@ -198,18 +204,18 @@
     ],
     "actual": {
       "high": 34,
-      "low": 32,
+      "low": 20.0,
       "precip_in": 0.02,
-      "snow_in": 3.0,
+      "snow_in": 6.5,
       "source": "a neighbor's weather station in Trout Lake"
     },
     "score": [
       {
         "what": "Sunday morning's low",
         "forecast": 27,
-        "actual": 32,
-        "miss": 5,
-        "verdict": "Close"
+        "actual": 20.0,
+        "miss": -7.0,
+        "verdict": "Missed by 7\u00b0"
       }
     ]
   },
@@ -227,9 +233,9 @@
     },
     "actual": {
       "high": 38,
-      "low": 32,
+      "low": 35,
       "precip_in": 0.36,
-      "snow_in": 6.5,
+      "snow_in": 0.0,
       "source": "a neighbor's weather station in Trout Lake"
     },
     "score": []

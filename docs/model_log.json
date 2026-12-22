@@ -372,27 +372,27 @@
    "Weather Service (NWS)": {
     "high": -3,
     "low": -5,
-    "snow_in": 3.6
+    "snow_in": -5.2
    },
    "European (ECMWF)": {
     "high": -1,
     "low": 0,
-    "snow_in": 2.1
+    "snow_in": -6.7
    },
    "Canadian (GEM)": {
     "high": 1,
     "low": -7,
-    "snow_in": 3.9
+    "snow_in": -4.9
    },
    "High-res (HRRR)": {
     "high": -1,
     "low": -8,
-    "snow_in": 2.3
+    "snow_in": -6.5
    },
    "Google (WeatherNext)": {
     "high": -4,
     "low": -6,
-    "snow_in": 2.2
+    "snow_in": -6.6
    }
   }
  },
