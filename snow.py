@@ -243,8 +243,11 @@ def gather(grid, today, town_temp_f):
             out["town_depth_source"] = "measured"
             out["town_depth_by"] = who
             print(f"Using {who} for the town snow depth.")
-        elif depth is not None and others and all(abs(depth - o[1]) > max(6, depth / 2) for o in others):
-            print("CHECK: the neighbor's snow depth is far from the other measurements in town.")
+        # Compare with the ranger station only: the neighbor reports to CoCoRaHS too, so the
+        # volunteer's number may well be his own.
+        ranger = next((o[1] for o in others if o[0] == "the ranger station"), None)
+        if depth is not None and ranger is not None and abs(depth - ranger) > max(6, ranger / 2):
+            print(f"CHECK: town snow depth {depth} is far from the ranger station's {ranger}.")
     except Exception as e:
         print(f"Public town snow depths unavailable ({e}).")
     try:
