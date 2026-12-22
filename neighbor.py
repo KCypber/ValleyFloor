@@ -1,6 +1,6 @@
 """A neighbor's Davis weather station and hand-measured snow log in Trout Lake.
-Used with his permission. The site calls it "a neighbor's weather station" until he says
-whether he'd like to be named and linked.
+Used with his permission. He doesn't want a link (Dec 22, 2026), so the site only ever calls it
+"a neighbor's weather station": never publish his name, web address or station number.
 
   - the current page: temperature and barometer, refreshed every few minutes
   - the month report: every day's high, low and rain
