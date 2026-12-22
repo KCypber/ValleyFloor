@@ -178,8 +178,8 @@ def check(items, today, fetch=actual):
             continue
         measured = fetch(day)
         if measured:
-            for k in ("high", "low", "precip_in", "snow_in"):      # keep what we already had
-                if measured.get(k) is None:
+            for k in ("high", "low", "precip_in", "snow_in"):      # keep what we had; only snow is revised
+                if measured.get(k) is None or (k != "snow_in" and have.get(k) is not None):
                     measured[k] = have.get(k)
             item["actual"] = measured
             item["score"] = _rows(item, before, measured, day)

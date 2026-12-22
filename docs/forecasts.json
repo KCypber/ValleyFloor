@@ -204,7 +204,7 @@
     ],
     "actual": {
       "high": 34,
-      "low": 20.0,
+      "low": 32,
       "precip_in": 0.02,
       "snow_in": 6.5,
       "source": "a neighbor's weather station in Trout Lake"
@@ -213,9 +213,9 @@
       {
         "what": "Sunday morning's low",
         "forecast": 27,
-        "actual": 20.0,
-        "miss": -7.0,
-        "verdict": "Missed by 7\u00b0"
+        "actual": 32,
+        "miss": 5,
+        "verdict": "Close"
       }
     ]
   },
