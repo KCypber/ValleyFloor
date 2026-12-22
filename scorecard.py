@@ -173,7 +173,8 @@ def check(items, today, fetch=actual):
         if not item or not item.get("predicted"):
             continue
         have = item.get("actual") or {}
-        if all(have.get(k) is not None for k in ("high", "low", "snow_in")):
+        # The last few days are read again even when complete: the snow log gets added to.
+        if back > 3 and all(have.get(k) is not None for k in ("high", "low", "snow_in")):
             continue
         measured = fetch(day)
         if measured:

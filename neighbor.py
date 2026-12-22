@@ -105,7 +105,8 @@ def parse_snow(text):
     up = re.search(r"Updated:\s*(\d{1,2})/(\d{1,2})/(\d{4})", text)
     if not yr or not up:
         return None
-    depth = re.search(r"Current Snow Depth:\s*([\d.]+)", text)
+    # The number sits under its label, with other columns of the page in between.
+    depth = re.search(r"Current Snow Depth:.*?(?<![\d.])(\d+(?:\.\d+)?)\s*[\"\u201d]", text[:text.find("Updated:")], re.S)
     new = {}
     for m in re.finditer(r"^\s*(\d{1,2})-([A-Z][a-z]{2})\s+([\d.]+|Trace|T)\b", text, re.M):
         mon = MONTHS.index(m[2].upper()) + 1
@@ -124,12 +125,11 @@ def snow_log():
 
 
 def snow_for(day, log=None):
-    """Snow that fell on `day`. He writes up the log first thing in the morning, so an entry
-    covers the 24 hours before it: the day's snow is the next morning's entry. None until
-    the log has been updated past that point (no entry then means no new snow)."""
+    """Snow that fell on `day`. Entries go by calendar day, and he adds to a day's number as
+    more falls (Dec 21, 2026 went from 3 to 8.8 inches), so a day only counts once the log
+    has been updated on a later day. No entry by then means no new snow."""
     log = log or snow_log()
-    nxt = day + timedelta(days=1)
-    return log["new"].get(nxt, 0.0) if log and log["updated"] >= nxt else None
+    return log["new"].get(day, 0.0) if log and log["updated"] > day else None
 
 
 def depth_now(today):
