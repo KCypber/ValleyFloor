@@ -6,9 +6,10 @@ from datetime import date, timedelta
 
 import requests
 
-key = os.environ.get("GOATCOUNTER_API_KEY")
+key = (os.environ.get("GOATCOUNTER_API_KEY") or "").strip().strip("'\"").removeprefix("Bearer ").strip()
 if not key:
     sys.exit("GOATCOUNTER_API_KEY isn't set in this repository's secrets yet.")
+print("TRAFFIC key length", len(key), "plain letters and numbers:", key.isalnum())
 code, days = os.environ.get("SITE_CODE") or "troutlakeweather", int(os.environ.get("DAYS") or 7)
 start, end = date.today() - timedelta(days=days - 1), date.today()
 
