@@ -5,7 +5,7 @@ on:
       script:
         description: Which check to run
         type: choice
-        options: [dryrun.py, look.py, scripts.py]
+        options: [dryrun.py, look.py, scripts.py, snowsites.py]
         default: dryrun.py
 jobs:
   dryrun:
