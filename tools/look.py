@@ -1,0 +1,24 @@
+"""Prints what the measuring stations say right now. Publishes nothing."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
+import neighbor, scorecard, station
+today = datetime.now(ZoneInfo("America/Los_Angeles")).date()
+y = today - timedelta(days=1)
+def show(name, fn):
+    try:
+        print("LOOK", name, fn())
+    except Exception as e:
+        print("LOOK", name, "failed", e)
+show("neighbor now", neighbor.latest)
+show("CW4887 now", station.latest)
+show("CW4887 today", lambda: [station.day_actual(d) for d in (today, y)])
+show("neighbor days", lambda: {str(k): v for k, v in neighbor.daily().items() if k >= today - timedelta(days=4)})
+def log():
+    l = neighbor.snow_log()
+    return {"updated": str(l["updated"]), "depth": l["depth_in"], "new": {str(k): v for k, v in list(l["new"].items())}}
+show("snow log", log)
+show("snow log file", lambda: neighbor._get("Trout%20Lake%20Snow%20Data.pdf").headers.get("Last-Modified"))
+show("NOAA yesterday", lambda: scorecard._noaa_actual(y))
+show("NOAA day before", lambda: scorecard._noaa_actual(y - timedelta(days=1)))
