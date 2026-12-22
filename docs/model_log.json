@@ -223,8 +223,178 @@
      "snow_in": 0.4
     }
    ]
+  },
+  "2026-12-22": {
+   "The Valley Floor (ours)": [
+    {
+     "date": "2026-12-22",
+     "high": null,
+     "low": null,
+     "snow_in": null
+    },
+    {
+     "date": "2026-12-23",
+     "high": null,
+     "low": 26,
+     "snow_in": null
+    },
+    {
+     "date": "2026-12-24",
+     "high": null,
+     "low": null,
+     "snow_in": null
+    }
+   ],
+   "Weather Service (NWS)": [
+    {
+     "date": "2026-12-22",
+     "high": 35,
+     "low": null,
+     "snow_in": 0.0
+    },
+    {
+     "date": "2026-12-23",
+     "high": 35,
+     "low": 25,
+     "snow_in": 0.7
+    },
+    {
+     "date": "2026-12-24",
+     "high": 38,
+     "low": 26,
+     "snow_in": null
+    }
+   ],
+   "European (ECMWF)": [
+    {
+     "date": "2026-12-22",
+     "high": 36,
+     "low": 29,
+     "snow_in": 0.0
+    },
+    {
+     "date": "2026-12-23",
+     "high": 38,
+     "low": 30,
+     "snow_in": 0.4
+    },
+    {
+     "date": "2026-12-24",
+     "high": 40,
+     "low": 31,
+     "snow_in": 6.8
+    }
+   ],
+   "American (GFS)": [
+    {
+     "date": "2026-12-22",
+     "high": 36,
+     "low": 21,
+     "snow_in": 0.0
+    },
+    {
+     "date": "2026-12-23",
+     "high": 36,
+     "low": 32,
+     "snow_in": 0.0
+    },
+    {
+     "date": "2026-12-24",
+     "high": 36,
+     "low": 32,
+     "snow_in": 0.0
+    }
+   ],
+   "Canadian (GEM)": [
+    {
+     "date": "2026-12-22",
+     "high": 36,
+     "low": 21,
+     "snow_in": 0.0
+    },
+    {
+     "date": "2026-12-23",
+     "high": 32,
+     "low": 24,
+     "snow_in": 0.7
+    },
+    {
+     "date": "2026-12-24",
+     "high": 38,
+     "low": 28,
+     "snow_in": 0.5
+    }
+   ],
+   "High-res (HRRR)": [
+    {
+     "date": "2026-12-22",
+     "high": 37,
+     "low": 16,
+     "snow_in": 0.0
+    },
+    {
+     "date": "2026-12-23",
+     "high": null,
+     "low": null,
+     "snow_in": null
+    },
+    {
+     "date": "2026-12-24",
+     "high": null,
+     "low": null,
+     "snow_in": null
+    }
+   ],
+   "Google (WeatherNext)": [
+    {
+     "date": "2026-12-21",
+     "high": 31,
+     "low": 24,
+     "snow_in": 4.0
+    },
+    {
+     "date": "2026-12-22",
+     "high": 34,
+     "low": 24,
+     "snow_in": 0.7
+    },
+    {
+     "date": "2026-12-23",
+     "high": 33,
+     "low": 27,
+     "snow_in": 5.4
+    }
+   ]
   }
  },
- "scores": {},
+ "scores": {
+  "2026-12-21": {
+   "Weather Service (NWS)": {
+    "high": -3,
+    "low": -5,
+    "snow_in": 3.6
+   },
+   "European (ECMWF)": {
+    "high": -1,
+    "low": 0,
+    "snow_in": 2.1
+   },
+   "Canadian (GEM)": {
+    "high": 1,
+    "low": -7,
+    "snow_in": 3.9
+   },
+   "High-res (HRRR)": {
+    "high": -1,
+    "low": -8,
+    "snow_in": 2.3
+   },
+   "Google (WeatherNext)": {
+    "high": -4,
+    "low": -6,
+    "snow_in": 2.2
+   }
+  }
+ },
  "low_duel": null
 }
