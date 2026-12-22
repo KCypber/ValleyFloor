@@ -3,7 +3,7 @@
 SITE_NAME = "The Valley Floor"
 # Shown on the terms of use page.
 OPERATOR_NAME = "a Trout Lake resident"     # e.g. your name
-CONTACT_EMAIL = "your-email@example.com"
+CONTACT_EMAIL = "hello@troutlakeweather.com"
 TERMS_UPDATED = "December 19, 2026"
 TOWN = "Trout Lake"
 REGION = "Klickitat County, Washington"
@@ -11,7 +11,7 @@ LAT, LON = 45.9993, -121.5281          # Trout Lake, WA
 TOWN_ELEVATION_FT = 1950
 
 # Weather.gov asks every caller to identify itself with a contact address.
-USER_AGENT = "TroutLakeWeather (your-email@example.com)"
+USER_AGENT = "TroutLakeWeather (hello@troutlakeweather.com)"
 
 # Neighbors' backyard stations on Weather Underground (station IDs from
 # wunderground.com, e.g. "KWATROUT12"). Leave empty until you have permission.

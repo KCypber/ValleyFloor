@@ -26,3 +26,8 @@ import io, pypdf
 raw = neighbor._get("Trout%20Lake%20Snow%20Data.pdf").content
 for l in pypdf.PdfReader(io.BytesIO(raw)).pages[0].extract_text(extraction_mode="layout").splitlines()[:90]:
     if l.strip(): print("LOOK|", l)
+import requests
+for d in ("troutlakeweather.com", "parkdaleweather.com"):
+    for t in ("MX", "TXT"):
+        r = requests.get("https://dns.google/resolve", params={"name": d, "type": t}, timeout=30).json()
+        print("LOOK mail", d, t, [a["data"] for a in r.get("Answer", [])])
