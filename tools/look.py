@@ -22,3 +22,7 @@ show("snow log", log)
 show("snow log file", lambda: neighbor._get("Trout%20Lake%20Snow%20Data.pdf").headers.get("Last-Modified"))
 show("NOAA yesterday", lambda: scorecard._noaa_actual(y))
 show("NOAA day before", lambda: scorecard._noaa_actual(y - timedelta(days=1)))
+import io, pypdf
+raw = neighbor._get("Trout%20Lake%20Snow%20Data.pdf").content
+for l in pypdf.PdfReader(io.BytesIO(raw)).pages[0].extract_text(extraction_mode="layout").splitlines()[:90]:
+    if l.strip(): print("LOOK|", l)
