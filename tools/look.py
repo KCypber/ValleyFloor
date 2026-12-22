@@ -20,6 +20,15 @@ def log():
     return {"updated": str(l["updated"]), "depth": l["depth_in"], "new": {str(k): v for k, v in list(l["new"].items())}}
 show("snow log", log)
 show("snow log file", lambda: neighbor._get("Trout%20Lake%20Snow%20Data.pdf").headers.get("Last-Modified"))
+import snow
+show("other snow depths", lambda: [(w, i, str(t)) for w, i, t in snow.public_town_depths()])
+def quiet():
+    neighbor.depth_now = lambda t: None
+    snow.snotel = lambda t: []
+    snow.forecast_snow_level = lambda g, t: []
+    o = snow.gather({}, today, None)
+    return o["town_depth_in"], o.get("town_depth_by")
+show("if the neighbor went quiet", quiet)
 show("NOAA yesterday", lambda: scorecard._noaa_actual(y))
 show("NOAA day before", lambda: scorecard._noaa_actual(y - timedelta(days=1)))
 import io, pypdf

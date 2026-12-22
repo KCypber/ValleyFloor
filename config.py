@@ -138,3 +138,7 @@ TOWN_STATION = "C4887"
 
 # Neighbor's station and snow log, used with his permission.
 NEIGHBOR_URL = "https://deardenweather.com/"
+
+# Other people who measure snow in town, shared through NOAA. Used in this order when the
+# neighbor's log is quiet. WA-KL-7 is a CoCoRaHS volunteer; we never look up or name them.
+TOWN_SNOW_BACKUPS = [("the ranger station", "MTAW1"), ("a volunteer observer", "WA-KL-7")]

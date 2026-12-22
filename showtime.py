@@ -74,7 +74,7 @@ def on_the_ground(data, items, today, morning_low=None):
            "lowest_so_far_this_morning": morning_low}
     if snow.get("town_depth_in") is not None:
         out["snow_depth_in_town_inches"] = snow["town_depth_in"]
-        out["snow_depth_is"] = ("measured by a neighbor" if snow.get("town_depth_source") == "measured"
+        out["snow_depth_is"] = (f'measured by {snow.get("town_depth_by") or "a neighbor"}' if snow.get("town_depth_source") == "measured"
                                 else "an estimate, so say 'about' or 'roughly'")
     by = {i["date"]: i.get("actual") or {} for i in items}
     y = by.get((today - timedelta(days=1)).isoformat()) or {}

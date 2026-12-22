@@ -10,7 +10,7 @@ Two parts:
    freezing level is right now.
 """
 
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 import requests
 
@@ -188,6 +188,35 @@ def park_depths(town_depth, sites):
     return out
 
 
+def _noaa_depth(station, when):
+    """Newest snow depth from NOAA's 6-hourly snow reports at or before `when`: (inches, feet, time)."""
+    when = when.astimezone(timezone.utc)
+    t = when.replace(hour=when.hour // 6 * 6, minute=0, second=0, microsecond=0)
+    for _ in range(4):
+        r = requests.get("https://www.nohrsc.noaa.gov/nsa/discussions_text/Northwest/snowdepth/"
+                         f"{t:%Y%m}/snowdepth_{t:%Y%m%d%H}_e.txt",
+                         headers={"User-Agent": config.USER_AGENT}, timeout=60)
+        if r.ok:
+            for line in r.text.splitlines():
+                p = line.split("|")
+                if len(p) > 7 and p[0] == station and p[5] == "snowdepth" and p[8] == "in":
+                    at = datetime.strptime(p[6], "%Y-%m-%d %H").replace(tzinfo=timezone.utc)
+                    if when - at <= timedelta(hours=26) and 0 <= float(p[7]) <= 400:
+                        return float(p[7]), int(p[4].split()[0]), at
+        t -= timedelta(hours=6)
+    return None
+
+
+def public_town_depths(now=None):
+    """Snow on the ground at the two public measuring spots in town: [(who, inches, when)]."""
+    now, out = now or datetime.now(timezone.utc), []
+    for who, station in config.TOWN_SNOW_BACKUPS:
+        got = _noaa_depth(station, now)
+        if got:
+            out.append((who, round(got[0], 1), got[2]))
+    return out
+
+
 def gather(grid, today, town_temp_f):
     out = {"forecast": forecast_snow_level(grid, today), "snotel": [], "observed": None,
            "town_depth_in": None, "park_depth_in": {}}
@@ -205,6 +234,19 @@ def gather(grid, today, town_temp_f):
             print(f"Town snow depth measured by a neighbor: {depth}\"")
     except Exception as e:
         print(f"Neighbor's snow depth unavailable ({e}).")
+    try:                                        # the ranger station and a volunteer observer
+        others = public_town_depths()
+        for who, inches, at in others:
+            print(f"Town snow depth, {who}: {inches}\" at {at:%b %-d %H}:00 UTC")
+        if depth is None and others:
+            who, depth, _ = others[0]
+            out["town_depth_source"] = "measured"
+            out["town_depth_by"] = who
+            print(f"Using {who} for the town snow depth.")
+        elif depth is not None and others and all(abs(depth - o[1]) > max(6, depth / 2) for o in others):
+            print("CHECK: the neighbor's snow depth is far from the other measurements in town.")
+    except Exception as e:
+        print(f"Public town snow depths unavailable ({e}).")
     try:
         if depth is None:
             depth, _ = town_snow_depth(today)       # NOAA's measured depth: often days late
