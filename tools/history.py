@@ -1,7 +1,6 @@
 """Collects past day-ahead forecasts and past measurements for the weights test, as one compact
 block in the run log. Publishes nothing."""
-import base64, json, lzma, time, sys
-from concurrent.futures import ThreadPoolExecutor
+import base64, json, lzma, os, time, sys
 from datetime import date, datetime, timedelta
 import requests
 UA = {"User-Agent": "TroutLakeWeather (hello@troutlakeweather.com)"}
@@ -14,7 +13,7 @@ MODELS = {"ecmwf_ifs": date(2025, 7, 1), "ecmwf_ifs025": START, "ecmwf_aifs025_s
 def get(url, **kw):
     for w in (5, 20, 60, 90, 120, None):
         try:
-            r = requests.get(url, headers=UA, timeout=90, **kw)
+            r = requests.get(url, headers=UA, timeout=100, **kw)
             if r.ok: return r
             why = f"{r.status_code} {r.text[:100]}"
             if r.status_code == 400: break
@@ -54,13 +53,9 @@ def one(job):
         a = b + timedelta(days=1)
     P("got", site, m, len(res[1]), len(res[2])); return f"{site}|{m}", res
 D = {"f": {}, "obs": {}}
+WHAT = os.environ["WHAT"]
 def acis(sid, el): 
     r = requests.post("https://data.rcc-acis.org/StnData", json={"sid": sid, "sdate": START.isoformat(), "edate": END.isoformat(), "elems": [{"name": n, "add": "t"} for n in el]}, timeout=90); return r.json()["data"]
-D["obs"]["ranger"] = acis("USC00455659", ("maxt", "mint", "pcpn", "snow"))
-D["obs"]["coco"] = acis("US1WAKL0007", ("snow", "snwd", "pcpn"))
-sys.path.insert(0, ".")
-import neighbor
-D["obs"]["neighbor"] = {str(k): [v["high"], v["morning_low"]] for k, v in neighbor.daily().items()}
 def agri():
     by = {}; a = START
     while a <= END:
@@ -75,8 +70,15 @@ def agri():
         except Exception as e: P("usbr miss", a, e)
         a = b + timedelta(days=1)
     return {d: [max(v for _, v in r) if len({h for h, _ in r}) >= 23 else None, min((v for h, v in r if h <= 9), default=None) if len({h for h, _ in r if h <= 9}) == 10 else None] for d, r in by.items()}
-with ThreadPoolExecutor(3) as ex:
-    ag = ex.submit(agri); D["f"] = dict(ex.map(one, [(s, m) for s in SITES for m in MODELS])); D["obs"]["agrimet"] = ag.result()
-P("obs", {k: len(v) for k, v in D["obs"].items()})
+if WHAT == "town":
+    D["obs"]["ranger"] = acis("USC00455659", ("maxt", "mint", "pcpn", "snow"))
+    D["obs"]["coco"] = acis("US1WAKL0007", ("snow", "snwd", "pcpn"))
+    sys.path.insert(0, ".")
+    import neighbor
+    D["obs"]["neighbor"] = {str(k): [v["high"], v["morning_low"]] for k, v in neighbor.daily().items()}
+elif WHAT == "agrimet":
+    D["obs"]["agrimet"] = agri()
+else:
+    k, v = one(tuple(WHAT.split("|"))); D["f"][k] = v
 s = base64.b64encode(lzma.compress(json.dumps(D, separators=(",", ":")).encode())).decode(); P("size", len(s))
 for i in range(0, len(s), 4000): print("BLOB", s[i:i + 4000])
