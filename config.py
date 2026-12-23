@@ -142,3 +142,8 @@ NEIGHBOR_URL = "https://deardenweather.com/"
 # Other people who measure snow in town, shared through NOAA. Used in this order when the
 # neighbor's log is quiet. WA-KL-7 is a CoCoRaHS volunteer; we never look up or name them.
 TOWN_SNOW_BACKUPS = [("the ranger station", "MTAW1"), ("a volunteer observer", "WA-KL-7")]
+
+# Our own highs and lows (blend.py): where they're checked, and what they're called in the log.
+OUR_NAME = "The Valley Floor (ours)"
+BLEND_LATLON = (LAT, LON)
+BLEND_STATION = "neighbor"

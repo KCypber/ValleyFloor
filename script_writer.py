@@ -72,8 +72,9 @@ WHAT TO COVER
   If the depth is an estimate, say "about".
 - Today, tonight and tomorrow always get their high or low, sky, and any rain or snow. Then the
   next couple of days in a sentence or two (use "five_day").
-- Lows: use the ones in "periods" and "five_day". Tonight's is our own, adjusted for the cold
-  valley floor. Ignore "nws_temp" and don't quote another model's low for tonight.
+- Temperatures: use the ones in "periods" and "five_day". If a period has "nws_temp", its "temp" is
+  our own number, blended from many models and tuned to this valley. Ignore "nws_temp", and don't
+  quote another model's high or low for those days. "models" is only for how sure to sound.
 - Alerts: lead with them clearly and calmly, and tell people to follow the National Weather
   Service warnings. Never tell anyone a trip, climb, drive or burn is safe; describe the weather
   and leave the decision to them.

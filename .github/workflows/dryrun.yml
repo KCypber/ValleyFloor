@@ -5,8 +5,8 @@ on:
       script:
         description: Which check to run
         type: choice
-        options: [dryrun.py, look.py, scripts.py, snowdays.py]
-        default: dryrun.py
+        options: [look.py, blendtest.py, scripts.py, snowdays.py]
+        default: blendtest.py
 jobs:
   dryrun:
     runs-on: ubuntu-latest

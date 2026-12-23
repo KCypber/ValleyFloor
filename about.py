@@ -94,7 +94,7 @@ page. See the <a href="terms.html">terms of use</a> for the details.</p>
 <h2>Where the data comes from</h2>
 <ul class="src">
  <li>Forecasts and alerts: <a href="https://www.weather.gov/pqr/">National Weather Service</a></li>
- <li>Forecast models: <a href="https://open-meteo.com">Open-Meteo</a> (ECMWF, GFS, GEM, HRRR) and Google Weather</li>
+ <li>Forecast models: <a href="https://open-meteo.com">Open-Meteo</a> (ECMWF, GFS, HRRR, NBM, GEM, ICON, UK Met Office) and Google Weather</li>
  <li>Mountain snow sensors: <a href="https://www.nrcs.usda.gov/wps/portal/wcc/home/">USDA SNOTEL</a></li>
  <li>Weather records: <a href="https://www.ncei.noaa.gov">NOAA NCEI</a>, Mount Adams Ranger Station</li>
  <li>Trout Lake temperature, barometer and measured snow: a neighbor's weather station, used with permission</li>
