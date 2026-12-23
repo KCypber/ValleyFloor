@@ -11,14 +11,14 @@ jobs:
     timeout-minutes: 40
     strategy:
       fail-fast: false
-      max-parallel: 12
+      max-parallel: 15
       matrix:
-        what: ["town", "agrimet", "TL|ecmwf_ifs", "TL|ecmwf_ifs025", "TL|ecmwf_aifs025_single", "TL|gfs_global", "TL|gfs_graphcast025", "TL|gem_seamless", "TL|ncep_hrrr_conus", "TL|ncep_nbm_conus", "TL|icon_seamless", "TL|ukmo_seamless", "PD|ecmwf_ifs", "PD|ecmwf_ifs025", "PD|ecmwf_aifs025_single", "PD|gfs_global", "PD|gfs_graphcast025", "PD|gem_seamless", "PD|ncep_hrrr_conus", "PD|ncep_nbm_conus", "PD|icon_seamless", "PD|ukmo_seamless"]
+        what: ["2025-10", "2025-11", "2025-12", "2026-1", "2026-2", "2026-3", "2026-4", "2026-5", "2026-6", "2026-7", "2026-8", "2026-9", "2026-10", "2026-11", "2026-12"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q -r requirements.txt
-      - run: python tools/history.py
+      - run: pip install -q -r requirements.txt eccodes eccodeslib
+      - run: python tools/ndfd.py
         env:
           WHAT: ${{ matrix.what }}
