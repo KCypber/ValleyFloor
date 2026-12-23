@@ -1,5 +1,56 @@
 [
   {
+    "date": "2026-12-23",
+    "script": "Snow's coming tonight, but the fog gets the first shift. Here's your Floorcast for Wednesday, December twenty-third.\n\nAt five thirty-one, it was twenty-eight degrees in town, with a foot of snow on the ground. Yesterday morning I called for twenty-two. We got fourteen. The thermometer didn't consult me. Misses like that are why we built this forecast: to learn from ours and the big outfits', and get you a better one.\n\nThis morning, freezing fog can glaze the windshield, with cold air trapped under a lid of warmer air.\n\nThis afternoon, thirty-five, mostly cloudy, maybe some rain or snow. Mount Adams has a good chance of growing a cap cloud.\n\nThis evening, snow fills in and continues overnight, two to four inches in town, low twenty-eight.\n\nTomorrow, snow turns to a rain-snow mix, high thirty-six. The snow level climbs from two thousand feet to thirty-five hundred. Totals are a tough call: anywhere from three to nine inches.\n\nChristmas is thirty-nine and mixed. Saturday, another inch.\n\nThat's the weather from the valley floor. Have a good one, neighbors.",
+    "headline": "Wednesday: 35\u00b0F",
+    "alerts": [],
+    "predicted": {
+      "high": 35,
+      "low": 28,
+      "snow_in": 0.7
+    },
+    "video_url": null,
+    "audio": "floorcast.mp3",
+    "cues": [
+      {
+        "says": "twenty-eight degrees in town",
+        "icon": "\ud83c\udf21\ufe0f",
+        "label": "Right now",
+        "value": "28\u00b0"
+      },
+      {
+        "says": "This afternoon, thirty-five",
+        "icon": "\u2601\ufe0f",
+        "label": "Today's high",
+        "value": "35\u00b0"
+      },
+      {
+        "says": "two to four inches",
+        "icon": "\u2744\ufe0f",
+        "label": "Tonight's snow",
+        "value": "2\u20134\" snow"
+      },
+      {
+        "says": "low twenty-eight",
+        "icon": "\ud83c\udf19",
+        "label": "Tonight's low",
+        "value": "28\u00b0"
+      },
+      {
+        "says": "high thirty-six",
+        "icon": "\ud83c\udf28\ufe0f",
+        "label": "Tomorrow",
+        "value": "36\u00b0 / 30\u00b0 \u00b7 Snow"
+      },
+      {
+        "says": "Christmas is thirty-nine",
+        "icon": "\ud83c\udf84",
+        "label": "Christmas",
+        "value": "39\u00b0 / 28\u00b0 \u00b7 Rain & Snow"
+      }
+    ]
+  },
+  {
     "date": "2026-12-22",
     "script": "Good morning! Here's your Floorcast for Tuesday, December twenty-second. Yesterday I said three inches of snow and we got nearly nine. I own that one.\n\nOur station on the valley floor is reading seventeen degrees right now. Today is mostly sunny, with a high near thirty-five. Tonight brings freezing fog and a low of twenty-six.\n\nTomorrow: high thirty-five, low twenty-eight, foggy, with maybe an inch of snow in town. The models disagree, anywhere from none to six inches. Snow arrives Wednesday night and sticks around Thursday.\n\nAir mixing is so-so today, and an inversion is likely tomorrow. Air quality is thirty-eight, Good.\n\nSurprise Lakes has fifty-nine inches, eighty percent of normal.\n\nOn this day, the record low was nine below zero, in 1983.\n\nThat's the weather from the valley floor. Have a good one, neighbors.",
     "headline": "This Afternoon: 35\u00b0F",
@@ -53,6 +104,29 @@
         "icon": "\ud83c\udfc6",
         "label": "Record low",
         "value": "-9\u00b0 \u00b7 1983"
+      }
+    ],
+    "actual": {
+      "high": 36,
+      "low": 14,
+      "precip_in": 0.08,
+      "snow_in": null,
+      "source": "a neighbor's weather station in Trout Lake"
+    },
+    "score": [
+      {
+        "what": "Tuesday's high",
+        "forecast": 35,
+        "actual": 36,
+        "miss": 1,
+        "verdict": "Nailed it"
+      },
+      {
+        "what": "Tuesday morning's low",
+        "forecast": 22,
+        "actual": 14,
+        "miss": -8,
+        "verdict": "Missed by 8\u00b0"
       }
     ]
   },
