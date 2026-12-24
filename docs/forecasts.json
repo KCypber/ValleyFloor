@@ -1,5 +1,62 @@
 [
   {
+    "date": "2026-12-24",
+    "script": "The snow's about to go soggy. By midmorning, rain starts mixing in, and that slushy pattern hangs around through Saturday. Here's your Floorcast for Thursday, December twenty-fourth.\n\nAt five thirty-one, it was thirty-one degrees in town, with ten inches on the ground. Yesterday's high beat my forecast by two degrees, and the inch I hinted at never showed. The shovel didn't complain.\n\nIt gets its turn today: about three inches in town, wet and heavy, with a high of thirty-seven. The snow level starts near town and climbs to around thirty-five hundred feet.\n\nTonight, more rain and snow, but little sticks. Low thirty.\n\nChristmas Day looks sloppy, mainly before early afternoon. The models are split on the high, thirty-six to forty-two. I'm going with thirty-nine, and hardly any new snow.\n\nSaturday brings another inch or two, thirty-seven degrees. Sunday, it finally starts to ease.\n\nThat's the weather from the valley floor. Have a good one, neighbors.",
+    "headline": "Thursday: 37\u00b0F",
+    "alerts": [],
+    "predicted": {
+      "high": 37,
+      "low": 30,
+      "snow_in": 3.0
+    },
+    "video_url": null,
+    "audio": "floorcast.mp3",
+    "cues": [
+      {
+        "says": "thirty-one degrees in town",
+        "icon": "\ud83c\udf21\ufe0f",
+        "label": "Right now",
+        "value": "31\u00b0"
+      },
+      {
+        "says": "about three inches in town",
+        "icon": "\u2744\ufe0f",
+        "label": "Today's snow",
+        "value": "3\" snow"
+      },
+      {
+        "says": "high of thirty-seven",
+        "icon": "\u2600\ufe0f",
+        "label": "Today's high",
+        "value": "37\u00b0"
+      },
+      {
+        "says": "climbs to around thirty-five hundred feet",
+        "icon": "\ud83c\udfd4\ufe0f",
+        "label": "Snow level",
+        "value": "1,700\u20133,300 ft"
+      },
+      {
+        "says": "Low thirty",
+        "icon": "\ud83c\udf19",
+        "label": "Tonight's low",
+        "value": "30\u00b0"
+      },
+      {
+        "says": "I'm going with thirty-nine",
+        "icon": "\ud83c\udf27\ufe0f",
+        "label": "Christmas Day",
+        "value": "39\u00b0 / 29\u00b0 \u00b7 Rain & Snow"
+      },
+      {
+        "says": "another inch or two",
+        "icon": "\ud83c\udf28\ufe0f",
+        "label": "Saturday",
+        "value": "37\u00b0 \u00b7 1\u20132\" snow"
+      }
+    ]
+  },
+  {
     "date": "2026-12-23",
     "script": "Snow's coming tonight, but the fog gets the first shift. Here's your Floorcast for Wednesday, December twenty-third.\n\nAt five thirty-one, it was twenty-eight degrees in town, with a foot of snow on the ground. Yesterday morning I called for twenty-two. We got fourteen. The thermometer didn't consult me. Misses like that are why we built this forecast: to learn from ours and the big outfits', and get you a better one.\n\nThis morning, freezing fog can glaze the windshield, with cold air trapped under a lid of warmer air.\n\nThis afternoon, thirty-five, mostly cloudy, maybe some rain or snow. Mount Adams has a good chance of growing a cap cloud.\n\nThis evening, snow fills in and continues overnight, two to four inches in town, low twenty-eight.\n\nTomorrow, snow turns to a rain-snow mix, high thirty-six. The snow level climbs from two thousand feet to thirty-five hundred. Totals are a tough call: anywhere from three to nine inches.\n\nChristmas is thirty-nine and mixed. Saturday, another inch.\n\nThat's the weather from the valley floor. Have a good one, neighbors.",
     "headline": "Wednesday: 35\u00b0F",
@@ -47,6 +104,37 @@
         "icon": "\ud83c\udf84",
         "label": "Christmas",
         "value": "39\u00b0 / 28\u00b0 \u00b7 Rain & Snow"
+      }
+    ],
+    "actual": {
+      "high": 37,
+      "low": 25,
+      "precip_in": 0.02,
+      "snow_in": 0.0,
+      "source": "a neighbor's weather station in Trout Lake"
+    },
+    "score": [
+      {
+        "what": "Wednesday's high",
+        "forecast": 35,
+        "actual": 37,
+        "miss": 2,
+        "verdict": "Nailed it"
+      },
+      {
+        "what": "Wednesday morning's low",
+        "forecast": 26,
+        "actual": 25,
+        "miss": -1,
+        "verdict": "Nailed it"
+      },
+      {
+        "what": "Wednesday's snow in town",
+        "forecast": 0.7,
+        "actual": 0.0,
+        "miss": -0.7,
+        "unit": "in",
+        "verdict": "Nailed it"
       }
     ]
   },
