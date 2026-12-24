@@ -239,7 +239,8 @@ def gather(grid, today, town_temp_f):
         for who, inches, at in others:
             print(f"Town snow depth, {who}: {inches}\" at {at:%b %-d %H}:00 UTC")
         if depth is None and others:
-            who, depth, _ = others[0]
+            who, depth, at = others[0]
+            out["town_depth_at"] = at
             out["town_depth_source"] = "measured"
             out["town_depth_by"] = who
             print(f"Using {who} for the town snow depth.")

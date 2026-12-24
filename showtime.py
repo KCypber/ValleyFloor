@@ -2,7 +2,8 @@
 ground in town, and the check it has to pass before it's recorded."""
 
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 import config
 
@@ -66,6 +67,10 @@ def miss_line(data, past):
     return "  Don't explain today how we learn from misses; that gets said only once in a while."
 
 
+def by_day(items, day):
+    return next((i.get("actual") or {} for i in items if i["date"] == day.isoformat()), {})
+
+
 def on_the_ground(data, items, today, morning_low=None):
     """What it's really like in town: measured where we can, labeled when it's an estimate."""
     snow = data.get("snow") or {}
@@ -76,6 +81,13 @@ def on_the_ground(data, items, today, morning_low=None):
         out["snow_depth_in_town_inches"] = snow["town_depth_in"]
         out["snow_depth_is"] = (f'measured by {snow.get("town_depth_by") or "a neighbor"}' if snow.get("town_depth_source") == "measured"
                                 else "an estimate, so say 'about' or 'roughly'")
+        at = snow.get("town_depth_at")
+        if at and datetime.now(timezone.utc) - at > timedelta(hours=6):
+            when = at.astimezone(ZoneInfo("America/Los_Angeles"))
+            out["snow_depth_was_read"] = (f"{when:%A} at {when:%-I %p}. That's old: say when it was read, never 'now', "
+                                          "and don't count any snow since then")
+    if today.month in (10, 11, 12, 1, 2, 3, 4) and (by_day(items, today - timedelta(days=1))).get("snow_in") is None:
+        out["yesterday_snow"] = "not measured yet, so don't say how much fell or that none did"
     by = {i["date"]: i.get("actual") or {} for i in items}
     y = by.get((today - timedelta(days=1)).isoformat()) or {}
     out["yesterday_measured"] = {k: y.get(k) for k in ("high", "low", "snow_in") if y.get(k) is not None}

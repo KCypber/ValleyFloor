@@ -110,7 +110,7 @@
       "high": 37,
       "low": 25,
       "precip_in": 0.02,
-      "snow_in": 0.0,
+      "snow_in": null,
       "source": "a neighbor's weather station in Trout Lake"
     },
     "score": [
@@ -126,14 +126,6 @@
         "forecast": 26,
         "actual": 25,
         "miss": -1,
-        "verdict": "Nailed it"
-      },
-      {
-        "what": "Wednesday's snow in town",
-        "forecast": 0.7,
-        "actual": 0.0,
-        "miss": -0.7,
-        "unit": "in",
         "verdict": "Nailed it"
       }
     ]

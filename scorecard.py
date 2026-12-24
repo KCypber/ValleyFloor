@@ -104,7 +104,20 @@ def _noaa_actual(day):
 
     def pick(i):
         return num(nxt, i) if morning(nxt, i) or morning(same, i) else num(same, i)
-    out = {"high": pick(0), "low": num(same, 1), "precip_in": pick(2), "snow_in": pick(3),
+
+    def snowfall():
+        """Snow for the whole day. An afternoon reading can't see what falls that evening (Dec 23,
+        2026: 0 inches at 2:30pm, 3 inches overnight), so it only counts when the next one is 0 too."""
+        s, n = num(same, 3), num(nxt, 3)
+        if morning(nxt, 3) or morning(same, 3):
+            return n
+        try:
+            if int(same[3][1]) >= 22:
+                return s
+        except (TypeError, ValueError, IndexError):
+            pass
+        return 0.0 if s == 0 and n == 0 else None
+    out = {"high": pick(0), "low": num(same, 1), "precip_in": pick(2), "snow_in": snowfall(),
            "source": "Mount Adams Ranger Station (NOAA)"}
     return out if any(out[k] is not None for k in ("high", "low", "snow_in")) else None
 
