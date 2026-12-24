@@ -30,7 +30,10 @@ def ground(data, items, today):
         morning_low = (neighbor.daily().get(today) or {}).get("low")
     except Exception as e:
         print(f"This morning's low unavailable ({e}).")
-    return showtime.on_the_ground(data, items, today, morning_low)
+    out = showtime.on_the_ground(data, items, today, morning_low)
+    if os.environ.get("GROUND_REPORT", "").strip():
+        out["eyewitness_report_from_town"] = os.environ["GROUND_REPORT"].strip()[:400]
+    return out
 
 
 def main():

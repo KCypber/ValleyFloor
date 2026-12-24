@@ -28,6 +28,7 @@ def forecast_snow_level(grid, today):
     snowfall = _expand(grid.get("snowfallAmount", {}).get("values"), lambda v: v / 25.4,
                        spread=True)
     out = []
+    now = datetime.now(TZ).replace(minute=0, second=0, microsecond=0)
     for offset, label in ((0, "Today"), (1, "Tomorrow")):
         day = today + timedelta(days=offset)
         hrs = [h for h in level if h.date() == day]
@@ -38,7 +39,9 @@ def forecast_snow_level(grid, today):
             "day": label,
             "lowest_ft": round(min(level[h] for h in hrs), -2),
             "highest_ft": round(max(level[h] for h in hrs), -2),
-            "town_snow_in": round(snow_in_town, 1),
+            "town_snow_in": round(snow_in_town, 1),         # the whole day, midnight to midnight
+            "town_snow_still_to_come_in": round(sum(v for h, v in snowfall.items() if h.date() == day
+                                                    and h >= now), 1),
             "town_elevation_ft": config.TOWN_ELEVATION_FT,
         })
     return out

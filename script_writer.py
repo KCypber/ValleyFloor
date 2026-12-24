@@ -81,6 +81,10 @@ WHAT TO COVER
 - The current temperature ALWAYS comes with the time in "measured_at", because people listen later in the
   day: "right now, at four thirty-one, it's seventeen degrees". Never say "right now" without the time.
 - Readings from the station here beat the regional forecast for what's happening right now.
+- "eyewitness_report_from_town", if there is one, is what someone here saw this morning. It's newer than
+  the measured numbers, so lead the on-the-ground part with it, and say "about". Don't say who reported it.
+- For snow later today use "town_snow_still_to_come_in", never "town_snow_in", which counts what fell
+  since midnight too.
 - Snow or rain coming: how much in town, and where the snow level sits, to the nearest 500 feet.
 - "models": if "agree" is false, say it's a tough call and give the range. If they agree, say so briefly
   or not at all. Never list models.

@@ -352,7 +352,10 @@ def _mountain(data):
     chips = ""
     for f in sn.get("forecast", []):
         if f["town_snow_in"]:
-            chips += f'<span class="chip">❄️ {f["day"]} in town: {f["town_snow_in"]:.0f}"</span>'
+            left = f.get("town_snow_still_to_come_in")
+            more = (f' ({"about " + format(left, ".0f") + chr(34) if left >= 1 else "under 1" + chr(34)} still to come)'
+                    if f["day"] == "Today" and left is not None and f["town_snow_in"] - left >= 1 else "")
+            chips += f'<span class="chip">❄️ {f["day"]} in town: {f["town_snow_in"]:.0f}"{more}</span>'
     for s in sn.get("snotel", []):
         bits = []
         if s.get("snow_depth_in") is not None:
