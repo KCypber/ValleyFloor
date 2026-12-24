@@ -14,7 +14,8 @@ This is also the raw material for teaching the forecast about the valley later.
 """
 
 import os
-from datetime import timedelta
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -132,16 +133,32 @@ def _neighbor_actual(day):
         return None
 
 
-def actual(day):
-    """Best measurement for each number: the neighbor's station and snow log, then the backups."""
+SNOW_WAIT_DAYS = 4
+
+
+def actual(day, today=None):
+    """Best measurement for each number: the neighbor's station and snow log, then the backups.
+    Snow is always the neighbor's number. If his log hasn't covered a day yet we wait for it, and
+    only borrow the ranger station's after a few days ("snow_from" marks it, so his can replace it)."""
+    today = today or datetime.now(ZoneInfo("America/Los_Angeles")).date()
     sources = [x for x in (_neighbor_actual(day), _wu_actual(day), _station_actual(day), _noaa_actual(day)) if x]
     if not sources:
         return None
     out = dict(sources[0])
     for x in sources[1:]:
-        for k in ("high", "low", "precip_in", "snow_in"):
+        for k in ("high", "low", "precip_in"):
             if out.get(k) is None:
                 out[k] = x.get(k)
+    try:
+        import neighbor
+        out["snow_in"] = neighbor.snow_for(day)
+    except Exception as e:
+        print(f"Neighbor's snow log unavailable ({e}).")
+        out["snow_in"] = None
+    if out["snow_in"] is None and (today - day).days >= SNOW_WAIT_DAYS:
+        out["snow_in"] = next((x["snow_in"] for x in sources if x.get("snow_in") is not None), None)
+        if out["snow_in"] is not None:
+            out["snow_from"] = "backup"
     return out
 
 
@@ -187,13 +204,15 @@ def check(items, today, fetch=actual):
             continue
         have = item.get("actual") or {}
         # The last few days are read again even when complete: the snow log gets added to.
-        if back > 3 and all(have.get(k) is not None for k in ("high", "low", "snow_in")):
+        if back > 3 and have.get("snow_from") != "backup" and all(have.get(k) is not None for k in ("high", "low", "snow_in")):
             continue
         measured = fetch(day)
         if measured:
             for k in ("high", "low", "precip_in", "snow_in"):      # keep what we had; only snow is revised
                 if measured.get(k) is None or (k != "snow_in" and have.get(k) is not None):
                     measured[k] = have.get(k)
+                    if k == "snow_in" and have.get("snow_from"):
+                        measured["snow_from"] = have["snow_from"]
             item["actual"] = measured
             item["score"] = _rows(item, before, measured, day)
             print(f"Measured {day}: high {measured['high']}, low {measured['low']}, "
