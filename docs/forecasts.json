@@ -185,14 +185,14 @@
         "forecast": 37,
         "actual": 34,
         "miss": -3,
-        "verdict": "Nailed it"
+        "verdict": "Close"
       },
       {
         "what": "Thursday morning's low",
         "forecast": 28,
         "actual": 31,
         "miss": 3,
-        "verdict": "Nailed it"
+        "verdict": "Close"
       }
     ]
   },
@@ -343,10 +343,10 @@
       },
       {
         "what": "Tuesday morning's low",
-        "forecast": 22,
+        "forecast": 23,
         "actual": 14,
-        "miss": -8,
-        "verdict": "Missed by 8\u00b0"
+        "miss": -9,
+        "verdict": "Missed by 9\u00b0"
       }
     ]
   },
@@ -357,7 +357,7 @@
     "alerts": [],
     "predicted": {
       "high": 32,
-      "low": 22,
+      "low": 23,
       "snow_in": 3.3
     },
     "video_url": null,
@@ -419,13 +419,13 @@
         "forecast": 32,
         "actual": 35,
         "miss": 3,
-        "verdict": "Nailed it"
+        "verdict": "Close"
       },
       {
         "what": "Monday morning's low",
-        "forecast": 25,
+        "forecast": 27,
         "actual": 30,
-        "miss": 5,
+        "miss": 3,
         "verdict": "Close"
       },
       {
@@ -434,7 +434,7 @@
         "actual": 8.8,
         "miss": 5.500000000000001,
         "unit": "in",
-        "verdict": "Missed by 6\""
+        "verdict": "Missed by 5.5\""
       }
     ]
   },
@@ -446,9 +446,9 @@
       "Winter Storm Warning"
     ],
     "predicted": {
-      "high": null,
-      "low": 25,
-      "snow_in": null
+      "high": 32,
+      "low": 27,
+      "snow_in": 14.5
     },
     "video_url": "https://files2.heygen.ai/aws_pacific/avatar_tmp/9582fda90a9d466d8a8e9553f69c429a/944c473a796c736b153a05edd27bf707.mp4?download_id=5a151b85-4d52-4bce-a420-48c00346aebe&Expires=1798502400&Signature=Ns2iYoQMMrad7HtY-DcyC-cfgUNfWjKUEX8xDm7mrO8udWY~h5X6ZAkYO0BXPyNFqkfjvrzlHl4lrfYRyFv2ohmrE8lln3S5JT85rNpipVbsd7wuhNdmTcuJOM03Qnrn2zTo7ruLdbJNauwgbeePqlPLPL62vmx9MFxYYnCngHxTwqsrssHu3NpDR3IReHpaNFh7Zb7rUIENXic8fxY15AHvPS-6ofJ-vReXGpQv-B3GWsgCq53v98v9-axtOTnuruB1Y9vLtiRpkqZ~WhTb89tm3XcRs54Prl5EX445bWOl~x9fGoBvfSN3gQD1SqsOc9Jsn420EJCXym8NsrbgQQ__&Key-Pair-Id=K3H8X2ML80PLF9",
     "audio": "floorcast.mp3",
@@ -505,11 +505,26 @@
     },
     "score": [
       {
+        "what": "Sunday's high",
+        "forecast": 32,
+        "actual": 34,
+        "miss": 2,
+        "verdict": "Nailed it"
+      },
+      {
         "what": "Sunday morning's low",
         "forecast": 27,
         "actual": 32,
         "miss": 5,
         "verdict": "Close"
+      },
+      {
+        "what": "Sunday's snow in town",
+        "forecast": 14.5,
+        "actual": 6.5,
+        "miss": -8.0,
+        "unit": "in",
+        "verdict": "Missed by 8\""
       }
     ]
   },
