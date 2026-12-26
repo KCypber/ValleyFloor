@@ -95,6 +95,7 @@ PRESENTER_STYLE = (
     "'That's the weather from the valley floor. Have a good one, neighbors.'"
 )
 SCRIPT_SECONDS = 60                     # normal cap for the spoken script
+SHORT_DAYS = ("2026-12-25", "2026-12-26")         # Kevin asked for a one-minute Floorcast even with an alert
 SCRIPT_SECONDS_BIG_DAY = 90             # allowed when there's something worth the extra time:
                                         # weather alerts, a possible record, 6"+ of snow in town,
                                         # or unhealthy air (AQI over 100)

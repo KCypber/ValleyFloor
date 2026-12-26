@@ -23,6 +23,8 @@ def big_day(data):
 def build_prompt(data, today=None, form="classic", ground=None, past=None):
     today = today or date.today()
     seconds = config.SCRIPT_SECONDS_BIG_DAY if big_day(data) else config.SCRIPT_SECONDS
+    if today.isoformat() in getattr(config, "SHORT_DAYS", ()):
+        seconds = config.SCRIPT_SECONDS
     words = int(seconds * 2.5)                     # ~150 spoken words a minute
     joke = ("No humor today: there is an active alert."
             if form == "storm" else

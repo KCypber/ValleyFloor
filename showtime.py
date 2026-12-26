@@ -25,7 +25,8 @@ come back to right now, today and tonight as the lead-up to it, and finish with 
 what follows. Mention yesterday in passing.""",
     "storm": """STORM DESK. There's an active alert. Lead with it: what, where, when it ends. Then what's
 on the ground now, what's still to come hour by hour, when it eases, and the days after. Steady and
-clear. No jokes at all in this one.""",
+clear. No jokes at all in this one. An alert covers a big stretch of mountains, and its snow totals are
+usually for higher ground: say who they're for, then give what's expected here in town as its own number.""",
     "weekend": """THE WEEKEND EDITION. It's Friday. Quick look at right now, today and tonight, then most of
 the time on Saturday and Sunday: the better day, the Sno-Parks and the drive up.
 Call it the weekend edition. End with a glance at Monday.""",

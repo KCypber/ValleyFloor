@@ -20,7 +20,7 @@ print("SHOW days", [(d["label"], d["high"], d["low"], d["snow_in"], d["short"]) 
 for model in (config.SCRIPT_MODEL,):
   config.SCRIPT_MODEL = model
   past = showtime.recent_scripts(items, today)
-  for form in (os.environ.get("FORMS") or "classic,window,headline").split(","):
+  for form in (os.environ.get("FORMS") or showtime.pick(data, today)).split(","):
       s = write_script(data, today, form, g, past)
       print(f"SHOW ===== {model} {form} ({len(s.split())} words)")
       for line in s.splitlines():
