@@ -1,5 +1,58 @@
 [
   {
+    "date": "2026-12-26",
+    "script": "A Winter Weather Advisory covers the Cascade slopes until four Sunday morning: four to eight inches, mainly above about thirty-five hundred feet, with gusts to forty-five. Follow the National Weather Service warnings. Here's your Floorcast for Saturday, December twenty-sixth.\n\nIn town, it was thirty-three degrees at five twenty-one this morning, after dipping to twenty-eight. There's about sixteen inches on the ground. Yesterday's high and low both landed right on forecast.\n\nToday, rain and snow, high thirty-eight. Expect about two more inches here, heavy and wet. The snow level's near twenty-five hundred feet, so it turns whiter as you climb.\n\nTonight, the mix continues, with under an inch and a low of thirty.\n\nSunday, a few showers until about ten, then clouds. The high's a tough call, thirty-six to forty-two; I'm leaning forty. Monday and Tuesday, more mix, upper thirties.\n\nThat's the weather from the valley floor. Have a good one, neighbors.",
+    "headline": "Saturday: 38\u00b0F",
+    "alerts": [
+      "Winter Weather Advisory"
+    ],
+    "predicted": {
+      "high": 38,
+      "low": 30,
+      "snow_in": 2.2
+    },
+    "video_url": null,
+    "audio": "floorcast.mp3",
+    "cues": [
+      {
+        "says": "Winter Weather Advisory",
+        "icon": "\u26a0\ufe0f",
+        "label": "Advisory",
+        "value": "4\u20138\" snow \u00b7 gusts 45 mph"
+      },
+      {
+        "says": "sixteen inches on the ground",
+        "icon": "\u2744\ufe0f",
+        "label": "Snow depth",
+        "value": "16\""
+      },
+      {
+        "says": "high thirty-eight",
+        "icon": "\ud83c\udf28\ufe0f",
+        "label": "Today",
+        "value": "38\u00b0 / 30\u00b0 \u00b7 Rain & snow"
+      },
+      {
+        "says": "snow level's near twenty-five hundred feet",
+        "icon": "\ud83c\udfd4\ufe0f",
+        "label": "Snow level",
+        "value": "2,500 ft"
+      },
+      {
+        "says": "a low of thirty",
+        "icon": "\ud83c\udf19",
+        "label": "Tonight's low",
+        "value": "30\u00b0"
+      },
+      {
+        "says": "I'm leaning forty",
+        "icon": "\u26c5",
+        "label": "Tomorrow",
+        "value": "40\u00b0 / 28\u00b0 \u00b7 Showers, clouds"
+      }
+    ]
+  },
+  {
     "date": "2026-12-25",
     "script": "Sunday's the better half of this weekend, and Saturday's the messy half. Here's your Floorcast for Friday, December twenty-fifth, the weekend edition.\n\nAt five twenty-one this morning, it was thirty-two degrees in town, with about seventeen inches of snow on the ground. I called for thirty-seven yesterday. Thirty-four was all we got.\n\nToday, rain and snow until about one, then some sun, high thirty-nine. Barely a dusting. Snow returns after one tonight, about an inch, low twenty-nine.\n\nSaturday's snow is a tough call: anywhere from nothing to five inches. I'm leaning one or two, turning to slop by day, high thirty-seven. Keep the shovel handy, and maybe a sponge.\n\nThe snow level sits near twenty-five hundred feet, so the drive up to the Sno-Parks turns snowier as you climb. Pineside has about thirty inches, Smith Butte forty-six.\n\nSunday, a few morning showers, then just clouds, thirty-eight. Monday, maybe a little mix, thirty-seven.\n\nThat's the weather from the valley floor. Have a good one, neighbors.",
     "headline": "Tonight: 30\u00b0F",
@@ -49,6 +102,29 @@
         "icon": "\u2601\ufe0f",
         "label": "Sunday",
         "value": "38\u00b0 \u00b7 Clouds"
+      }
+    ],
+    "actual": {
+      "high": 39,
+      "low": 30,
+      "precip_in": 0.74,
+      "snow_in": null,
+      "source": "a neighbor's weather station in Trout Lake"
+    },
+    "score": [
+      {
+        "what": "Friday's high",
+        "forecast": 39,
+        "actual": 39,
+        "miss": 0,
+        "verdict": "Nailed it"
+      },
+      {
+        "what": "Friday morning's low",
+        "forecast": 30,
+        "actual": 30,
+        "miss": 0,
+        "verdict": "Nailed it"
       }
     ]
   },
