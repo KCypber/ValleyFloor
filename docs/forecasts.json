@@ -2,8 +2,10 @@
   {
     "date": "2026-12-25",
     "script": "Sunday's the better half of this weekend, and Saturday's the messy half. Here's your Floorcast for Friday, December twenty-fifth, the weekend edition.\n\nAt five twenty-one this morning, it was thirty-two degrees in town, with about seventeen inches of snow on the ground. I called for thirty-seven yesterday. Thirty-four was all we got.\n\nToday, rain and snow until about one, then some sun, high thirty-nine. Barely a dusting. Snow returns after one tonight, about an inch, low twenty-nine.\n\nSaturday's snow is a tough call: anywhere from nothing to five inches. I'm leaning one or two, turning to slop by day, high thirty-seven. Keep the shovel handy, and maybe a sponge.\n\nThe snow level sits near twenty-five hundred feet, so the drive up to the Sno-Parks turns snowier as you climb. Pineside has about thirty inches, Smith Butte forty-six.\n\nSunday, a few morning showers, then just clouds, thirty-eight. Monday, maybe a little mix, thirty-seven.\n\nThat's the weather from the valley floor. Have a good one, neighbors.",
-    "headline": "Christmas Day: 39\u00b0F",
-    "alerts": [],
+    "headline": "Tonight: 30\u00b0F",
+    "alerts": [
+      "Winter Weather Advisory"
+    ],
     "predicted": {
       "high": 39,
       "low": 29,
