@@ -5,7 +5,7 @@ on:
       script:
         description: Which check to run
         type: choice
-        options: [look.py, blendtest.py, scripts.py, snowdays.py]
+        options: [look.py, alertcheck.py, blendtest.py, scripts.py, snowdays.py]
         default: blendtest.py
 jobs:
   dryrun:
