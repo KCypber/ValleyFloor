@@ -1,5 +1,56 @@
 [
   {
+    "date": "2026-12-27",
+    "script": "The mountain got the snow, and the valley gets a breather: Potato Hill picked up ten new inches in the past day. Here's your Floorcast for Sunday, December twenty-seventh.\n\nAt five twenty-one this morning, it was thirty-two degrees in town, with about seventeen inches of snow on the ground. Yesterday topped out at thirty-seven, one degree shy of my forecast. I'll try not to frame it.\n\nToday, a little rain or snow could linger until about ten, but don't expect any new snow to shovel. The snow level's near three thousand feet. Then it's mostly cloudy, high forty.\n\nTonight, clouds hang on, low twenty-seven, so anything that melts can freeze again.\n\nMonday, a lid of warmer air keeps the valley stagnant, with a fifty-fifty shot at light rain or snow. The high's a tough call, thirty-five to forty-two. I'm leaning forty.\n\nTuesday and Wednesday look wetter, upper thirties, with little snow sticking.\n\nThat's the weather from the valley floor. Have a good one, neighbors.",
+    "headline": "Sunday: 40\u00b0F",
+    "alerts": [],
+    "predicted": {
+      "high": 40,
+      "low": 27,
+      "snow_in": 0.1
+    },
+    "video_url": null,
+    "audio": "floorcast.mp3",
+    "cues": [
+      {
+        "says": "ten new inches",
+        "icon": "\ud83c\udfd4\ufe0f",
+        "label": "Potato Hill new",
+        "value": "10\" snow"
+      },
+      {
+        "says": "seventeen inches of snow",
+        "icon": "\u2744\ufe0f",
+        "label": "Snow in town",
+        "value": "17\""
+      },
+      {
+        "says": "snow level's near three thousand feet",
+        "icon": "\ud83d\udccf",
+        "label": "Snow level",
+        "value": "~3,000 ft"
+      },
+      {
+        "says": "high forty",
+        "icon": "\u2601\ufe0f",
+        "label": "Today's high",
+        "value": "40\u00b0"
+      },
+      {
+        "says": "low twenty-seven",
+        "icon": "\ud83c\udf19",
+        "label": "Tonight's low",
+        "value": "27\u00b0"
+      },
+      {
+        "says": "fifty-fifty shot",
+        "icon": "\ud83c\udf28\ufe0f",
+        "label": "Monday",
+        "value": "40\u00b0 / 30\u00b0 \u00b7 50%"
+      }
+    ]
+  },
+  {
     "date": "2026-12-26",
     "script": "A Winter Weather Advisory covers the Cascade slopes until four Sunday morning: four to eight inches, mainly above about thirty-five hundred feet, with gusts to forty-five. Follow the National Weather Service warnings. Here's your Floorcast for Saturday, December twenty-sixth.\n\nIn town, it was thirty-three degrees at five twenty-one this morning, after dipping to twenty-eight. There's about sixteen inches on the ground. Yesterday's high and low both landed right on forecast.\n\nToday, rain and snow, high thirty-eight. Expect about two more inches here, heavy and wet. The snow level's near twenty-five hundred feet, so it turns whiter as you climb.\n\nTonight, the mix continues, with under an inch and a low of thirty.\n\nSunday, a few showers until about ten, then clouds. The high's a tough call, thirty-six to forty-two; I'm leaning forty. Monday and Tuesday, more mix, upper thirties.\n\nThat's the weather from the valley floor. Have a good one, neighbors.",
     "headline": "This Afternoon: 37\u00b0F",
@@ -49,6 +100,29 @@
         "icon": "\u26c5",
         "label": "Tomorrow",
         "value": "40\u00b0 / 28\u00b0 \u00b7 Showers, clouds"
+      }
+    ],
+    "actual": {
+      "high": 37,
+      "low": 28,
+      "precip_in": 0.0,
+      "snow_in": null,
+      "source": "a neighbor's weather station in Trout Lake"
+    },
+    "score": [
+      {
+        "what": "Saturday's high",
+        "forecast": 38,
+        "actual": 37,
+        "miss": -1,
+        "verdict": "Nailed it"
+      },
+      {
+        "what": "Saturday morning's low",
+        "forecast": 29,
+        "actual": 28,
+        "miss": -1,
+        "verdict": "Nailed it"
       }
     ]
   },
