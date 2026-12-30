@@ -1,5 +1,10 @@
 """Sunrise, sunset, moonrise, moonset and moon phase for Trout Lake, worked out with the ephem library.
-Times are for a flat horizon, so the sun really drops behind the hills a bit sooner."""
+Official times are for a flat horizon. over_hills() adds when the sun really clears the hills around
+town and drops behind them, from data/horizon.json (made by tools/horizon.py from elevation maps:
+the angle of the skyline in each of 360 compass directions, seen from the middle of town, no trees)."""
+import json
+import math
+import os
 from datetime import datetime, timedelta, timezone
 
 import ephem
@@ -37,6 +42,24 @@ def sun(day):
     return _event(day, ephem.Sun(), "rising"), _event(day, ephem.Sun(), "setting")
 
 
+def over_hills(day):
+    """(first, last) minute the top of the sun is above the skyline from town, or None."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "horizon.json")
+    line = json.load(open(path))
+    rise, down = sun(day)
+
+    def shows(t):
+        s = ephem.Sun(_observer(t))
+        alt, az = math.degrees(s.alt), math.degrees(s.az)
+        bend = 1 / math.tan(math.radians(max(alt, 0) + 7.31 / (max(alt, 0) + 4.4))) / 60      # the air lifts it a little
+        i, f = int(az) % 360, az % 1
+        return alt + bend + 0.267 > line[i] * (1 - f) + line[(i + 1) % 360] * f
+
+    n = int((down - rise).total_seconds() // 60)
+    up = [m for m in range(n + 1) if shows(rise + timedelta(minutes=m))]
+    return (rise + timedelta(minutes=up[0]), rise + timedelta(minutes=up[-1])) if up else None
+
+
 def facts(day):
     rise, down = sun(day)
     eve = datetime(day.year, day.month, day.day, 21, tzinfo=TZ)
@@ -70,7 +93,14 @@ def card(day):
     days = (f["full"].date() - day).days
     full = "Full moon tonight" if days == 0 else f'Next full moon {f["full"]:%a, %b %-d}'
     moon = sorted([("Moonrise", f["moonrise"]), ("Moonset", f["moonset"])], key=lambda x: x[1])
+    try:
+        a, z = over_hills(day)
+        hills = (f'<p class="note">⛰️ In town, the sun clears the hills about <b>{at(a)}</b> and drops behind them about '
+                 f'<b>{at(z)}</b>. Measured from elevation maps, so trees and your own spot will change it.</p>')
+    except Exception as e:
+        print(f"Hill times skipped ({e}).")
+        hills = ""
     return (f'<div class="card"><h2>Sun &amp; moon</h2><div class="sk"><div><div class="st"><span>☀️</span>{mins // 60} h {mins % 60} min of daylight</div>'
             f'<p>Sunrise <b>{at(f["sunrise"])}</b></p><p>Sunset <b>{at(f["sunset"])}</b></p><small>{trend.capitalize()}</small></div>'
             f'<div><div class="st"><span>{f["icon"]}</span>{f["phase"]}, {f["lit"]}% lit</div>'
-            + "".join(f"<p>{n} <b>{at(t)}</b></p>" for n, t in moon) + f"<small>{full}</small></div></div></div>")
+            + "".join(f"<p>{n} <b>{at(t)}</b></p>" for n, t in moon) + f"<small>{full}</small></div></div>{hills}</div>")
