@@ -13,6 +13,7 @@ import config
 SNOW_NOTE = "Sno-Park depths are estimates, and nobody confirms the plowing. Check road and avalanche conditions before you go."
 PICK_NOTE = ("Gifford Pinchot National Forest requires a permit, and some areas are closed to picking. "
              "Many mushrooms are poisonous, so only eat what you can identify for certain.")
+WATER_NOTE = "Rivers here run cold and fast, even in hot weather."
 BERRY_NOTE = "Gifford Pinchot National Forest requires a permit, and some areas are closed to picking."
 
 
@@ -88,7 +89,7 @@ def ideas(f):
         add(72 + (12 if sun else 0), "🥾", "A hike", where)
     if (6, 1) <= md <= (9, 20) and f["high"] >= 86:
         add(74, "🌅", "An early hike", f'High near {f["high"]}°. Be done by lunch, and bring more water than you think.')
-        add(80, "🏊", "Finding a swimming hole", ["Hot enough that the cold water sounds like a good idea.", "The water comes off a glacier. You'll notice."])
+        add(80, "🏊", "Finding a swimming hole", ["Hot enough that the cold water sounds like a good idea.", "The water comes off a glacier. You'll notice."], WATER_NOTE)
     if (8, 1) <= md <= (9, 20) and wet < 50:
         add(78 + (6 if sun else 0), "🫐", "Huckleberries", ["Bring a bucket. Eat half on the way home, like everybody.", "Purple fingers are the only receipt you need."], BERRY_NOTE)
     # --- fall ---
@@ -122,10 +123,11 @@ def picks(data, today, now=None):
         return [{"icon": "📖", "name": "A long book", "line": "There's a weather alert out, so it's a good day to stay close to home.", "note": None, "score": 0, "late": f["late"]},
                 {"icon": "🍲" if f["high"] < 55 else "🔧", "name": "Something warm to eat" if f["high"] < 55 else "Indoor chores", "line": "Read the full alert at the top of the page first.", "note": None, "score": 0, "late": f["late"]}]
     ranked = sorted(ideas(f), key=lambda x: -x[0])
-    chosen, indoor = [], 0
+    chosen, indoor, snowy = [], 0, 0
     for s, outdoors, icon, name, lines, note in ranked:
-        if s < 55 or len(chosen) == 3 or (not outdoors and indoor):
+        if s < 55 or len(chosen) == 3 or (not outdoors and indoor) or (note == SNOW_NOTE and snowy == 2):
             continue
+        snowy += note == SNOW_NOTE
         indoor += not outdoors
         chosen.append({"icon": icon, "name": name, "line": lines[f["day"].toordinal() % len(lines)], "note": note, "score": s, "late": f["late"]})
     if len(chosen) < 2:                    # a gray, nothing sort of day
