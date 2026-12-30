@@ -2,7 +2,7 @@
   {
     "date": "2026-12-30",
     "script": "We've got a gray, damp day that can't pick between rain and snow, and the snow worth watching waits for the weekend. Here's your Floorcast for Wednesday, December thirtieth.\n\nYesterday I said thirty-nine, and we quit at thirty-six. The thermometer and I are still negotiating.\n\nRight now, at five thirty-one, it's twenty-seven degrees in town. The ranger station measured ten inches of snow on the ground Tuesday at two.\n\nThis morning, a few flakes or drops are possible. This afternoon, rain and snow are a good bet, high thirty-seven. The snow level wavers around town, but we'd see less than half an inch.\n\nTonight, maybe a little snow this evening, patchy fog, low twenty-five. Slush can turn to ice on the steps.\n\nThursday, mostly cloudy, a chance of light snow or rain, high near thirty-eight. Amounts are a tough call: nothing to about an inch. I'm leaning low.\n\nNew Year's Day brings some sun, then Saturday night, steadier snow arrives and carries into Sunday. Keep the shovel handy.\n\nThat's the weather from the valley floor. Have a good one, neighbors.",
-    "headline": "Today: 37\u00b0F",
+    "headline": "This Afternoon: 37\u00b0F",
     "alerts": [],
     "predicted": {
       "high": 37,
@@ -66,30 +66,30 @@
         "when": "noon\u20136 PM",
         "start": "2026-12-30T12:00:00-08:00",
         "end": "2026-12-30T18:00:00-08:00",
-        "chance": 89,
+        "chance": 98,
         "source": "blend",
         "kind": "rain or snow",
-        "sky": 72.33333333333333
+        "sky": 81.5
       },
       {
         "name": "Evening",
         "when": "6 PM\u2013mid.",
         "start": "2026-12-30T18:00:00-08:00",
         "end": "2026-12-31T00:00:00-08:00",
-        "chance": 41,
+        "chance": 37,
         "source": "blend",
         "kind": "snow",
-        "sky": 73.0
+        "sky": 73.33333333333333
       },
       {
         "name": "Overnight",
         "when": "mid.\u20136 AM",
         "start": "2026-12-31T00:00:00-08:00",
         "end": "2026-12-31T06:00:00-08:00",
-        "chance": 19,
+        "chance": 14,
         "source": "blend",
         "kind": "snow",
-        "sky": 77.5
+        "sky": 62.333333333333336
       }
     ],
     "blocks_first": [
