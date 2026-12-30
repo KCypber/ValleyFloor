@@ -195,7 +195,20 @@ def plan(data, grid, today, now=None):
             w["score"] = comfort(w, low=30)
         best = max(ws, key=lambda w: w["score"])
     best = stretch(ws, [w["score"] for w in ws], ws.index(best))
-    out = {"late": late, "day": day.isoformat(), "windows": ws, "best": best["name"], "names": best["names"], "when": span(best), "why": _why(best, ws),
+    # nothing good today: say when the next good stretch is, instead of just "stay in"
+    nxt = None
+    if best["score"] < 45 or bad_air:
+        for ahead in range(1, 4):
+            d2 = day + timedelta(days=ahead)
+            w2 = windows(blocks.hourly(grid), d2, now)
+            if not w2 or (len(aq) > k + ahead and (aq[k + ahead].get("worst_aqi") or 0) > 100):
+                continue
+            sc = [comfort(w, low=30 if max(x["temp"] for x in w2) < 45 else 45) for w in w2]
+            if max(sc) >= 60:
+                b2 = stretch(w2, sc, sc.index(max(sc)))
+                nxt = f"{d2:%A}" + ("" if b2["name"] == "most of the day" else f' {b2["name"]}')
+                break
+    out = {"next_good": nxt, "late": late, "day": day.isoformat(), "windows": ws, "best": best["name"], "names": best["names"], "when": span(best), "why": _why(best, ws),
            "score": best["score"], "picks": [], "alert": bool(data["forecast"].get("alerts")), "bad_air": bad_air}
     if out["alert"] or bad_air:
         return out
@@ -240,13 +253,15 @@ def card(p):
                 f'page before you make plans.</p></div>')
     if p["bad_air"]:
         return (f'<div class="card"><h2>{title}</h2><p style="margin:0">Air quality looks poor, so it\'s a better day to take it '
-                f'easy indoors.</p></div>')
+                f'easy indoors.{" Next good one looks like <b>" + p["next_good"] + "</b>." if p.get("next_good") else ""}</p></div>')
     rate = lambda s: ("g", "Good") if s >= 65 else ("o", "OK") if s >= 45 else ("p", "Poor")
     strip = "".join(f'<div class="{rate(w["score"])[0]}{" top" if w["name"] in p["names"] else ""}"><i></i>{w["name"].capitalize()}<br>{rate(w["score"])[1]}</div>' for w in p["windows"])
+    ahead = f'Next good one looks like <b>{p["next_good"]}</b>. ' if p.get("next_good") else ""
     if p["score"] >= 45:
         head = f'<div class="bw"><b>{p["when"]}</b></div><p style="margin:0">{esc(p["why"])}</p>'
     else:
-        head = f'<div class="bw"><b>No great window</b></div><p style="margin:0">Least bad is {p["when"]}. Good day for a long book, and maybe a backup.</p>'
+        head = (f'<div class="bw"><b>No great window</b></div><p style="margin:0">Least bad is {p["when"]}. {ahead}Until then, pick a long book. Then pick a backup.</p>' if ahead else
+                f'<div class="bw"><b>No great window</b></div><p style="margin:0">Least bad is {p["when"]}. Good day for a long book. Then pick a backup.</p>')
     rows = "".join(f'<div class="gi"><span class="ge">{c["icon"]}</span><div><b>{esc(c["name"])}</b><span class="gl">{esc(c["line"])}</span></div>'
                    f'<span class="gt">{c["when"]}</span></div>' for c in p["picks"])
     notes = list(dict.fromkeys(c["note"] for c in p["picks"] if c["note"]))
