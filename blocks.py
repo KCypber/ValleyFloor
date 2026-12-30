@@ -70,7 +70,10 @@ def forecast(grid, day, now=None):
         air._expand((grid.get(k) or {}).get("values"), f, spread).items()}
     snow, wet = g("snowfallAmount", lambda v: v / 25.4, True), g("quantitativePrecipitation", lambda v: v / 25.4, True)
     temp, sky = g("temperature", lambda v: v * 9 / 5 + 32), g("skyCover")
-    types = g("weather", lambda v: [x.get("weather") or "" for x in v])
+    # _expand does arithmetic on values, so hand it row numbers and look the words up afterwards.
+    rows = [v for v in (grid.get("weather") or {}).get("values") or [] if v.get("value")]
+    types = {t.astimezone(timezone.utc): [x.get("weather") or "" for x in rows[int(i)]["value"]] for t, i in
+             air._expand([{"validTime": v["validTime"], "value": i} for i, v in enumerate(rows)]).items()}
     out = []
     for name, when, h in PARTS:
         a = _start(day, h)
