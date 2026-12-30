@@ -63,8 +63,13 @@ def _kind(types, snow_in, liquid_in, temp):
     return "snow" if temp <= 31 else "rain" if temp >= 39 else "rain or snow"
 
 
-def forecast(grid, day, now=None):
-    now = now or datetime.now(TZ)
+_cache = {}
+
+
+def hourly(grid):
+    """Every hour's chance, type, temperature, sky and wind for the next few days (UTC keys)."""
+    if id(grid) in _cache:
+        return _cache[id(grid)]
     g = lambda k, f=lambda v: v, spread=False: {
         t.astimezone(timezone.utc): v for t, v in
         air._expand((grid.get(k) or {}).get("values"), f, spread).items()}
@@ -76,12 +81,24 @@ def forecast(grid, day, now=None):
         print(f"Time blocks: using the weather service's chances ({type(e).__name__}).")
         source = "nws"
         pop = {t + timedelta(hours=1): v for t, v in g("probabilityOfPrecipitation").items()}
-    snow, wet = g("snowfallAmount", lambda v: v / 25.4, True), g("quantitativePrecipitation", lambda v: v / 25.4, True)
-    temp, sky = g("temperature", lambda v: v * 9 / 5 + 32), g("skyCover")
     # _expand does arithmetic on values, so hand it row numbers and look the words up afterwards.
     rows = [v for v in (grid.get("weather") or {}).get("values") or [] if v.get("value")]
-    types = {t.astimezone(timezone.utc): [(x["weather"], ODDS.get(x.get("coverage"), 0.4)) for x in rows[int(i)]["value"] if x.get("weather")] for t, i in
+    types = {t.astimezone(timezone.utc): [(x["weather"], ODDS.get(x.get("coverage"), 0.4))
+                                          for x in rows[int(i)]["value"] if x.get("weather")] for t, i in
              air._expand([{"validTime": v["validTime"], "value": i} for i, v in enumerate(rows)]).items()}
+    mph = lambda v: v * 0.621371
+    _cache[id(grid)] = {
+        "pop": pop, "source": source, "types": types,
+        "snow": g("snowfallAmount", lambda v: v / 25.4, True), "wet": g("quantitativePrecipitation", lambda v: v / 25.4, True),
+        "temp": g("temperature", lambda v: v * 9 / 5 + 32), "sky": g("skyCover"),
+        "wind": g("windSpeed", mph), "gust": g("windGust", mph)}
+    return _cache[id(grid)]
+
+
+def forecast(grid, day, now=None):
+    now = now or datetime.now(TZ)
+    h_ = hourly(grid)
+    pop, source, types, snow, wet, temp, sky = (h_[k] for k in ("pop", "source", "types", "snow", "wet", "temp", "sky"))
     out = []
     for name, when, h in PARTS:
         a = _start(day, h)

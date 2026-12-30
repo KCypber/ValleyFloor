@@ -1,14 +1,17 @@
-"""Two or three "Good day for..." ideas, picked by plain weather and season rules.
+"""When to get outside today, and what it's a good time for.
 
-Nothing here says a place is safe or open. Snow ideas carry a note that plowing isn't confirmed,
-and mushroom and berry ideas carry the permit note. On alert days it offers indoor ideas only, no jokes.
-Built after 2pm, it looks at tomorrow instead, since the daylight is nearly gone.
+Daylight is split into windows of about three hours. Each gets a score from the hourly chance of
+rain or snow, temperature, wind and sky; every activity then picks its own best window (skiing likes it
+cold, a hot-day hike likes it early). Tested start times are often off by an hour or two, so the
+page says so. Nothing here says a place is safe or open. On alert days there are no picks.
+Once less than two hours of daylight are left it looks at tomorrow.
 """
-import re
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from html import escape as esc
 
+import blocks
 import config
+import skyclock
 
 SNOW_NOTE = "Sno-Park depths are estimates, and nobody confirms the plowing. Check road and avalanche conditions before you go."
 PICK_NOTE = ("Gifford Pinchot National Forest requires a permit, and some areas are closed to picking. "
@@ -17,147 +20,233 @@ WATER_NOTE = "Rivers here run cold and fast, even in hot weather."
 BERRY_NOTE = "Gifford Pinchot National Forest requires a permit, and some areas are closed to picking."
 
 
-def _facts(data, today, now):
-    late = now.hour >= 14
-    n = 1 if late else 0
-    day = today + timedelta(days=n)
-    five = data.get("five_day") or []
-    d = next((x for x in five if x["date"] == day.isoformat()), None)
-    if not d or d.get("high") is None:
-        return None
-    blocks = data.get("blocks_tomorrow" if late else "blocks") or []
-    part = {b["name"]: b for b in blocks}
-    lit = [part[k] for k in ("Morning", "Afternoon") if part.get(k) and part[k]["chance"] is not None]
-    wet = max((b["chance"] for b in lit), default=d.get("chance") or 0)
-    skies = [b["sky"] for b in lit if b.get("sky") is not None]
-    sn = data.get("snow") or {}
-    level = next((f for f in sn.get("forecast") or [] if f["day"] == ("Tomorrow" if late else "Today")), {})
-    parks = {k: v for k, v in (sn.get("park_depth_in") or {}).items() if v}
-    elev = {p[0]: p[1] for p in getattr(config, "SNO_PARKS", [])}
-    best = max(parks, key=parks.get, default=None)
-    aq = (data.get("aqi") or {}).get("days") or []
-    period = next((p for p in data["forecast"]["periods"] if p.get("is_daytime") and (p.get("start") or "")[:10] == day.isoformat()), {})
-    eve = part.get("Evening") or {}
-    return {"late": late, "day": day, "high": d["high"], "wet": wet, "sky": sum(skies) / len(skies) if skies else 60,
-            "am": (part.get("Morning") or {}).get("chance"), "pm": (part.get("Afternoon") or {}).get("chance"),
-            "kind": next((b["kind"] for b in sorted(lit, key=lambda b: -b["chance"])), "rain"),
-            "wind": max([int(x) for x in re.findall(r"\d+", period.get("wind") or "")] or [0]),
-            "aqi": aq[n]["worst_aqi"] if len(aq) > n and aq[n].get("worst_aqi") is not None else 0,
-            "town": sn.get("town_depth_in") or 0, "parks": parks, "best": best,
-            "park_rain": bool(best) and wet >= 40 and (level.get("lowest_ft") or 0) > elev.get(best, 9999),
-            "new": max((s.get("new_snow_24h_in") or 0 for s in sn.get("snotel") or []), default=0),
-            "night_sky": eve.get("sky"), "night_wet": eve.get("chance") or 0,
-            "alerts": bool(data["forecast"].get("alerts"))}
+PARTS = [("early morning", 0, 9), ("late morning", 9, 12), ("early afternoon", 12, 15), ("late afternoon", 15, 24)]
+SUMMER = [("early morning", 0, 9), ("late morning", 9, 12), ("early afternoon", 12, 15), ("late afternoon", 15, 18), ("evening", 18, 24)]
 
 
-def ideas(f):
-    """Every idea that fits, as (score, outdoors, icon, name, [lines], note)."""
-    d, md = f["day"], (f["day"].month, f["day"].day)
-    sun, dry, wet = f["sky"] < 45, f["wet"] < 30, f["wet"]
-    smoke = f["aqi"] > 100
+def sun_times(day):
+    return skyclock.sun(day)
+
+
+def _wet_words(kind):
+    return {"icy mix": "ice"}.get(kind, kind)
+
+
+def windows(h, day, now):
+    """The day's daylight windows that still have an hour and a half or more left."""
+    rise, down = sun_times(day)
     out = []
-
-    def add(score, icon, name, lines, note=None, outdoors=True):
-        if outdoors:
-            score -= 60 if smoke else 0
-            score -= 25 if f["wind"] >= 25 else 0
-        out.append((score, outdoors, icon, name, lines if isinstance(lines, list) else [lines], note))
-
-    timing = ("Go early, it gets wetter after noon." if f["am"] is not None and f["pm"] is not None and f["pm"] - f["am"] >= 30 else
-              "Better after noon, once it dries out." if f["am"] is not None and f["pm"] is not None and f["am"] - f["pm"] >= 30 else "")
-    # --- snow ---
-    if f["parks"] and max(f["parks"].values()) >= 12:
-        lo, hi = min(f["parks"].values()), max(f["parks"].values())
-        base = 62 + (16 if f["new"] >= 3 else 0) + (12 if sun else 0) - (45 if f["park_rain"] else 0) - (12 if wet >= 60 else 0)
-        fresh = f'About {f["new"]}" of new snow up high. ' if f["new"] >= 2 else ""
-        add(base, "🎿", "Cross-country skiing", [f'{fresh}{timing}'.strip() or f'Roughly {lo}–{hi}" on the ground at the Sno-Parks.',
-                                              f'{fresh}Bring the good wax and low expectations.' if not sun else f'{fresh}Sun, snow and no excuses.'], SNOW_NOTE)
-        add(base - 4 + (6 if hi >= 48 else 0), "🏔️", "Snowmobiling", f'Deepest snow should be at {f["best"]}, roughly {hi}".', SNOW_NOTE)
-        add(base - 6 + (4 if dry else 0), "🥾", "Snowshoeing", [f'{timing or "Slow, quiet and hard to get wrong."}', "Walking, but with bigger feet."], SNOW_NOTE)
-    if f["town"] >= 5 and f["high"] <= 38:
-        add(58 + (14 if dry else -20) + (8 if sun else 0), "🛷", "Sledding", ["Find a hill and a kid. The kid is optional.", f'About {f["town"]:.0f}" on the ground in town.'])
-    if f["town"] >= 4 and 32 <= f["high"] <= 38 and wet < 60:
-        add(60, "⛄", "Building a snowman", ["Sticky snow weather. Carrots are at the store.", "Just warm enough for the snow to pack."])
-    # --- spring ---
-    if (4, 15) <= md <= (6, 15) and 50 <= f["high"] <= 74 and wet < 60:
-        add(68 + (8 if dry else 0), "🍄", "Looking for morels", ["Mild days bring them up. Nobody will tell you where.", "Cool nights, mild days. Look down."], PICK_NOTE)
-    if (4, 10) <= md <= (7, 10) and dry and f["high"] >= 50:
-        add(66 + (10 if sun else 0), "🌼", "Wildflowers", "Dry and mild. Stay on the trail so there are some next year.")
-    # --- summer ---
-    if (4, 15) <= md <= (11, 10) and dry and f["town"] == 0 and 48 <= f["high"] < 86:
-        where = "Lower trails will be your best bet; it's still snowy up high." if md < (6, 25) else "Dry, with a high near %d°." % f["high"]
-        add(72 + (12 if sun else 0), "🥾", "A hike", where)
-    if (6, 1) <= md <= (9, 20) and f["high"] >= 86:
-        add(74, "🌅", "An early hike", f'High near {f["high"]}°. Be done by lunch, and bring more water than you think.')
-        add(80, "🏊", "Finding a swimming hole", ["Hot enough that the cold water sounds like a good idea.", "The water comes off a glacier. You'll notice."], WATER_NOTE)
-    if (8, 1) <= md <= (9, 20) and wet < 50:
-        add(78 + (6 if sun else 0), "🫐", "Huckleberries", ["Bring a bucket. Eat half on the way home, like everybody.", "Purple fingers are the only receipt you need."], BERRY_NOTE)
-    # --- fall ---
-    if (9, 15) <= md <= (11, 25) and f["town"] < 1 and 40 <= f["high"] <= 66 and wet < 70:
-        add(74, "🍄", "Hunting mushrooms", ["Cool and damp, just how they like it.", "Good mushroom weather. Good luck getting anyone to share a spot."], PICK_NOTE)
-    if (10, 1) <= md <= (11, 5) and dry:
-        add(70 + (10 if sun else 0), "🍂", "Fall color", "Dry day for a slow drive with the leaves turning.")
-    if (9, 1) <= md <= (11, 20) and dry:
-        add(60, "🪵", "Stacking firewood", ["Warms you twice. Three times if you stack it wrong.", "Dry day to get ahead of it."])
-    # --- any time ---
-    if sun and wet < 20:
-        add(66, "📷", "Mountain pictures", "Adams should be out for a good part of the day.")
-    if dry and 30 <= f["high"] < 86:
-        add(52 + (8 if sun else 0), "🚶", "A walk", "Nothing falling, nothing fancy.")
-    if f["night_sky"] is not None and f["night_sky"] < 25 and f["night_wet"] < 15:
-        add(64, "🔭", "Stargazing", "Skies look clear this evening. Dress warmer than you think." if f["high"] < 60 else "Skies look clear this evening.")
-    add(88 if smoke else 45 + (35 if wet >= 60 else 18 if wet >= 40 else 0) + (8 if f["wind"] >= 25 else 0), "📖", "A long book",
-        ["Smoky out there. Good day to keep the windows shut and read."] if smoke else
-        ["Pick a long one. Then pick a backup.", "The couch has been asking about you.", "Nothing outside that won't keep until tomorrow."], outdoors=False)
-    add(40 + (30 if wet >= 60 or smoke else 12 if wet >= 40 else 0), "🍲" if f["high"] < 55 else "🔧", "A pot of soup" if f["high"] < 55 else "Puttering in the shop",
-        ["Low and slow, like the clouds.", "Make extra. It's better tomorrow anyway."] if f["high"] < 55 else ["Fix the thing you've been walking past."], outdoors=False)
+    parts = SUMMER if down.hour >= 19 else PARTS
+    if rise.hour >= 7:                     # winter: an hour of early light isn't a window of its own
+        parts = [("morning", 0, 12)] + parts[2:]
+    for name, a, z in parts:
+        t0 = datetime(day.year, day.month, day.day, tzinfo=blocks.TZ)
+        s, e = max(t0 + timedelta(hours=a), rise), min(t0 + timedelta(hours=z), down)
+        if day == now.date():
+            s = max(s, now)
+        if e - s < timedelta(minutes=90 if a else 60):
+            continue
+        hrs, t = [], s.replace(minute=0, second=0, microsecond=0)
+        while t < e:
+            hrs.append(t.astimezone(timezone.utc))
+            t += timedelta(hours=1)
+        get = lambda k, shift=0: [v for v in (h[k].get(x + timedelta(hours=shift)) for x in hrs) if v is not None]
+        pop, temp, sky, wind, gust = get("pop", 1), get("temp"), get("sky"), get("wind"), get("gust")
+        if not pop or not temp:
+            continue
+        mean = lambda v, d=0: sum(v) / len(v) if v else d
+        near = lambda x: x + timedelta(minutes=30)
+        clock = lambda x: "noon" if near(x).hour == 12 else f"{near(x):%-I %p}"
+        out.append({"name": name, "from": clock(s), "to": clock(e), "dusk": e == down, "hours": len(hrs), "wet": max(pop), "temp": mean(temp), "sky": mean(sky, 60),
+                    "wind": max(mean(wind), max(gust, default=0) * 0.6), "gust": max(gust, default=0),
+                    "kind": blocks._kind([h["types"].get(x) or [] for x in hrs], 0, 0, mean(temp))})
     return out
 
 
-def picks(data, today, now=None):
-    now = now or datetime.now()
-    f = _facts(data, today, now)
-    if not f:
-        return []
-    if f["alerts"]:
-        return [{"icon": "📖", "name": "A long book", "line": "There's a weather alert out, so it's a good day to stay close to home.", "note": None, "score": 0, "late": f["late"]},
-                {"icon": "🍲" if f["high"] < 55 else "🔧", "name": "Something warm to eat" if f["high"] < 55 else "Indoor chores", "line": "Read the full alert at the top of the page first.", "note": None, "score": 0, "late": f["late"]}]
-    ranked = sorted(ideas(f), key=lambda x: -x[0])
-    chosen, indoor, snowy = [], 0, 0
-    for s, outdoors, icon, name, lines, note in ranked:
-        if s < 55 or len(chosen) == 3 or (not outdoors and indoor) or (note == SNOW_NOTE and snowy == 2):
+def comfort(w, low=45, high=75, snow_ok=False, cold=0.7, hot=1.8):
+    """0 to 100: how good a window is to be out in. low/high is the comfortable range for the activity."""
+    wet = w["wet"] * (0.35 if snow_ok and w["kind"] == "snow" else 0.55 if w["kind"] == "snow" else 0.8)
+    s = 92 - wet + (45 - w["sky"]) * 0.18
+    s -= max(0, low - w["temp"]) * cold + max(0, w["temp"] - high) * hot
+    s -= max(0, w["wind"] - 10) * 1.4
+    return max(0, min(100, round(s)))
+
+
+def span(w):
+    a, z = w["from"], w["to"]
+    return f"{a[:-3]}–{z}" if a[-2:] == z[-2:] and "noon" not in (a, z) else f"{a}–{z}"
+
+
+def stretch(ws, scores, k, total=None):
+    """Window k, joined with any neighbors that score about the same, so we don't split hairs."""
+    a = z = k
+    while a > 0 and ws[a - 1]["to"] == ws[a]["from"] and scores[a - 1] >= scores[k] - 5:
+        a -= 1
+    while z < len(ws) - 1 and ws[z]["to"] == ws[z + 1]["from"] and scores[z + 1] >= scores[k] - 5:
+        z += 1
+    run = ws[a:z + 1]
+    n = sum(w["hours"] for w in run)
+    name = run[0]["name"] if len(run) == 1 else "most of the day" if n >= 0.75 * (total or sum(w["hours"] for w in ws)) else f'{run[0]["name"]} through {run[-1]["name"]}'
+    if name.endswith("early morning through late morning"):
+        name = "morning"
+    if name == "early afternoon through evening":
+        name = "afternoon and evening"
+    if name == "early morning through early afternoon":
+        name = "morning into early afternoon"
+    if name == "early afternoon through late afternoon":
+        name = "afternoon"
+    return {**ws[k], "name": name, "names": [w["name"] for w in run], "from": run[0]["from"], "to": run[-1]["to"], "wet": max(w["wet"] for w in run),
+            "temp": sum(w["temp"] * w["hours"] for w in run) / n, "sky": sum(w["sky"] * w["hours"] for w in run) / n}
+
+
+def _why(best, ws):
+    t = f'around {round(best["temp"])}°'
+    if best["wet"] >= 60:
+        return f'Still {round(best["wet"] / 5) * 5}% for {_wet_words(best["kind"])}, but it\'s the best of the day, {t}.'
+    wetter = max((w["wet"] for w in ws), default=0) - best["wet"] >= 20
+    if wetter:
+        return f'Driest part of the day, {t}.'
+    if best["temp"] >= 78:
+        return f'Before the worst of the heat, {t}.' if best["name"].endswith("morning") else f'Warm, {t}.'
+    if best["sky"] < 40:
+        return f'Sun and {t}.' if len(best["names"]) == len(ws) else f'Best shot at sun, {t}.'
+    if max(w["temp"] for w in ws) - best["temp"] <= 1 and best["temp"] < 60:
+        return f'Warmest part of the day, {t}.'
+    return f'Your best bet, {t}.'
+
+
+def ideas(ws, day, data, late):
+    """Outdoor activities that fit the season, each with its own best window: (score, icon, name, line, note, window)."""
+    md, out = (day.month, day.day), []
+    sn = data.get("snow") or {}
+    town = sn.get("town_depth_in") or 0
+    parks = {k: v for k, v in (sn.get("park_depth_in") or {}).items() if v}
+    elev = {p[0]: p[1] for p in getattr(config, "SNO_PARKS", [])}
+    deep = max(parks, key=parks.get, default=None)
+    new = max((s.get("new_snow_24h_in") or 0 for s in sn.get("snotel") or []), default=0)
+    level = next((f for f in sn.get("forecast") or [] if f["day"] == ("Tomorrow" if late else "Today")), {})
+    hot, wettest = max(w["temp"] for w in ws), max(w["wet"] for w in ws)
+
+    def add(bonus, icon, name, line, note=None, fits=lambda w: True, up=0, **kw):
+        ok = [w for w in ws if fits(w)]
+        if not ok:
+            return
+        seen = [{**w, "temp": w["temp"] - 3.5 * up / 1000} for w in ok]      # cooler up at the Sno-Parks
+        if up and (level.get("lowest_ft") or 0) <= 1950 + up:
+            seen = [{**w, "kind": "snow" if w["kind"] == "rain or snow" else w["kind"]} for w in seen]
+        # a drive up to the snow shouldn't end in the dark
+        scores = [comfort(w, **kw) - (14 if up and w["dusk"] else 0) for w in seen]
+        k = max(range(len(ok)), key=lambda i: scores[i])
+        out.append((scores[k] + bonus, icon, name, line, note, stretch(ok, scores, k, sum(w["hours"] for w in ws))))
+
+    if deep and parks[deep] >= 12:
+        up = elev.get(deep, 3000) - 1950
+        fresh = 8 if new >= 3 else 0
+        snow = dict(note=SNOW_NOTE, up=up, low=20, high=33, snow_ok=True, hot=3)
+        if wettest >= 50 and any(w["kind"] == "rain or snow" for w in ws) and (level.get("lowest_ft") or 9999) <= 1950 + up:
+            up_there = "Should be snow up there, not rain."
+        else:
+            up_there = None
+        add(4 + fresh, "🎿", "Cross-country skiing", up_there or f'About {new}" of new snow up high.' if up_there or new >= 2 else f'Roughly {min(parks.values())}–{parks[deep]}" at the Sno-Parks.', **snow)
+        add(3 + fresh, "🏔️", "Snowmobiling", f'Deepest snow should be at {deep}, roughly {parks[deep]}".', **snow)
+        add(1, "🥾", "Snowshoeing", "Walking, but with bigger feet.", **snow)
+    if town >= 5:
+        add(2, "🛷", "Sledding", "Find a hill and a kid. The kid is optional.", fits=lambda w: w["temp"] <= 38, low=22, high=34, snow_ok=True, hot=3)
+    if (4, 15) <= md <= (6, 15):
+        add(4, "🍄", "Looking for morels", "Nobody will tell you where.", PICK_NOTE, lambda w: 45 <= w["temp"] <= 74, low=50, high=70)
+    if (4, 10) <= md <= (7, 10):
+        add(1, "🌼", "Wildflowers", "Stay on the trail so there are some next year.", fits=lambda w: w["temp"] >= 48 and w["wet"] < 40, low=52, high=74)
+    if (4, 15) <= md <= (11, 10) and town == 0:
+        add(5, "🥾", "A hike", "Lower trails will be your best bet; it's still snowy up high." if md < (6, 25) else "Bring more water than you think." if hot >= 80 else "Good day to see what's around the bend.",
+            fits=lambda w: w["wet"] < 40 and w["temp"] < 86, low=45, high=72)
+    if (6, 1) <= md <= (9, 20) and hot >= 82:
+        add(12, "🏊", "A swimming hole", "The water comes off a glacier. You'll notice.", WATER_NOTE, lambda w: w["temp"] >= 78 and w["wet"] < 30, low=80, high=100)
+    if (8, 1) <= md <= (9, 20):
+        add(6, "🫐", "Huckleberries", "Bring a bucket. Eat half on the way home, like everybody.", BERRY_NOTE, lambda w: w["wet"] < 50, low=48, high=74)
+    if (9, 15) <= md <= (11, 25) and town < 1:
+        add(10, "🍄", "Hunting mushrooms", "Good luck getting anyone to share a spot.", PICK_NOTE, lambda w: w["wet"] < 65 and w["temp"] >= 36, low=40, high=64)
+    if (10, 1) <= md <= (11, 5):
+        add(4, "🍂", "Fall color", "Slow drive, leaves turning.", fits=lambda w: w["wet"] < 40, low=40, high=70)
+    add(-2, "📷", "Mountain pictures", "Adams should be out.", fits=lambda w: w["sky"] < 35 and w["wet"] < 20, low=20, high=90)
+    add(-9, "🚶", "A walk", "Nothing fancy, just get out in it." if wettest >= 40 else "No excuses today.", fits=lambda w: w["wet"] < 50, low=36, high=74)
+    return sorted(out, key=lambda x: -x[0])
+
+
+def plan(data, grid, today, now=None):
+    """Everything the card and the Floorcast need, or None."""
+    now = now or datetime.now(blocks.TZ)
+    late = sun_times(today)[1] - now < timedelta(hours=2)
+    day = today + timedelta(days=1) if late else today
+    ws = windows(blocks.hourly(grid), day, now)
+    if not ws:
+        return None
+    aq = (data.get("aqi") or {}).get("days") or []
+    k = 1 if late else 0
+    bad_air = len(aq) > k and (aq[k].get("worst_aqi") or 0) > 100
+    for w in ws:
+        w["score"] = comfort(w)
+    best = max(ws, key=lambda w: w["score"])
+    # winter days are judged against winter: a dry 33° morning is a good one here
+    if max(w["temp"] for w in ws) < 45:
+        for w in ws:
+            w["score"] = comfort(w, low=30)
+        best = max(ws, key=lambda w: w["score"])
+    best = stretch(ws, [w["score"] for w in ws], ws.index(best))
+    out = {"late": late, "day": day.isoformat(), "windows": ws, "best": best["name"], "names": best["names"], "when": span(best), "why": _why(best, ws),
+           "score": best["score"], "picks": [], "alert": bool(data["forecast"].get("alerts")), "bad_air": bad_air}
+    if out["alert"] or bad_air:
+        return out
+    snowy = 0
+    for s, icon, name, line, note, w in ideas(ws, day, data, late):
+        if s < 50 or len(out["picks"]) == 3 or (note == SNOW_NOTE and snowy == 2):
             continue
         snowy += note == SNOW_NOTE
-        indoor += not outdoors
-        chosen.append({"icon": icon, "name": name, "line": lines[f["day"].toordinal() % len(lines)], "note": note, "score": s, "late": f["late"]})
-    if len(chosen) < 2:                    # a gray, nothing sort of day
-        have = {c["name"] for c in chosen}
-        chosen += [{"icon": i, "name": n, "line": l[f["day"].toordinal() % len(l)], "note": t, "score": s, "late": f["late"]}
-                   for s, o, i, n, l, t in ranked if n not in have][:2 - len(chosen)]
-    return chosen
+        out["picks"].append({"icon": icon, "name": name, "line": line, "note": note, "when": span(w), "part": w["name"], "score": s})
+    return out
 
 
-def for_script(chosen):
-    """One idea for the Floorcast, only when the day really stands out."""
-    top = next((c for c in chosen if c["score"] >= 82 and not c["late"]), None)
-    return {k: top[k] for k in ("name", "line")} if top else None
+def for_script(p):
+    """The best part of the day to be outside, for one line in the Floorcast. None when there isn't a good one."""
+    if not p or p["late"] or p["alert"] or p["bad_air"] or p["score"] < 50:
+        return None
+    top = p["picks"][0] if p["picks"] else None
+    return {"best_part_of_the_day": p["best"], "why": p["why"],
+            **({"good_for": top["name"], "best_part_for_that": top["part"]} if top else {})}
 
 
 CSS = """
+.bw{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 2px} .bw b{font-size:1.45rem;line-height:1.15}
+.bs{display:flex;gap:5px;margin:12px 0 14px} .bs div{flex:1;min-width:0;text-align:center;font-size:.68rem;color:#5d6d7e;line-height:1.25}
+.bs i{display:block;height:10px;border-radius:5px;background:#d3dee7;margin-bottom:5px} .bs .g i{background:#27ae60} .bs .o i{background:#f5b041} .bs .p i{background:#c9786c}
+.bs .top{font-weight:700;color:inherit}
 .gd{display:grid;gap:8px} .gi{display:flex;align-items:center;gap:12px;background:#eef3f7;border-radius:14px;padding:10px 14px}
-.gi .ge{font-size:30px;line-height:1.1} .gi b{display:block;font-size:.98rem} .gi span.gl{font-size:.86rem;color:#5d6d7e;line-height:1.35}
-@media (min-width:900px){.gd{grid-template-columns:repeat(3,1fr)}}
-html[data-theme="dark"] .gi{background:#223040} html[data-theme="dark"] .gi span.gl{color:#9fb3c4}
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .gi{background:#223040} html:not([data-theme="light"]) .gi span.gl{color:#9fb3c4}}
+.gi .ge{font-size:30px;line-height:1.1} .gi>div{flex:1;min-width:0} .gi b{display:block;font-size:.98rem} .gi span.gl{font-size:.84rem;color:#5d6d7e;line-height:1.35}
+.gi .gt{font-size:.84rem;font-weight:700;white-space:nowrap;text-align:right}
+@media (min-width:900px){.gd{grid-template-columns:repeat(3,1fr)} .gi{flex-wrap:wrap}}
+html[data-theme="dark"] .gi{background:#223040} html[data-theme="dark"] .gi span.gl,html[data-theme="dark"] .bs div{color:#9fb3c4} html[data-theme="dark"] .bs .top{color:inherit}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .gi{background:#223040} html:not([data-theme="light"]) .gi span.gl,html:not([data-theme="light"]) .bs div{color:#9fb3c4} html:not([data-theme="light"]) .bs .top{color:inherit}}
 """
 
 
-def card(chosen):
-    if not chosen:
+def card(p):
+    if not p:
         return ""
-    rows = "".join(f'<div class="gi"><span class="ge">{c["icon"]}</span><div><b>{esc(c["name"])}</b>'
-                   f'<span class="gl">{esc(c["line"])}</span></div></div>' for c in chosen)
-    notes = list(dict.fromkeys(c["note"] for c in chosen if c["note"]))
-    title = "Tomorrow's a good day for" if chosen[0]["late"] else "Good day for"
-    return (f'<div class="card"><h2>{title}…</h2><div class="gd">{rows}</div>'
+    title = "Best time outside tomorrow" if p["late"] else "Best time outside today"
+    if p["alert"]:
+        return (f'<div class="card"><h2>{title}</h2><p style="margin:0">There\'s a weather alert out. Read it at the top of the '
+                f'page before you make plans.</p></div>')
+    if p["bad_air"]:
+        return (f'<div class="card"><h2>{title}</h2><p style="margin:0">Air quality looks poor, so it\'s a better day to take it '
+                f'easy indoors.</p></div>')
+    rate = lambda s: ("g", "Good") if s >= 65 else ("o", "OK") if s >= 45 else ("p", "Poor")
+    strip = "".join(f'<div class="{rate(w["score"])[0]}{" top" if w["name"] in p["names"] else ""}"><i></i>{w["name"].capitalize()}<br>{rate(w["score"])[1]}</div>' for w in p["windows"])
+    if p["score"] >= 45:
+        head = f'<div class="bw"><b>{p["when"]}</b></div><p style="margin:0">{esc(p["why"])}</p>'
+    else:
+        head = f'<div class="bw"><b>No great window</b></div><p style="margin:0">Least bad is {p["when"]}. Good day for a long book, and maybe a backup.</p>'
+    rows = "".join(f'<div class="gi"><span class="ge">{c["icon"]}</span><div><b>{esc(c["name"])}</b><span class="gl">{esc(c["line"])}</span></div>'
+                   f'<span class="gt">{c["when"]}</span></div>' for c in p["picks"])
+    notes = list(dict.fromkeys(c["note"] for c in p["picks"] if c["note"]))
+    return (f'<div class="card"><h2>{title}</h2>{head}<div class="bs">{strip}</div><div class="gd">{rows}</div>'
+            f'<p class="note">Times are our best guess and can be off by an hour or two.</p>'
             + "".join(f'<p class="note">{esc(n)}</p>' for n in notes) + '</div>')

@@ -3,12 +3,10 @@ import sys, os, json
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT); os.chdir(ROOT)
 from datetime import datetime
 import net; net.install()
-import weather, blocks
+import config; config.GOOD_DAY = True
+import weather, blocks, goodday, skyclock
 today = datetime.now(blocks.TZ).date()
 data = weather.gather(today)
-for k in ("five_day", "blocks", "snow", "aqi", "air"): print("LOOK", k, json.dumps(data.get(k), default=str)[:3800])
-print("LOOK period", json.dumps(data["forecast"]["periods"][:2], default=str))
-try:
-    import goodday
-    for p in goodday.picks(data, today): print("LOOK PICK", p)
-except ImportError: pass
+import json as J
+p = data["good_day"]; print("LOOK", J.dumps(p, default=str)[:3500]); print("LOOK script", goodday.for_script(p)); print("LOOK card", len(goodday.card(p)))
+import re; print("LOOK sky", re.sub(r"<[^>]+>", " ", skyclock.card(today)))
