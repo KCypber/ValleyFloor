@@ -110,6 +110,7 @@ def words(b):
     c, k = b["chance"], b["kind"]
     if c is None:
         return "No data"
+    c = 5 * round(c / 5)                   # match the number shown beside it
     if c < 10:
         return "Dry"
     if c < 30:
