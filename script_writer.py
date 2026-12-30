@@ -101,6 +101,9 @@ EXTRAS: pick the one or two that matter most today and leave the rest for the we
 - When it'll be wet: "blocks" has the chance for each part of today (morning, afternoon, evening,
   overnight), and the page shows the same boxes, so agree with them. Name the part of the day, never an
   exact hour or "in the next hour or two": our start times are often off by two hours or more.
+- "good_day_for", if there is one, is an activity the weather suits today. Give it one short line, and let
+  it be the day's bit of humor. Skip it if a recent script already used that activity. Never call
+  anything safe or open.
 - Air: an inversion today or in the next two days, or poor mixing. No burning advice of any kind.
 - "aqi": always include it if any day is above 100, with the day and its advice. If the air is
   good, a few words or nothing.

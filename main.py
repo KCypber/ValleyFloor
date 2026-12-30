@@ -31,6 +31,9 @@ def ground(data, items, today):
     except Exception as e:
         print(f"This morning's low unavailable ({e}).")
     out = showtime.on_the_ground(data, items, today, morning_low)
+    if data.get("good_day"):
+        import goodday
+        out["good_day_for"] = goodday.for_script(data["good_day"])
     if os.environ.get("GROUND_REPORT", "").strip():
         out["eyewitness_report_from_town"] = os.environ["GROUND_REPORT"].strip()[:400]
     return out
@@ -87,6 +90,12 @@ def main():
         blocks.grade(items, now)
     except Exception as e:
         print(f"Time blocks skipped ({e}).")
+    if getattr(config, "GOOD_DAY", False):
+        try:
+            import goodday
+            data["good_day"] = goodday.picks(data, today, now)
+        except Exception as e:
+            print(f"Good day picks skipped ({e}).")
     done = next((i for i in items if i["date"] == today.isoformat() and i.get("audio")), None)
     reuse = done and not args.new_audio and not args.force_video
     if reuse:

@@ -2,6 +2,8 @@
 plus current readings from any neighborhood stations."""
 
 import os
+from datetime import timedelta
+
 import requests
 
 import air
@@ -86,7 +88,7 @@ def local_stations():
 
 def five_day(periods, grid, today, days=5):
     """Today plus the next four days: high, low, sky, chance of rain or snow, snow in town."""
-    from datetime import datetime, timedelta
+    from datetime import datetime
     snow = air._expand(grid.get("snowfallAmount", {}).get("values"), lambda v: v / 25.4,
                        spread=True)
     out = []
@@ -177,7 +179,13 @@ def gather(today):
     except Exception as e:
         print(f"Time blocks unavailable ({e}).")
         parts = None
-    return {"forecast": forecast, "stations": stations, "aqi": air_quality, "blocks": parts,
+    later = None
+    if parts:
+        try:
+            later = blocks.forecast(grid, today + timedelta(days=1))
+        except Exception as e:
+            print(f"Tomorrow's time blocks unavailable ({e}).")
+    return {"forecast": forecast, "stations": stations, "aqi": air_quality, "blocks": parts, "blocks_tomorrow": later,
             "five_day": five_day(forecast["periods"], grid, today),
             "air": {"outlook": air.outlook(grid, today), "live": air.live_check(stations)},
             "snow": snow.gather(grid, today, town_temp)}
