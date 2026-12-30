@@ -26,8 +26,10 @@ LIVE = "https://api.open-meteo.com/v1/forecast"
 PAST = "https://historical-forecast-api.open-meteo.com/v1/forecast"
 SCORES = os.path.join(config.SITE_DIR, "blocks.csv")
 GAUGE = os.path.join("data", "gauge.csv")
+ODDS = {"isolated": .15, "slight_chance": .15, "patchy": .3, "scattered": .4, "chance": .4, "areas": .5,
+        "occasional": .6, "numerous": .7, "likely": .7, "widespread": 1, "definite": 1}
 WET = 0.02                       # inches in a block that count as wet, as in the test
-COLS = ["date", "block", "said_chance", "said_kind", "gauge_in", "coldest_f", "radar_model_in", "wet"]
+COLS = ["date", "block", "said_chance", "said_kind", "said_from", "gauge_in", "coldest_f", "radar_model_in", "wet"]
 
 
 def _start(day, hour):
@@ -46,10 +48,10 @@ def _hours(url, what, **params):
 def _kind(types, snow_in, liquid_in, temp):
     """rain, snow, either or icy. "types" is the weather service's own list for each hour, the same one
     behind its wording; the amounts (about 10 inches of snow per inch of water) are only a fallback."""
-    has = lambda t, *w: any(x in k for k in t for x in w)
-    ice = sum(has(t, "freezing_rain", "freezing_drizzle", "sleet", "ice_pellets") for t in types)
-    snow, rain = sum(has(t, "snow") for t in types), sum(has(t, "rain", "drizzle") for t in types)
-    if ice >= 2:
+    odds = lambda t, *w: max([o for k, o in t if any(x in k for x in w)], default=0)
+    add = lambda *w: sum(odds(t, *w) for t in types)
+    ice, snow, rain = add("freezing_rain", "freezing_drizzle", "sleet", "ice_pellets"), add("snow"), add("rain", "drizzle")
+    if ice >= 0.8:
         return "icy mix"
     if snow or rain:
         return "rain or snow" if min(snow, rain) * 3 >= max(snow, rain) else "snow" if snow > rain else "rain"
@@ -63,27 +65,34 @@ def _kind(types, snow_in, liquid_in, temp):
 
 def forecast(grid, day, now=None):
     now = now or datetime.now(TZ)
-    pop = _hours(LIVE, "precipitation_probability", models="ncep_nbm_conus",
-                 past_days=1, forecast_days=4)      # past_days: after 4pm here it is already tomorrow in UTC
     g = lambda k, f=lambda v: v, spread=False: {
         t.astimezone(timezone.utc): v for t, v in
         air._expand((grid.get(k) or {}).get("values"), f, spread).items()}
+    source = "blend"
+    try:
+        # past_days: after 4pm here it is already tomorrow in UTC
+        pop = _hours(LIVE, "precipitation_probability", models="ncep_nbm_conus", past_days=1, forecast_days=4)
+    except Exception as e:                 # their server is down: the weather service's own chances
+        print(f"Time blocks: using the weather service's chances ({type(e).__name__}).")
+        source = "nws"
+        pop = {t + timedelta(hours=1): v for t, v in g("probabilityOfPrecipitation").items()}
     snow, wet = g("snowfallAmount", lambda v: v / 25.4, True), g("quantitativePrecipitation", lambda v: v / 25.4, True)
     temp, sky = g("temperature", lambda v: v * 9 / 5 + 32), g("skyCover")
     # _expand does arithmetic on values, so hand it row numbers and look the words up afterwards.
     rows = [v for v in (grid.get("weather") or {}).get("values") or [] if v.get("value")]
-    types = {t.astimezone(timezone.utc): [x.get("weather") or "" for x in rows[int(i)]["value"]] for t, i in
+    types = {t.astimezone(timezone.utc): [(x["weather"], ODDS.get(x.get("coverage"), 0.4)) for x in rows[int(i)]["value"] if x.get("weather")] for t, i in
              air._expand([{"validTime": v["validTime"], "value": i} for i, v in enumerate(rows)]).items()}
     out = []
     for name, when, h in PARTS:
         a = _start(day, h)
         hrs = [(a + timedelta(hours=i)).astimezone(timezone.utc) for i in range(6)]
         chance = [pop.get(t + timedelta(hours=1)) for t in hrs]       # an hour's chance is stamped at its end
-        if None in chance:
-            raise ValueError(f"no chance for {name}")
+        chance = [c for c in chance if c is not None]
+        if len(chance) < 3 and a + timedelta(hours=6) > now + timedelta(hours=2):
+            raise ValueError(f"no chance for {name}")       # a block that's over may have gaps; one ahead may not
         mean = lambda s: (lambda v: sum(v) / len(v) if v else None)([s[t] for t in hrs if t in s])
         out.append({"name": name, "when": when, "start": a.isoformat(), "end": (a + timedelta(hours=6)).isoformat(),
-                    "chance": round(max(chance)),
+                    "chance": round(max(chance)) if chance else None, "source": source,
                     "kind": _kind([types.get(t) or [] for t in hrs], sum(snow.get(t, 0) for t in hrs), sum(wet.get(t, 0) for t in hrs), mean(temp)),
                     "sky": mean(sky)})
     return out
@@ -99,6 +108,8 @@ def merge(old, new, now=None):
 
 def words(b):
     c, k = b["chance"], b["kind"]
+    if c is None:
+        return "No data"
     if c < 10:
         return "Dry"
     if c < 30:
@@ -107,7 +118,7 @@ def words(b):
 
 
 def _icon(b):
-    if b["chance"] >= 30:
+    if (b["chance"] or 0) >= 30:
         return {"rain": "🌧️", "snow": "❄️"}.get(b["kind"], "🌨️")
     sky, night = b.get("sky"), b["name"] in ("Evening", "Overnight")
     if sky is None or sky > 65:
@@ -116,7 +127,7 @@ def _icon(b):
 
 
 def _pct(c):
-    return "<5%" if c < 5 else ">95%" if c > 95 else f"{5 * round(c / 5)}%"
+    return "–" if c is None else "<5%" if c < 5 else ">95%" if c > 95 else f"{5 * round(c / 5)}%"
 
 
 CSS = """
@@ -145,7 +156,7 @@ def card(blocks, now=None):
     now = now or datetime.now(TZ)
     stamp = f'Updated {now:%-I:%M %p}.'
     ahead = [b for b in blocks if datetime.fromisoformat(b["end"]) > now]
-    if max((b["chance"] for b in blocks), default=0) < 15:
+    if max((b["chance"] or 0 for b in blocks), default=0) < 15:
         return (f'<div class="card"><h2>Rain &amp; snow today</h2><p style="margin:0">'
                 f'{"☀️" if ahead and (ahead[0].get("sky") or 100) < 50 else "☁️"} Rain or snow isn\'t likely today or tonight.</p>'
                 f'<p class="note">{stamp}</p></div>')
@@ -154,7 +165,7 @@ def card(blocks, now=None):
         a, z = (int(datetime.fromisoformat(b[k]).timestamp() * 1000) for k in ("start", "end"))
         tiles += (f'<div class="tb" data-a="{a}" data-z="{z}"><b>{b["name"]}</b><small>{b["when"]}</small>'
                   f'<span class="ti">{_icon(b)}</span><span class="tp">{html.escape(_pct(b["chance"]))}</span>'
-                  f'<span class="tw">{words(b)}</span><span class="tbar"><i style="width:{b["chance"]}%"></i></span></div>')
+                  f'<span class="tw">{words(b)}</span><span class="tbar"><i style="width:{b["chance"] or 0}%"></i></span></div>')
     return (f'<div class="card"><h2>Rain &amp; snow today</h2><div class="tod">{tiles}</div>'
             f'<p class="note">Chance of rain or snow in town. Near freezing, it could be either. {stamp}</p></div>{JS}')
 
@@ -185,7 +196,7 @@ def grade(items, now=None):
     if os.path.exists(SCORES):
         rows = {(r["date"], r["block"]): r for r in csv.DictReader(open(SCORES))}
     todo = [(i["date"], b) for i in items for b in i.get("blocks_first") or []
-            if (i["date"], b["name"]) not in rows and datetime.fromisoformat(b["end"]) < now - timedelta(minutes=30)
+            if b["chance"] is not None and (i["date"], b["name"]) not in rows and datetime.fromisoformat(b["end"]) < now - timedelta(minutes=30)
             and date.fromisoformat(i["date"]) >= now.date() - timedelta(days=10)]
     if todo:
         first = min(d for d, _ in todo)
@@ -197,7 +208,7 @@ def grade(items, now=None):
             model = None if None in hrs else round(sum(hrs), 2)
             got, cold = _gauge(a, z)
             agree = None not in (got, model) and (got >= WET) == (model >= WET)
-            rows[d, b["name"]] = {"date": d, "block": b["name"], "said_chance": b["chance"], "said_kind": b["kind"],
+            rows[d, b["name"]] = {"date": d, "block": b["name"], "said_chance": b["chance"], "said_kind": b["kind"], "said_from": b.get("source"),
                                   "gauge_in": got, "coldest_f": cold, "radar_model_in": model,
                                   "wet": ("yes" if got >= WET else "no") if agree else ""}
         order = [p[0] for p in PARTS]
