@@ -14,42 +14,47 @@ def iem(d, la=LA, lo=LO):
             if r.ok: return r.json()["data"]
         except Exception: time.sleep(2)
     return None
-x = iem("2026-12-20"); P("iem sample", len(x or []), (x or [])[:2])
-gauge = {d: v["precip_in"] for d, v in neighbor.daily().items() if d < date.today()}
-P("gauge days", len(gauge), min(gauge), max(gauge), "total", round(sum(gauge.values()), 2))
-src = {}
-if x:
-    k = next(k for k in x[0] if "precip" in k)
-    with ThreadPoolExecutor(4) as ex: got = dict(zip(gauge, ex.map(iem, map(str, gauge))))
-    src["iem"] = {d: (sum(h[k] or 0 for h in v) if v else None) for d, v in got.items()}
-def om(url, m=None):
-    p = {"latitude": LA, "longitude": LO, "hourly": "precipitation", "timezone": "America/Los_Angeles", "precipitation_unit": "inch", "start_date": min(gauge), "end_date": max(gauge)}
-    if m: p["models"] = m
-    r = requests.get(url, params=p, timeout=60); h = r.json()["hourly"]; o = {}
-    for t, v in zip(h["time"], h["precipitation"]):
-        if v is not None: o[date.fromisoformat(t[:10])] = o.get(date.fromisoformat(t[:10]), 0) + v
-    return o
-for n, u, m in (("era5land", "https://archive-api.open-meteo.com/v1/archive", "era5_land"), ("hrrr", "https://historical-forecast-api.open-meteo.com/v1/forecast", "ncep_hrrr_conus")):
-    try: src[n] = om(u, m)
-    except Exception as e: P(n, e)
-W = "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data"
-for t in ("804:WA:SNTL", "1104:WA:SNTL", "702:WA:SNTL"):
-    try:
-        v = requests.get(W, params={"stationTriplets": t, "elements": "PRCPSA", "duration": "DAILY", "beginDate": str(min(gauge)), "endDate": str(max(gauge))}, timeout=60).json()[0]["data"][0]["values"]
-        src[t] = {date.fromisoformat(q["date"][:10]): q.get("value") for q in v}
-    except Exception as e: P(t, e)
+def st4(d):
+    for _ in range(3):
+        try:
+            r = requests.get("https://mesonet.agron.iastate.edu/json/stage4.py", params={"lat": LA, "lon": LO, "valid": str(d), "tz": "UTC"}, headers=H, timeout=60)
+            if r.ok: return r.json()["data"]
+            err = r.status_code, r.text[:200]
+        except Exception as e: err = e
+        time.sleep(2)
+    P("st4", d, err); return None
+from zoneinfo import ZoneInfo
+PT = ZoneInfo("America/Los_Angeles"); UTC = ZoneInfo("UTC")
 def corr(a, b):
     n = len(a); ma, mb = sum(a)/n, sum(b)/n; c = sum((p-ma)*(q-mb) for p, q in zip(a, b)); return c / ((sum((p-ma)**2 for p in a)*sum((q-mb)**2 for q in b))**.5 or 1)
-for n, s in src.items():
-    ds = [d for d in gauge if s.get(d) is not None]
-    if len(ds) < 10: P(n, "too few", len(ds)); continue
-    agree = sum((gauge[d] >= .02) == (s[d] >= .02) for d in ds)
-    P(n, "days", len(ds), "corr", round(corr([gauge[d] for d in ds], [s[d] for d in ds]), 2), "total", round(sum(s[d] for d in ds), 2), "gauge", round(sum(gauge[d] for d in ds), 2), "wet/dry agree", agree, "said wet, gauge dry", sum(s[d] >= .02 > gauge[d] for d in ds), "missed", sum(gauge[d] >= .02 > s[d] for d in ds))
-for d in sorted(gauge): P(d, "gauge", gauge[d], {n: (round(s[d], 2) if s.get(d) is not None else None) for n, s in src.items()})
+gauge = {d: v["precip_in"] for d, v in neighbor.daily().items() if d < date(2026, 12, 20)}
+P("st4 sample", (st4("2026-11-30") or [])[:4], (st4("2026-12-10") or [])[-3:])
+days = [date(2026, 10, 30) + timedelta(i) for i in range(53)]
+H4, HI = {}, {}
+with ThreadPoolExecutor(4) as ex:
+    for d, v in zip(days, ex.map(st4, days)):
+        for h in v or []:
+            t = datetime.fromisoformat(h.get("end_valid", h.get("valid", "")).replace("Z", "+00:00")); q = h.get("p01m"); q = q / 25.4 if q is not None else h.get("p01i")
+            if q is not None: H4[t] = q
+    for d, v in zip(days, ex.map(lambda d: iem(d), map(str, days))):
+        for h in v or []: HI[datetime.fromisoformat(h["valid_utc"].replace("Z", "+00:00"))] = h["hourly_precip_in"] or 0
+r = requests.get("https://historical-forecast-api.open-meteo.com/v1/forecast", params={"latitude": LA, "longitude": LO, "hourly": "precipitation", "timezone": "UTC", "precipitation_unit": "inch", "start_date": "2026-10-30", "end_date": "2026-12-21", "models": "ncep_hrrr_conus"}, timeout=60).json()["hourly"]
+HH = {datetime.fromisoformat(t).replace(tzinfo=UTC): v for t, v in zip(r["time"], r["precipitation"]) if v is not None}
+P("hours", len(H4), len(HI), len(HH))
+for n, S in (("st4", H4), ("iemre", HI), ("hrrr", HH)):
+    if not S: continue
+    for a0, b0 in ((date(2026, 11, 1), date(2026, 11, 25)), (date(2026, 11, 26), date(2026, 12, 19)), (date(2026, 11, 1), date(2026, 12, 19))):
+        ds = [d for d in gauge if a0 <= d <= b0]; o = []
+        for sh in range(-12, 31, 2):
+            day = {}
+            for t, v in S.items(): k = (t - timedelta(hours=sh + 1) + timedelta(minutes=30)).astimezone(PT).date(); day[k] = day.get(k, 0) + v
+            o.append((sh, round(corr([gauge[d] for d in ds], [day.get(d, 0) for d in ds]), 2)))
+        P(n, a0, b0, "best shift", max(o, key=lambda x: x[1]), "none", dict(o)[0], o)
 for m, hr in (("ncep_nbm_conus", 12), ("ncep_nbm_conus", 11), ("ecmwf_ifs025", 6), ("gfs_global", 6), ("gem_seamless", 0), ("gem_global", 0), ("icon_global", 6), ("ncep_hrrr_conus", 12), ("ukmo_global_deterministic_10km", 0)):
     o = []
     for d in ("2025-01-15", "2025-06-15", "2025-10-15", "2025-12-15", "2026-02-15", "2026-04-15", "2026-08-15", "2026-11-15", "2026-12-20"):
-        r = requests.get("https://single-runs-api.open-meteo.com/v1/forecast", params={"latitude": LA, "longitude": LO, "hourly": "precipitation,precipitation_probability", "models": m, "run": f"{d}T{hr:02d}:00"}, timeout=60)
+        try: r = requests.get("https://single-runs-api.open-meteo.com/v1/forecast", params={"latitude": LA, "longitude": LO, "hourly": "precipitation,precipitation_probability", "models": m, "run": f"{d}T{hr:02d}:00"}, timeout=25)
+        except Exception as e: o.append((d[2:7], "slow")); continue
         h = r.json().get("hourly", {}) if r.ok else {}
         o.append((d[2:7], r.status_code, sum(v is not None for v in h.get("precipitation", [])), sum(v is not None for v in h.get("precipitation_probability", []))))
     P("runs", m, hr, o)
