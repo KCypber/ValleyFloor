@@ -178,6 +178,9 @@ def plan(data, grid, today, now=None):
     late = sun_times(today)[1] - now < timedelta(hours=2)
     day = today + timedelta(days=1) if late else today
     ws = windows(blocks.hourly(grid), day, now)
+    if not ws and not late:                # not enough of today left for a real window
+        late, day = True, today + timedelta(days=1)
+        ws = windows(blocks.hourly(grid), day, now)
     if not ws:
         return None
     aq = (data.get("aqi") or {}).get("days") or []
