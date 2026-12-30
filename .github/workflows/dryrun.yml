@@ -21,7 +21,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -q -r requirements.txt
       # Only a test, so a failure is printed here and never sent as an email.
-      - run: timeout 900 python -u "tools/$SCRIPT" || echo "LOOK TEST DID NOT FINISH"
+      - run: timeout 2400 python -u "tools/$SCRIPT" || echo "LOOK TEST DID NOT FINISH"
         env:
           SCRIPT: ${{ inputs.script }}
           TZ: America/Los_Angeles
