@@ -4,6 +4,10 @@ on:
   schedule:
     # 12:00 UTC = 4am Pacific in winter, 5am in summer. GitHub can start a few minutes late.
     - cron: "30 12 * * *"
+    # Two refreshes, late morning and late afternoon. They keep the morning's recording and
+    # the forecast we're graded on, and only update the numbers on the page.
+    - cron: "41 17 * * *"
+    - cron: "11 23 * * *"
   workflow_dispatch:        # adds a "Run workflow" button for testing by hand
     inputs:
       make_video:

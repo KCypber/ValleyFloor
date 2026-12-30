@@ -77,12 +77,23 @@ def main():
 
     if today.weekday() == 4:
         data["weekend_edition"] = True
+    same = next((i for i in items if i["date"] == today.isoformat()), {})
+    now = datetime.now(ZoneInfo("America/Los_Angeles"))
+    try:
+        import blocks
+        # Only a forecast made before 9am is graded, and only that first one.
+        data["blocks_first"] = same.get("blocks_first") or (data.get("blocks") if now.hour < 9 else None)
+        data["blocks"] = blocks.merge(same.get("blocks"), data.get("blocks"), now)
+        blocks.grade(items, now)
+    except Exception as e:
+        print(f"Time blocks skipped ({e}).")
     done = next((i for i in items if i["date"] == today.isoformat() and i.get("audio")), None)
     reuse = done and not args.new_audio and not args.force_video
     if reuse:
         # Today's Floorcast is already recorded: keep it (and its script) so a page rebuild
         # doesn't pay for new audio or leave the read-along out of step with the recording.
         script = done["script"]
+        data["recorded"] = done.get("recorded")
         data["cues"] = done.get("cues") or []
         print("Keeping today's recorded Floorcast.")
     else:
@@ -118,6 +129,7 @@ def main():
             os.makedirs(config.SITE_DIR, exist_ok=True)
             make_audio(script, os.path.join(config.SITE_DIR, "floorcast.mp3"))
             audio_file = "floorcast.mp3"
+            data["recorded"] = now.isoformat(timespec="minutes")
             data["cues"] = make_cues(script, data)
             print("Audio Floorcast saved.")
         except Exception as e:

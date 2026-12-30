@@ -98,6 +98,9 @@ WHAT TO COVER
 EXTRAS: pick the one or two that matter most today and leave the rest for the website
 - Mountain snowpack (the SNOTEL sites in "snow"): one line, when there's new snow up there, on
   Fridays, or when the mountain is the story. If a site has "depth_note", don't quote its depth.
+- When it'll be wet: "blocks" has the chance for each part of today (morning, afternoon, evening,
+  overnight), and the page shows the same boxes, so agree with them. Name the part of the day, never an
+  exact hour or "in the next hour or two": our start times are often off by two hours or more.
 - Air: an inversion today or in the next two days, or poor mixing. No burning advice of any kind.
 - "aqi": always include it if any day is above 100, with the day and its advice. If the air is
   good, a few words or nothing.

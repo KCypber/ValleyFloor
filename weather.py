@@ -104,14 +104,19 @@ def five_day(periods, grid, today, days=5):
         if not day_p and not night_p:
             continue
         main = day_p or night_p
-        chances = [p.get("rain_chance") or 0 for p in (day_p, night_p) if p]
+        chance = main.get("rain_chance") or 0
+        # The words describe the daytime, so the chance beside them must too. A wetter night
+        # gets its own line ("Partly Sunny" next to 95% was really Saturday night's rain).
+        night = (night_p.get("rain_chance") or 0) if day_p and night_p else 0
         out.append({
             "date": d.isoformat(),
             "label": ("Today" if day_p else "Tonight") if i == 0 else f"{d:%a}",
             "high": day_p["temp"] if day_p else None,
             "low": night_p["temp"] if night_p else None,
             "short": main.get("short") or "",
-            "chance": max(chances) if chances else 0,
+            "chance": chance,
+            "night_chance": night if night >= 30 and night >= chance + 15 else None,
+            "night_short": night_p.get("short") if night_p else None,
             "snow_in": round(sum(v for h, v in snow.items() if h.date() == d), 1),
         })
     return out
@@ -166,7 +171,13 @@ def gather(today):
     except Exception as e:
         print(f"Air quality unavailable today ({e}).")
         air_quality = None
-    return {"forecast": forecast, "stations": stations, "aqi": air_quality,
+    try:
+        import blocks
+        parts = blocks.forecast(grid, today)
+    except Exception as e:
+        print(f"Time blocks unavailable ({e}).")
+        parts = None
+    return {"forecast": forecast, "stations": stations, "aqi": air_quality, "blocks": parts,
             "five_day": five_day(forecast["periods"], grid, today),
             "air": {"outlook": air.outlook(grid, today), "live": air.live_check(stations)},
             "snow": snow.gather(grid, today, town_temp)}

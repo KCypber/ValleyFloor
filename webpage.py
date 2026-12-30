@@ -104,7 +104,8 @@ def add_forecast(day, script, video_file, data, recs=None, items=None, predicted
                      "alerts": [a["event"] for a in data["forecast"]["alerts"]],
                      "predicted": predicted, "video_url": video_url,
                      "audio": audio_file or same.get("audio"),
-                     "cues": data.get("cues") or []})
+                     "cues": data.get("cues") or [], "recorded": data.get("recorded"),
+                     "blocks": data.get("blocks"), "blocks_first": data.get("blocks_first")})
     cutoff = (day - timedelta(days=config.KEEP_DAYS)).isoformat()
     items = [i for i in items if i["date"] >= cutoff]
     json.dump(items, open(INDEX, "w"), indent=2)

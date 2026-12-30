@@ -8,9 +8,10 @@ import re
   6. Everything else (tables, full text) folded away under "More detail"
 """
 
-from datetime import date
+from datetime import date, datetime
 from html import escape as esc
 
+import blocks
 import config
 import mountain
 import terms
@@ -188,19 +189,20 @@ th,td{padding:6px;border-bottom:1px solid #e5e8e8;text-align:left} th{background
    grid-template-columns:repeat(4,1fr);align-items:stretch;
    grid-template-areas:
      "hero hero hero five"
+     "tod  tod  tod  five"
      "mtn  mtn  sat  score"
      "mtn  mtn  sat  models"
      "rec  rec  why  why"
      "air  air  air  air"
      "burn burn note note"
      "more more more more"}
- .w-hero{grid-area:hero} .w-air{grid-area:air} .w-mtn{grid-area:mtn} .w-sat{grid-area:sat}
+ .w-hero{grid-area:hero} .w-tod{grid-area:tod} .w-air{grid-area:air} .w-mtn{grid-area:mtn} .w-sat{grid-area:sat}
  .w-score{grid-area:score} .w-rec{grid-area:rec} .w-why{grid-area:why} .w-note{grid-area:note}
  .w-more{grid-area:more} .w-models{grid-area:models} .w-five{grid-area:five}
  .w-burn{grid-area:burn}
  .collage .w-five .fday{padding:12px 4px}
  .collage.nosat{grid-template-areas:
-     "hero hero hero five" "mtn mtn mtn score" "mtn mtn mtn models" "rec rec why why"
+     "hero hero hero five" "tod tod tod five" "mtn mtn mtn score" "mtn mtn mtn models" "rec rec why why"
      "air air air air" "burn burn note note" "more more more more"}
  .collage.nosat .w-sat{display:none}
  .collage video{aspect-ratio:16/9;object-fit:cover}
@@ -280,11 +282,15 @@ def _cards(item):
 def _audio_box(item):
     """Audio-only Floorcast: a play button, the data cards as they're mentioned, and the script."""
     script = esc(item.get("script", "")).replace("\n", "<br>")
+    try:
+        at = f"{datetime.fromisoformat(item['recorded']):%-I:%M %p}"
+    except (KeyError, TypeError, ValueError):
+        at = "this morning"
     return f"""<div class="cast">Today's Floorcast · listen</div>
 <div class="abox">
  <button class="aplay" id="aplay" aria-label="Play today's Floorcast">▶</button>
  <div class="ainfo"><b>Today's forecast in about a minute</b>
-  <div class="abar"><div id="aprog"></div></div><small id="atime">Tap play</small></div>
+  <div class="abar"><div id="aprog"></div></div><small id="atime">Tap play</small><small class="arec">Recorded {"" if at == "this morning" else "at "}{at}</small></div>
  <audio id="cast" preload="metadata" src="floorcast.mp3?d={esc(item["date"])}"></audio>
 </div>
 <div class="cues acues">{_cards(item)}</div>
@@ -518,6 +524,13 @@ def _burn(data):
             'source of heat. Always check current burn restrictions.</p></div>')
 
 
+def _wet(text):
+    """The rain or snow part of the night's words: "Mostly Cloudy then Rain Likely" -> "rain"."""
+    t = (text or "").lower()
+    rain, snow = any(w in t for w in ("rain", "shower", "drizzle")), any(w in t for w in ("snow", "flurr"))
+    return "rain or snow" if rain and snow else "snow" if snow else "rain" if rain else ""
+
+
 def _five(data):
     days = data.get("five_day") or []
     if not days:
@@ -535,9 +548,11 @@ def _five(data):
         # "Mostly Sunny then Slight Chance Snow" at 16% deserves the sun, not a snowflake
         look = d["short"].split(" then ")[0] if (d["chance"] or 0) < 30 else d["short"]
         chance = f'<span class="fpop">💧 {d["chance"]}%</span>' if d["chance"] else ""
+        night = (f'<br><span class="fpop">🌙 {d["night_chance"]}%</span>{"at night" if not _wet(d.get("night_short")) else ""}{_wet(d.get("night_short"))}'
+                 if d.get("night_chance") else "")
         rows += (f'<div class="fday"><b class="fname">{esc(d["label"])}</b>'
                  f'<span class="ficon">{_icon(look)}</span>'
-                 f'<span class="fdesc">{esc(d["short"])}<br>{chance}{snow}</span>'
+                 f'<span class="fdesc">{esc(d["short"])}<br>{chance}{snow}{night}</span>'
                  f'<span class="ftemp">{hi}<small>{lo}</small></span></div>')
     return f'<div class="card"><h2>Next 5 days</h2><div class="five">{rows}</div>{own}</div>'
 
@@ -647,7 +662,7 @@ Records: NOAA, {esc(config.RECORDS_STATION_NAME)}. The presenter is AI-generated
 def render(data, day, items, video_file, all_time_html="", snotel_table=""):
     script = items[0]["script"] if items else ""
     # Order here is the phone order (stacked); the collage on wide screens is set in CSS.
-    windows = [("hero", _hero(data, day, video_file, script, items)), ("five", _five(data)),
+    windows = [("hero", _hero(data, day, video_file, script, items)), ("tod", blocks.card(data.get("blocks"))), ("five", _five(data)),
                ("mtn", _mountain(data)), ("sat", _satellite()),
                ("score", _score(data.get("yesterday_check"))), ("models", _models(data.get("models"))),
                ("rec", _records_bar(data)), ("air", _air(data)),
@@ -669,7 +684,7 @@ def render(data, day, items, video_file, all_time_html="", snotel_table=""):
 <link rel="manifest" href="manifest.webmanifest">
 <script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script><meta name="theme-color" content="#2c4a6b">
 <link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Valley Floor">
-<title>Trout Lake, WA Weather Forecast · The Valley Floor</title><style>{CSS}</style></head>
+<title>Trout Lake, WA Weather Forecast · The Valley Floor</title><style>{CSS}{blocks.CSS}</style></head>
 <body><div class="wrap collage">{body}</div><div id="getapp" hidden><img src="icon-192.png" alt=""><div><b>Get the Valley Floor app</b>
 <small id="getapp-how">Add it to your home screen. It's free.</small></div>
 <button id="getapp-go">Add</button><button id="getapp-x" aria-label="Close">✕</button></div>
