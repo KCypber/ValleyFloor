@@ -4,7 +4,7 @@ The chance is the highest hourly chance in the block from the National Blend of 
 number that was tested on Nov-Dec 2026 mornings: wet or dry was called right in 86% of blocks, and
 the percentages were honest (50-70% came true 11 times in 16, over 90% 21 in 22). Start times were
 off by 2 hours or more half the time, so the page never gives an exact hour. Rain or snow comes
-from the weather service's own amounts and hasn't been tested, so it's worded as likely, not certain.
+from the weather service's own hour-by-hour types and hasn't been tested, so it's worded as likely, not certain.
 
 The morning's first numbers are kept in "blocks_first" and graded in docs/blocks.csv. Later
 refreshes only change the blocks still ahead.
@@ -43,8 +43,16 @@ def _hours(url, what, **params):
             for t, v in zip(h["time"], h[what]) if v is not None}
 
 
-def _kind(snow_in, liquid_in, temp):
-    """rain, snow or either, from the weather service's amounts (about 10 inches of snow per inch of water)."""
+def _kind(types, snow_in, liquid_in, temp):
+    """rain, snow, either or icy. "types" is the weather service's own list for each hour, the same one
+    behind its wording; the amounts (about 10 inches of snow per inch of water) are only a fallback."""
+    has = lambda t, *w: any(x in k for k in t for x in w)
+    ice = sum(has(t, "freezing_rain", "freezing_drizzle", "sleet", "ice_pellets") for t in types)
+    snow, rain = sum(has(t, "snow") for t in types), sum(has(t, "rain", "drizzle") for t in types)
+    if ice >= 2:
+        return "icy mix"
+    if snow or rain:
+        return "rain or snow" if min(snow, rain) * 3 >= max(snow, rain) else "snow" if snow > rain else "rain"
     if liquid_in and liquid_in >= 0.01:
         share = snow_in / (liquid_in * 10)
         return "snow" if share >= 0.7 else "rain" if share <= 0.15 else "rain or snow"
@@ -62,6 +70,7 @@ def forecast(grid, day, now=None):
         air._expand((grid.get(k) or {}).get("values"), f, spread).items()}
     snow, wet = g("snowfallAmount", lambda v: v / 25.4, True), g("quantitativePrecipitation", lambda v: v / 25.4, True)
     temp, sky = g("temperature", lambda v: v * 9 / 5 + 32), g("skyCover")
+    types = g("weather", lambda v: [x.get("weather") or "" for x in v])
     out = []
     for name, when, h in PARTS:
         a = _start(day, h)
@@ -72,7 +81,7 @@ def forecast(grid, day, now=None):
         mean = lambda s: (lambda v: sum(v) / len(v) if v else None)([s[t] for t in hrs if t in s])
         out.append({"name": name, "when": when, "start": a.isoformat(), "end": (a + timedelta(hours=6)).isoformat(),
                     "chance": round(max(chance)),
-                    "kind": _kind(sum(snow.get(t, 0) for t in hrs), sum(wet.get(t, 0) for t in hrs), mean(temp)),
+                    "kind": _kind([types.get(t) or [] for t in hrs], sum(snow.get(t, 0) for t in hrs), sum(wet.get(t, 0) for t in hrs), mean(temp)),
                     "sky": mean(sky)})
     return out
 
