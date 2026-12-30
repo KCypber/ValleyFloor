@@ -55,7 +55,8 @@ def _kind(snow_in, liquid_in, temp):
 
 def forecast(grid, day, now=None):
     now = now or datetime.now(TZ)
-    pop = _hours(LIVE, "precipitation_probability", models="ncep_nbm_conus", forecast_days=3)
+    pop = _hours(LIVE, "precipitation_probability", models="ncep_nbm_conus",
+                 past_days=1, forecast_days=4)      # past_days: after 4pm here it is already tomorrow in UTC
     g = lambda k, f=lambda v: v, spread=False: {
         t.astimezone(timezone.utc): v for t, v in
         air._expand((grid.get(k) or {}).get("values"), f, spread).items()}
