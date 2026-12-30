@@ -2,7 +2,7 @@
   {
     "date": "2026-12-29",
     "script": "Steady rain moves in early this afternoon, and it's the soaking kind. Here's your Floorcast for Tuesday, December twenty-ninth.\n\nAt four forty-one this morning, it was thirty degrees in town. The ranger station measured eleven inches of snow on the ground Monday at two. I promised you forty yesterday, and we stalled at thirty-six. I was dressed for the wrong day.\n\nThis morning, patchy freezing fog, so windshields may need a scrape. Cold air's stuck on the valley floor under a warmer lid. A little rain or snow could show up before one, then it fills in, high thirty-nine.\n\nOver half an inch of rain by evening, with the snow level above three thousand feet. That makes for heavy, soggy snow in the driveway.\n\nTonight, rain tapers late, fog returns, low twenty-eight. Wet spots can freeze.\n\nWednesday, lighter rain and snow, barely a dusting, high thirty-eight. Thursday and Friday, just a chance of either, upper thirties.\n\nThat's the weather from the valley floor. Have a good one, neighbors.",
-    "headline": "Tuesday: 39\u00b0F",
+    "headline": "Tonight: 26\u00b0F",
     "alerts": [],
     "predicted": {
       "high": 39,
@@ -48,7 +48,51 @@
         "label": "Tomorrow",
         "value": "38\u00b0 / 26\u00b0 \u00b7 Rain/Snow"
       }
-    ]
+    ],
+    "recorded": null,
+    "blocks": [
+      {
+        "name": "Morning",
+        "when": "6 AM\u2013noon",
+        "start": "2026-12-29T06:00:00-08:00",
+        "end": "2026-12-29T12:00:00-08:00",
+        "chance": 28,
+        "source": "blend",
+        "kind": "rain or snow",
+        "sky": null
+      },
+      {
+        "name": "Afternoon",
+        "when": "noon\u20136 PM",
+        "start": "2026-12-29T12:00:00-08:00",
+        "end": "2026-12-29T18:00:00-08:00",
+        "chance": 100,
+        "source": "blend",
+        "kind": "rain",
+        "sky": 98.0
+      },
+      {
+        "name": "Evening",
+        "when": "6 PM\u2013mid.",
+        "start": "2026-12-29T18:00:00-08:00",
+        "end": "2026-12-30T00:00:00-08:00",
+        "chance": 92,
+        "source": "blend",
+        "kind": "rain",
+        "sky": 90.66666666666667
+      },
+      {
+        "name": "Overnight",
+        "when": "mid.\u20136 AM",
+        "start": "2026-12-30T00:00:00-08:00",
+        "end": "2026-12-30T06:00:00-08:00",
+        "chance": 13,
+        "source": "blend",
+        "kind": "rain",
+        "sky": 61.333333333333336
+      }
+    ],
+    "blocks_first": null
   },
   {
     "date": "2026-12-28",
