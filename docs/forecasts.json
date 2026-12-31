@@ -1,5 +1,141 @@
 [
   {
+    "date": "2026-12-31",
+    "script": "Step outside and it's gray, still, and right at the freezing mark: thirty-two degrees at five thirty-one this morning, after dipping to thirty. Here's your Floorcast for Thursday, December thirty-first.\n\nThe ranger station measured ten inches of snow on the ground Wednesday at two. Wednesday's high was thirty-five. I'd said thirty-seven, which is close enough that I'm bringing it up.\n\nThis morning, patchy freezing fog and maybe a stray flake, but nothing to shovel. Mostly cloudy, high thirty-eight. Late afternoon's the mildest stretch, good for a walk before dark.\n\nTonight, the old year goes out quietly. Mostly cloudy, a flake or two possible, then freezing fog and a low of twenty-two. Expect frosty windshields.\n\nNew Year's Day, cold air stays pooled under a warmer lid, so fog may be slow to leave. Then some sun. The high's a tough call, thirty-four to forty-one. I'm leaning thirty-seven.\n\nSaturday starts mostly sunny, then snow moves in that night, with several inches by Sunday evening.\n\nThat's the weather from the valley floor. Have a good one, neighbors.",
+    "headline": "Thursday: 38\u00b0F",
+    "alerts": [],
+    "predicted": {
+      "high": 38,
+      "low": 22,
+      "snow_in": 0.1
+    },
+    "video_url": null,
+    "audio": "floorcast.mp3",
+    "cues": [
+      {
+        "says": "thirty-two degrees at five thirty-one",
+        "icon": "\ud83c\udf21\ufe0f",
+        "label": "Right now",
+        "value": "32\u00b0"
+      },
+      {
+        "says": "ten inches of snow",
+        "icon": "\u2744\ufe0f",
+        "label": "Snow on ground",
+        "value": "10\""
+      },
+      {
+        "says": "high thirty-eight",
+        "icon": "\u26c5",
+        "label": "Today's high",
+        "value": "38\u00b0"
+      },
+      {
+        "says": "a low of twenty-two",
+        "icon": "\ud83c\udf19",
+        "label": "Tonight's low",
+        "value": "22\u00b0"
+      },
+      {
+        "says": "I'm leaning thirty-seven",
+        "icon": "\ud83c\udf2b\ufe0f",
+        "label": "Tomorrow",
+        "value": "37\u00b0 / 19\u00b0 \u00b7 Fog"
+      },
+      {
+        "says": "several inches by Sunday evening",
+        "icon": "\ud83c\udf28\ufe0f",
+        "label": "Weekend snow",
+        "value": "3\u20135\" Sat night"
+      }
+    ],
+    "recorded": "2026-12-31T05:35-08:00",
+    "blocks": [
+      {
+        "name": "Morning",
+        "when": "6 AM\u2013noon",
+        "start": "2026-12-31T06:00:00-08:00",
+        "end": "2026-12-31T12:00:00-08:00",
+        "chance": 15,
+        "source": "blend",
+        "kind": "snow",
+        "sky": 79.66666666666667
+      },
+      {
+        "name": "Afternoon",
+        "when": "noon\u20136 PM",
+        "start": "2026-12-31T12:00:00-08:00",
+        "end": "2026-12-31T18:00:00-08:00",
+        "chance": 14,
+        "source": "blend",
+        "kind": "rain or snow",
+        "sky": 65.0
+      },
+      {
+        "name": "Evening",
+        "when": "6 PM\u2013mid.",
+        "start": "2026-12-31T18:00:00-08:00",
+        "end": "2027-01-01T00:00:00-08:00",
+        "chance": 3,
+        "source": "blend",
+        "kind": "snow",
+        "sky": 59.833333333333336
+      },
+      {
+        "name": "Overnight",
+        "when": "mid.\u20136 AM",
+        "start": "2027-01-01T00:00:00-08:00",
+        "end": "2027-01-01T06:00:00-08:00",
+        "chance": 23,
+        "source": "blend",
+        "kind": "snow",
+        "sky": 64.5
+      }
+    ],
+    "blocks_first": [
+      {
+        "name": "Morning",
+        "when": "6 AM\u2013noon",
+        "start": "2026-12-31T06:00:00-08:00",
+        "end": "2026-12-31T12:00:00-08:00",
+        "chance": 15,
+        "source": "blend",
+        "kind": "snow",
+        "sky": 79.66666666666667
+      },
+      {
+        "name": "Afternoon",
+        "when": "noon\u20136 PM",
+        "start": "2026-12-31T12:00:00-08:00",
+        "end": "2026-12-31T18:00:00-08:00",
+        "chance": 14,
+        "source": "blend",
+        "kind": "rain or snow",
+        "sky": 65.0
+      },
+      {
+        "name": "Evening",
+        "when": "6 PM\u2013mid.",
+        "start": "2026-12-31T18:00:00-08:00",
+        "end": "2027-01-01T00:00:00-08:00",
+        "chance": 3,
+        "source": "blend",
+        "kind": "snow",
+        "sky": 59.833333333333336
+      },
+      {
+        "name": "Overnight",
+        "when": "mid.\u20136 AM",
+        "start": "2027-01-01T00:00:00-08:00",
+        "end": "2027-01-01T06:00:00-08:00",
+        "chance": 23,
+        "source": "blend",
+        "kind": "snow",
+        "sky": 64.5
+      }
+    ]
+  },
+  {
     "date": "2026-12-30",
     "script": "We've got a gray, damp day that can't pick between rain and snow, and the snow worth watching waits for the weekend. Here's your Floorcast for Wednesday, December thirtieth.\n\nYesterday I said thirty-nine, and we quit at thirty-six. The thermometer and I are still negotiating.\n\nRight now, at five thirty-one, it's twenty-seven degrees in town. The ranger station measured ten inches of snow on the ground Tuesday at two.\n\nThis morning, a few flakes or drops are possible. This afternoon, rain and snow are a good bet, high thirty-seven. The snow level wavers around town, but we'd see less than half an inch.\n\nTonight, maybe a little snow this evening, patchy fog, low twenty-five. Slush can turn to ice on the steps.\n\nThursday, mostly cloudy, a chance of light snow or rain, high near thirty-eight. Amounts are a tough call: nothing to about an inch. I'm leaning low.\n\nNew Year's Day brings some sun, then Saturday night, steadier snow arrives and carries into Sunday. Keep the shovel handy.\n\nThat's the weather from the valley floor. Have a good one, neighbors.",
     "headline": "This Afternoon: 37\u00b0F",
@@ -132,6 +268,29 @@
         "source": "blend",
         "kind": "snow",
         "sky": 77.5
+      }
+    ],
+    "actual": {
+      "high": 35,
+      "low": 26,
+      "precip_in": 0.0,
+      "snow_in": null,
+      "source": "a neighbor's weather station in Trout Lake"
+    },
+    "score": [
+      {
+        "what": "Wednesday's high",
+        "forecast": 37,
+        "actual": 35,
+        "miss": -2,
+        "verdict": "Nailed it"
+      },
+      {
+        "what": "Wednesday morning's low",
+        "forecast": 28,
+        "actual": 26,
+        "miss": -2,
+        "verdict": "Nailed it"
       }
     ]
   },
