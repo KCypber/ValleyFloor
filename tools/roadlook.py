@@ -1,6 +1,9 @@
-"""Prints the two Gorge road camera pictures so they can be looked at. Publishes nothing."""
-import base64, requests
-for n in ("014vc06504", "014vc06663"):
-    r = requests.get(f"https://images.wsdot.wa.gov/sw/{n}.jpg", timeout=30); print("LOOK", n, r.status_code, len(r.content), r.headers.get("Last-Modified"))
-    z = base64.b64encode(r.content).decode()
-    for i in range(0, len(z), 3000): print("PK", n, z[i:i+3000])
+"""Checks that the live page has the camera card and both pictures are current. Publishes nothing."""
+import os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import requests, roads
+h = requests.get("https://troutlakeweather.com/", timeout=30, headers={"Cache-Control": "no-cache"}).text
+print("LOOK card live:", "Highway 14 cameras" in h, "| best time:", re.sub(r"<[^>]+>", " ", (re.search(r'class="bw">(.*?)</p>', h) or ["", ""])[1]))
+for n, _, u in roads.CAMERAS:
+    r = requests.get(u + "?t=1", timeout=30, headers={"Referer": "https://troutlakeweather.com/"}); print("LOOK", n, u in h, r.status_code, r.headers.get("Content-Type"), len(r.content), r.headers.get("Last-Modified"), "now", r.headers.get("Date"))
+print("LOOK map link", requests.get(roads.TRAVEL_URL, timeout=30).status_code)
