@@ -15,6 +15,7 @@ import blocks
 import config
 import goodday
 import mountain
+import roads
 import skyclock
 import terms
 
@@ -194,19 +195,20 @@ th,td{padding:6px;border-bottom:1px solid #e5e8e8;text-align:left} th{background
      "tod  tod  tod  five"
      "good good good five"
      "sky  sky  sky  five"
+     "road road road five"
      "mtn  mtn  sat  score"
      "mtn  mtn  sat  models"
      "rec  rec  why  why"
      "air  air  air  air"
      "burn burn note note"
      "more more more more"}
- .w-hero{grid-area:hero} .w-tod{grid-area:tod} .w-good{grid-area:good} .w-sky{grid-area:sky} .w-air{grid-area:air} .w-mtn{grid-area:mtn} .w-sat{grid-area:sat}
+ .w-hero{grid-area:hero} .w-tod{grid-area:tod} .w-good{grid-area:good} .w-sky{grid-area:sky} .w-road{grid-area:road} .w-air{grid-area:air} .w-mtn{grid-area:mtn} .w-sat{grid-area:sat}
  .w-score{grid-area:score} .w-rec{grid-area:rec} .w-why{grid-area:why} .w-note{grid-area:note}
  .w-more{grid-area:more} .w-models{grid-area:models} .w-five{grid-area:five}
  .w-burn{grid-area:burn}
  .collage .w-five .fday{padding:12px 4px}
  .collage.nosat{grid-template-areas:
-     "hero hero hero five" "tod tod tod five" "good good good five" "sky sky sky five" "mtn mtn mtn score" "mtn mtn mtn models" "rec rec why why"
+     "hero hero hero five" "tod tod tod five" "good good good five" "sky sky sky five" "road road road five" "mtn mtn mtn score" "mtn mtn mtn models" "rec rec why why"
      "air air air air" "burn burn note note" "more more more more"}
  .collage.nosat .w-sat{display:none}
  .collage video{aspect-ratio:16/9;object-fit:cover}
@@ -676,6 +678,7 @@ def render(data, day, items, video_file, all_time_html="", snotel_table=""):
     # Order here is the phone order (stacked); the collage on wide screens is set in CSS.
     windows = [("hero", _hero(data, day, video_file, script, items)), ("tod", blocks.card(data.get("blocks"))),
                ("good", goodday.card(data.get("good_day"))), ("sky", _sky(day)), ("five", _five(data)),
+               ("road", roads.card()),
                ("mtn", _mountain(data)), ("sat", _satellite()),
                ("score", _score(data.get("yesterday_check"))), ("models", _models(data.get("models"))),
                ("rec", _records_bar(data)), ("air", _air(data)),
@@ -697,7 +700,7 @@ def render(data, day, items, video_file, all_time_html="", snotel_table=""):
 <link rel="manifest" href="manifest.webmanifest">
 <script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script><meta name="theme-color" content="#2c4a6b">
 <link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Valley Floor">
-<title>Trout Lake, WA Weather Forecast · The Valley Floor</title><style>{CSS}{blocks.CSS}{goodday.CSS}{skyclock.CSS}</style></head>
+<title>Trout Lake, WA Weather Forecast · The Valley Floor</title><style>{CSS}{blocks.CSS}{goodday.CSS}{skyclock.CSS}{roads.CSS}</style></head>
 <body><div class="wrap collage">{body}</div><div id="getapp" hidden><img src="icon-192.png" alt=""><div><b>Get the Valley Floor app</b>
 <small id="getapp-how">Add it to your home screen. It's free.</small></div>
 <button id="getapp-go">Add</button><button id="getapp-x" aria-label="Close">✕</button></div>

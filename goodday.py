@@ -57,7 +57,9 @@ def windows(h, day, now):
         mean = lambda v, d=0: sum(v) / len(v) if v else d
         near = lambda x: x + timedelta(minutes=30)
         clock = lambda x: "noon" if near(x).hour == 12 else f"{near(x):%-I %p}"
-        out.append({"name": name, "from": clock(s), "to": clock(e), "dusk": e == down, "hours": len(hrs), "wet": max(pop), "temp": mean(temp), "sky": mean(sky, 60),
+        # never promise light after sunset: round that end down to the half hour
+        dusk = lambda x: f"{x:%-I}{':30' if x.minute >= 30 else ''} {x:%p}"
+        out.append({"name": name, "from": clock(s), "to": dusk(e) if e == down else clock(e), "dusk": e == down, "hours": len(hrs), "wet": max(pop), "temp": mean(temp), "sky": mean(sky, 60),
                     "wind": max(mean(wind), max(gust, default=0) * 0.6), "gust": max(gust, default=0),
                     "kind": blocks._kind([h["types"].get(x) or [] for x in hrs], 0, 0, mean(temp))})
     return out
