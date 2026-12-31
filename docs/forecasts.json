@@ -2,7 +2,7 @@
   {
     "date": "2026-12-31",
     "script": "Step outside and it's gray, still, and right at the freezing mark: thirty-two degrees at five thirty-one this morning, after dipping to thirty. Here's your Floorcast for Thursday, December thirty-first.\n\nThe ranger station measured ten inches of snow on the ground Wednesday at two. Wednesday's high was thirty-five. I'd said thirty-seven, which is close enough that I'm bringing it up.\n\nThis morning, patchy freezing fog and maybe a stray flake, but nothing to shovel. Mostly cloudy, high thirty-eight. Late afternoon's the mildest stretch, good for a walk before dark.\n\nTonight, the old year goes out quietly. Mostly cloudy, a flake or two possible, then freezing fog and a low of twenty-two. Expect frosty windshields.\n\nNew Year's Day, cold air stays pooled under a warmer lid, so fog may be slow to leave. Then some sun. The high's a tough call, thirty-four to forty-one. I'm leaning thirty-seven.\n\nSaturday starts mostly sunny, then snow moves in that night, with several inches by Sunday evening.\n\nThat's the weather from the valley floor. Have a good one, neighbors.",
-    "headline": "Today: 37\u00b0F",
+    "headline": "This Afternoon: 37\u00b0F",
     "alerts": [],
     "predicted": {
       "high": 38,
@@ -66,30 +66,30 @@
         "when": "noon\u20136 PM",
         "start": "2026-12-31T12:00:00-08:00",
         "end": "2026-12-31T18:00:00-08:00",
-        "chance": 23,
+        "chance": 22,
         "source": "blend",
         "kind": "rain or snow",
-        "sky": 65.0
+        "sky": 73.0
       },
       {
         "name": "Evening",
         "when": "6 PM\u2013mid.",
         "start": "2026-12-31T18:00:00-08:00",
         "end": "2027-01-01T00:00:00-08:00",
-        "chance": 3,
+        "chance": 2,
         "source": "blend",
-        "kind": "snow",
-        "sky": 59.833333333333336
+        "kind": "rain or snow",
+        "sky": 44.5
       },
       {
         "name": "Overnight",
         "when": "mid.\u20136 AM",
         "start": "2027-01-01T00:00:00-08:00",
         "end": "2027-01-01T06:00:00-08:00",
-        "chance": 6,
+        "chance": 4,
         "source": "blend",
         "kind": "snow",
-        "sky": 64.5
+        "sky": 56.5
       }
     ],
     "blocks_first": [
@@ -274,7 +274,7 @@
       "high": 35,
       "low": 26,
       "precip_in": 0.0,
-      "snow_in": null,
+      "snow_in": 0.0,
       "source": "a neighbor's weather station in Trout Lake"
     },
     "score": [
@@ -290,6 +290,14 @@
         "forecast": 28,
         "actual": 26,
         "miss": -2,
+        "verdict": "Nailed it"
+      },
+      {
+        "what": "Wednesday's snow in town",
+        "forecast": 0.2,
+        "actual": 0.0,
+        "miss": -0.2,
+        "unit": "in",
         "verdict": "Nailed it"
       }
     ]
@@ -392,7 +400,7 @@
       "high": 36,
       "low": 28,
       "precip_in": 1.66,
-      "snow_in": null,
+      "snow_in": 0.0,
       "source": "a neighbor's weather station in Trout Lake"
     },
     "score": [
@@ -466,7 +474,7 @@
       "high": 36,
       "low": 25,
       "precip_in": 0.0,
-      "snow_in": null,
+      "snow_in": 0.0,
       "source": "a neighbor's weather station in Trout Lake"
     },
     "score": [
@@ -540,7 +548,7 @@
       "high": 41,
       "low": 30,
       "precip_in": 0.76,
-      "snow_in": null,
+      "snow_in": 0.0,
       "source": "a neighbor's weather station in Trout Lake"
     },
     "score": [
@@ -556,6 +564,14 @@
         "forecast": 30,
         "actual": 30,
         "miss": 0,
+        "verdict": "Nailed it"
+      },
+      {
+        "what": "Sunday's snow in town",
+        "forecast": 0.1,
+        "actual": 0.0,
+        "miss": -0.1,
+        "unit": "in",
         "verdict": "Nailed it"
       }
     ]
@@ -616,7 +632,7 @@
       "high": 37,
       "low": 28,
       "precip_in": 0.0,
-      "snow_in": null,
+      "snow_in": 1.5,
       "source": "a neighbor's weather station in Trout Lake"
     },
     "score": [
@@ -633,6 +649,14 @@
         "actual": 28,
         "miss": -1,
         "verdict": "Nailed it"
+      },
+      {
+        "what": "Saturday's snow in town",
+        "forecast": 2.2,
+        "actual": 1.5,
+        "miss": -0.7000000000000002,
+        "unit": "in",
+        "verdict": "Close"
       }
     ]
   },
@@ -692,7 +716,7 @@
       "high": 39,
       "low": 30,
       "precip_in": 0.74,
-      "snow_in": null,
+      "snow_in": 0.0,
       "source": "a neighbor's weather station in Trout Lake"
     },
     "score": [
@@ -708,6 +732,14 @@
         "forecast": 30,
         "actual": 30,
         "miss": 0,
+        "verdict": "Nailed it"
+      },
+      {
+        "what": "Friday's snow in town",
+        "forecast": 0.4,
+        "actual": 0.0,
+        "miss": -0.4,
+        "unit": "in",
         "verdict": "Nailed it"
       }
     ]
@@ -760,7 +792,7 @@
       "high": 34,
       "low": 31,
       "precip_in": 0.0,
-      "snow_in": null,
+      "snow_in": 7.2,
       "source": "a neighbor's weather station in Trout Lake"
     },
     "score": [
@@ -777,6 +809,14 @@
         "actual": 31,
         "miss": 3,
         "verdict": "Close"
+      },
+      {
+        "what": "Thursday's snow in town",
+        "forecast": 3.0,
+        "actual": 7.2,
+        "miss": 4.2,
+        "unit": "in",
+        "verdict": "Missed by 4.2\""
       }
     ]
   },
@@ -834,7 +874,7 @@
       "high": 37,
       "low": 25,
       "precip_in": 0.02,
-      "snow_in": null,
+      "snow_in": 0.0,
       "source": "a neighbor's weather station in Trout Lake"
     },
     "score": [
@@ -851,6 +891,14 @@
         "actual": 25,
         "miss": -1,
         "verdict": "Nailed it"
+      },
+      {
+        "what": "Wednesday's snow in town",
+        "forecast": 0.7,
+        "actual": 0.0,
+        "miss": -0.7,
+        "unit": "in",
+        "verdict": "Close"
       }
     ]
   },
@@ -914,7 +962,7 @@
       "high": 36,
       "low": 14,
       "precip_in": 0.08,
-      "snow_in": null,
+      "snow_in": 0.0,
       "source": "a neighbor's weather station in Trout Lake"
     },
     "score": [
