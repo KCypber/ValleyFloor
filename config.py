@@ -79,7 +79,7 @@ SNO_PARKS = [
     ("Smith Butte", 3850, 680),
 ]
 PARK_COLORS = ["#e67e22", "#8e44ad", "#16a085", "#c0392b", "#2471a3"]   # one per Sno-Park, in order
-ROAD_CAMERAS = False            # WSDOT's two Highway 14 cameras (roads.py)
+ROAD_CAMERAS = True             # WSDOT's two Highway 14 cameras (roads.py)
 GOOD_DAY = True                 # the "Best time outside" card and its Floorcast line
 SNO_PARK_INFO_URL = "https://parks.wa.gov/find-sno-parks"
 
