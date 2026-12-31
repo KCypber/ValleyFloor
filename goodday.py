@@ -105,7 +105,7 @@ def _why(best, ws):
     t = f'around {round(best["temp"])}°'
     if best["wet"] >= 60:
         return f'Still {round(best["wet"] / 5) * 5}% for {_wet_words(best["kind"])}, but it\'s the best of the day, {t}.'
-    wetter = max((w["wet"] for w in ws), default=0) - best["wet"] >= 20
+    wetter = max((w["wet"] for w in ws), default=0) - best["wet"] >= 10
     if wetter:
         return f'Driest part of the day, {t}.'
     if best["temp"] >= 78:
