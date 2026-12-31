@@ -20,6 +20,15 @@ WATER_NOTE = "Rivers here run cold and fast, even in hot weather."
 BERRY_NOTE = "Gifford Pinchot National Forest requires a permit, and some areas are closed to picking."
 
 
+# Two crossed cross-country skis: straight and slim, seen from above, a boot binding on each.
+_SKI = ('<path d="M-3 33Q-3 36 0 36Q3 36 3 33L2.5 0L3.3 -26Q3.2 -33 .8 -37.5Q0 -38.6 -.8 -37.5Q-3.2 -33 -3.3 -26L-2.5 0Z" fill="{c}" stroke="#fff" stroke-width=".9"/>'
+        '<path d="M-3.1 -22H3.1M-3.2 -25.5H3.2" stroke="#fff" stroke-width="1.3"/>'
+        '<rect x="-3.6" y="8" width="7.2" height="11" rx="1.8" fill="#aeb6bf" stroke="#fff" stroke-width=".8"/><rect x="-3.6" y="9.5" width="7.2" height="3" fill="#2c3e50"/>')
+SKIS = ('<svg viewBox="0 0 64 64" width="36" height="36" role="img" aria-label="Crossed skis" style="display:block">'
+        f'<g transform="translate(32 32) rotate(40)">{_SKI.format(c="#3498db")}</g>'
+        f'<g transform="translate(32 32) scale(-1 1) rotate(40)">{_SKI.format(c="#e74c3c")}</g></svg>')
+
+
 PARTS = [("early morning", 0, 9), ("late morning", 9, 12), ("early afternoon", 12, 15), ("late afternoon", 15, 24)]
 SUMMER = [("early morning", 0, 9), ("late morning", 9, 12), ("early afternoon", 12, 15), ("late afternoon", 15, 18), ("evening", 18, 24)]
 
@@ -149,7 +158,7 @@ def ideas(ws, day, data, late):
             up_there = "Should be snow up there, not rain."
         else:
             up_there = None
-        add(4 + fresh, "🎿", "Cross-country skiing", up_there or f'About {new}" of new snow up high.' if up_there or new >= 2 else f'Roughly {min(parks.values())}–{parks[deep]}" at the Sno-Parks.', **snow)
+        add(4 + fresh, SKIS, "Cross-country skiing", up_there or f'About {new}" of new snow up high.' if up_there or new >= 2 else f'Roughly {min(parks.values())}–{parks[deep]}" at the Sno-Parks.', **snow)
         add(3 + fresh, "🏔️", "Snowmobiling", f'Deepest snow should be at {deep}, roughly {parks[deep]}".', **snow)
         add(1, "🥾", "Snowshoeing", "Walking, but with bigger feet.", **snow)
     if town >= 5:
