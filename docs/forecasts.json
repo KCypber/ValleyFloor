@@ -2,7 +2,7 @@
   {
     "date": "2026-12-31",
     "script": "Step outside and it's gray, still, and right at the freezing mark: thirty-two degrees at five thirty-one this morning, after dipping to thirty. Here's your Floorcast for Thursday, December thirty-first.\n\nThe ranger station measured ten inches of snow on the ground Wednesday at two. Wednesday's high was thirty-five. I'd said thirty-seven, which is close enough that I'm bringing it up.\n\nThis morning, patchy freezing fog and maybe a stray flake, but nothing to shovel. Mostly cloudy, high thirty-eight. Late afternoon's the mildest stretch, good for a walk before dark.\n\nTonight, the old year goes out quietly. Mostly cloudy, a flake or two possible, then freezing fog and a low of twenty-two. Expect frosty windshields.\n\nNew Year's Day, cold air stays pooled under a warmer lid, so fog may be slow to leave. Then some sun. The high's a tough call, thirty-four to forty-one. I'm leaning thirty-seven.\n\nSaturday starts mostly sunny, then snow moves in that night, with several inches by Sunday evening.\n\nThat's the weather from the valley floor. Have a good one, neighbors.",
-    "headline": "Thursday: 38\u00b0F",
+    "headline": "Today: 37\u00b0F",
     "alerts": [],
     "predicted": {
       "high": 38,
@@ -56,7 +56,7 @@
         "when": "6 AM\u2013noon",
         "start": "2026-12-31T06:00:00-08:00",
         "end": "2026-12-31T12:00:00-08:00",
-        "chance": 15,
+        "chance": 26,
         "source": "blend",
         "kind": "snow",
         "sky": 79.66666666666667
@@ -66,7 +66,7 @@
         "when": "noon\u20136 PM",
         "start": "2026-12-31T12:00:00-08:00",
         "end": "2026-12-31T18:00:00-08:00",
-        "chance": 14,
+        "chance": 23,
         "source": "blend",
         "kind": "rain or snow",
         "sky": 65.0
@@ -86,7 +86,7 @@
         "when": "mid.\u20136 AM",
         "start": "2027-01-01T00:00:00-08:00",
         "end": "2027-01-01T06:00:00-08:00",
-        "chance": 23,
+        "chance": 6,
         "source": "blend",
         "kind": "snow",
         "sky": 64.5
