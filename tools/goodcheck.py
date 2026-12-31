@@ -8,5 +8,5 @@ import weather, blocks, goodday, skyclock
 today = datetime.now(blocks.TZ).date()
 data = weather.gather(today)
 import json as J
-p = data["good_day"]; print("LOOK", J.dumps(p, default=str)[:3500]); print("LOOK script", goodday.for_script(p)); print("LOOK card", len(goodday.card(p)))
+p = data["good_day"]; print("LOOK", J.dumps([p[k] for k in ("late","best","when","why","windows")], default=str)[:3000]); print("LOOK script", goodday.for_script(p)); print("LOOK card", len(goodday.card(p)))
 import re; print("LOOK sky", re.sub(r"<[^>]+>", " ", skyclock.card(today)))
