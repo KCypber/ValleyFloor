@@ -1,20 +1,9 @@
-"""Is a camera problem ours or WSDOT's? Checks the live page, the pictures, and WSDOT's own list. Publishes nothing."""
-import base64, os, sys
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import requests, roads
-h = requests.get("https://troutlakeweather.com/", timeout=30, headers={"Cache-Control": "no-cache"}).text
-print("LOOK card live:", "Highway 14 cameras" in h)
-for n, _, u in roads.CAMERAS + [("compare: another WSDOT camera", "", "https://images.wsdot.wa.gov/nw/005vc16557.jpg")]:
-    for ref in ({}, {"Referer": "https://troutlakeweather.com/"}):
-        try:
-            r = requests.get(u + "?t=2", timeout=30, headers=ref)
-            print("LOOK", n, "from our page" if ref else "direct", "in page:", u in h, r.status_code, r.headers.get("Content-Type"), len(r.content), "picture from", r.headers.get("Last-Modified"), "now", r.headers.get("Date"))
-        except Exception as e: print("LOOK", n, type(e).__name__, str(e)[:150])
-    if r.ok and "compare" not in n:
-        z = base64.b64encode(r.content).decode(); k = u[-14:-4]
-        for i in range(0, len(z), 3000): print("PK", k, z[i:i+3000])
-B = "https://data.wsdot.wa.gov/arcgis/rest/services/TravelInformation/TravelInfoCamerasWeather/FeatureServer/0/query"
-try:
-    f = requests.get(B, timeout=40, params={"f": "json", "where": "1=1", "outFields": "*", "returnGeometry": "false", "outSR": 4326, "inSR": 4326, "geometryType": "esriGeometryEnvelope", "geometry": "-121.56,45.68,-121.42,45.75"}).json().get("features", [])
-    for x in f: print("LOOK list", {k: v for k, v in x["attributes"].items() if v not in (None, "")})
-except Exception as e: print("LOOK list", type(e).__name__)
+"""Prints ODOT's two Parkdale-area pictures. Publishes nothing."""
+import base64, requests, urllib.parse
+for k, f in (("odot35", "ORE35 at Parkdale Maint SB_pid4121.jpg"), ("odot84", "Hood River Exit 64a_pid1863.JPG")):
+    for host in ("https://tripcheck.com", "https://www.tripcheck.com"):
+        u = f"{host}/RoadCams/cams/" + urllib.parse.quote(f); r = requests.get(u, timeout=30, headers={"Referer": "https://parkdaleweather.com/"})
+        print("LOOK", r.status_code, r.headers.get("Content-Type"), len(r.content), "picture", r.headers.get("Last-Modified"), "now", r.headers.get("Date"), u, r.url == u, r.headers.get("Cross-Origin-Resource-Policy"))
+    z = base64.b64encode(r.content).decode()
+    for i in range(0, len(z), 3000): print("PK", k, z[i:i+3000])
+r = requests.get("https://tripcheck.com/Pages/ATFAQ.asp", timeout=30); i = r.text.find("available for private use"); print("LOOK faq", r.status_code, r.text[i:i+1100].replace("\n", " "))

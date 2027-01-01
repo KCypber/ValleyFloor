@@ -75,7 +75,7 @@ def facts(day):
 
 
 CSS = """
-.sk{display:grid;grid-template-columns:1fr 1fr;gap:10px} .sk>div{background:#eef3f7;border-radius:14px;padding:12px 14px}
+.sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} @media (max-width:350px){.sk{grid-template-columns:minmax(0,1fr)}} .sk>div{background:#eef3f7;border-radius:14px;padding:12px 14px}
 .sk .st{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem;margin-bottom:6px;line-height:1.2} .sk .st span{font-size:26px;line-height:1}
 .sk p{margin:0;display:flex;justify-content:space-between;gap:8px;font-size:.88rem;line-height:1.6} .sk p b{white-space:nowrap}
 .sk small{display:block;margin-top:4px;font-size:.76rem;color:#5d6d7e;line-height:1.35}

@@ -246,9 +246,10 @@ CSS = """
 .bs{display:flex;gap:5px;margin:12px 0 14px} .bs div{flex:1;min-width:0;text-align:center;font-size:.68rem;color:#5d6d7e;line-height:1.25}
 .bs i{display:block;height:10px;border-radius:5px;background:#d3dee7;margin-bottom:5px} .bs .g i{background:#27ae60} .bs .o i{background:#f5b041} .bs .p i{background:#c9786c}
 .bs .top{font-weight:700;color:inherit}
-.gd{display:grid;gap:8px} .gi{display:flex;align-items:center;gap:12px;background:#eef3f7;border-radius:14px;padding:10px 14px}
+.gd{display:grid;grid-template-columns:minmax(0,1fr);gap:8px} .gi{display:flex;align-items:center;gap:12px;background:#eef3f7;border-radius:14px;padding:10px 14px}
 .gi .ge{font-size:30px;line-height:1.1} .gi>div{flex:1;min-width:0} .gi b{display:block;font-size:.98rem} .gi span.gl{font-size:.84rem;color:#5d6d7e;line-height:1.35}
 .gi .gt{font-size:.84rem;font-weight:700;white-space:nowrap;text-align:right}
+@media (max-width:350px){.gi{flex-wrap:wrap;padding:10px} .gi .gt{width:100%;text-align:left}}
 @media (min-width:900px){.gd{grid-template-columns:repeat(3,1fr)} .gi{flex-wrap:wrap}}
 html[data-theme="dark"] .gi{background:#223040} html[data-theme="dark"] .gi span.gl,html[data-theme="dark"] .bs div{color:#9fb3c4} html[data-theme="dark"] .bs .top{color:inherit}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .gi{background:#223040} html:not([data-theme="light"]) .gi span.gl,html:not([data-theme="light"]) .bs div{color:#9fb3c4} html:not([data-theme="light"]) .bs .top{color:inherit}}

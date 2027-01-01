@@ -45,7 +45,7 @@ body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#eef2f5;
 .vbox video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .cues{position:absolute;left:4%;top:8%;width:36%;display:flex;flex-direction:column;gap:10px;pointer-events:none}
 .cue{display:flex;align-items:center;gap:12px;background:#0d1b2acc;color:#fff;border-radius:14px;
-     padding:10px 14px;backdrop-filter:blur(4px);opacity:0;transform:translateX(-14px);
+     padding:10px 14px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transform:translateX(-14px);
      transition:opacity .5s,transform .5s;max-height:0;padding-block:0;overflow:hidden}
 .cue.on{opacity:1;transform:none;max-height:90px;padding-block:10px}
 .cue span{font-size:30px} .cue small{display:block;font-size:.75rem;text-transform:uppercase;

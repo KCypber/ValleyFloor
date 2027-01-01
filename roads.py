@@ -11,7 +11,7 @@ CAMERAS = [("Hood River Bridge", "SR 14, milepost 65", "https://images.wsdot.wa.
 TRAVEL_URL = "https://wsdot.com/travel/real-time/map/"
 
 CSS = """
-.rc{display:grid;grid-template-columns:1fr 1fr;gap:10px} .rc a{color:inherit;text-decoration:none;display:block;min-width:0}
+.rc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} .rc a{color:inherit;text-decoration:none;display:block;min-width:0}
 .rc img{width:100%;height:auto;display:block;background:#d3dee7} .rc b{display:block;font-size:.88rem;margin-top:6px;line-height:1.25} .rc small{font-size:.74rem;opacity:.75}
 """
 # A fresh copy each time the page is opened or looked at again, at most every 3 minutes.
