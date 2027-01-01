@@ -69,17 +69,17 @@
         "chance": 1,
         "source": "blend",
         "kind": "rain or snow",
-        "sky": 65.5
+        "sky": 78.33333333333333
       },
       {
         "name": "Evening",
         "when": "6 PM\u2013mid.",
         "start": "2027-01-01T18:00:00-08:00",
         "end": "2027-01-02T00:00:00-08:00",
-        "chance": 3,
+        "chance": 4,
         "source": "blend",
         "kind": "snow",
-        "sky": 82.66666666666667
+        "sky": 83.83333333333333
       },
       {
         "name": "Overnight",
@@ -89,7 +89,7 @@
         "chance": 3,
         "source": "blend",
         "kind": "snow",
-        "sky": 48.833333333333336
+        "sky": 58.166666666666664
       }
     ],
     "blocks_first": [
