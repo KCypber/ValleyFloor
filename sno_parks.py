@@ -45,15 +45,20 @@ def gather(today=None, days=5):
 
 
 CSS = """
-.sp{display:grid;grid-template-columns:minmax(0,1fr);gap:10px} .spk{background:#eef2f5;border-radius:12px;padding:10px}
-.spk>b{display:block;line-height:1.3} .spk>small{display:block;color:#5d6d7e;margin:1px 0 8px}
+.parks{grid-auto-flow:dense} button.park{font:inherit;color:inherit;text-align:left;border:0;cursor:pointer;width:100%;min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
+button.park em{display:block;font-style:normal;font-size:.8rem;font-weight:700;color:#1f6fa8;margin-top:5px} button.park em::after{content:" \\25BE"} button.park[aria-expanded="true"] em::after{content:" \\25B4"}
+button.park[aria-expanded="true"]{box-shadow:0 0 0 2px #2e86c1}
+.spx{grid-column:1/-1;background:#eef2f5;border-radius:12px;padding:10px} .spx[hidden]{display:none} .spx>b{display:block;margin-bottom:6px}
 .spd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;text-align:center}
 .spd div{border-radius:8px;padding:5px 1px;line-height:1.3} .spd small{display:block;font-size:.74rem;color:#5d6d7e} .spd i{display:block;font-style:normal;font-size:20px;line-height:1.25}
-.spd b{display:block;font-size:.95rem} .spd .sn{background:#cfe4f5;color:#123c5c} .spd .sn small{color:#33566f}
-@media (min-width:900px){.sp{grid-template-columns:repeat(2,minmax(0,1fr))}}
-html[data-theme="dark"] .spk{background:#223040} html[data-theme="dark"] .spk>small,html[data-theme="dark"] .spd small{color:#9fb3c4} html[data-theme="dark"] .spd .sn{background:#2d5675;color:#fff} html[data-theme="dark"] .spd .sn small{color:#d3e4f1}
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .spk{background:#223040} html:not([data-theme="light"]) .spk>small,html:not([data-theme="light"]) .spd small{color:#9fb3c4} html:not([data-theme="light"]) .spd .sn{background:#2d5675;color:#fff} html:not([data-theme="light"]) .spd .sn small{color:#d3e4f1}}
+.spd b{display:block;font-size:.95rem} .spd .sn{background:#cfe4f5;color:#123c5c} .spd .sn small{color:#33566f} .spx p{font-size:.78rem;color:#5d6d7e;margin:8px 0 0;line-height:1.35}
+html[data-theme="dark"] .spx{background:#223040} html[data-theme="dark"] .spd small,html[data-theme="dark"] .spx p{color:#9fb3c4} html[data-theme="dark"] button.park em{color:#7db8e0} html[data-theme="dark"] .spd .sn{background:#2d5675;color:#fff} html[data-theme="dark"] .spd .sn small{color:#d3e4f1}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .spx{background:#223040} html:not([data-theme="light"]) .spd small,html:not([data-theme="light"]) .spx p{color:#9fb3c4} html:not([data-theme="light"]) button.park em{color:#7db8e0} html:not([data-theme="light"]) .spd .sn{background:#2d5675;color:#fff} html:not([data-theme="light"]) .spd .sn small{color:#d3e4f1}}
 """
+# Tapping a Sno-Park opens its 5 days right under it and closes any other.
+JS = """<script>(function(){var b=document.querySelectorAll("button.park");b.forEach(function(x){x.onclick=function(){var open=x.getAttribute("aria-expanded")==="true";
+b.forEach(function(y){y.setAttribute("aria-expanded","false");document.getElementById(y.getAttribute("aria-controls")).hidden=true;});
+if(!open){x.setAttribute("aria-expanded","true");var p=document.getElementById(x.getAttribute("aria-controls"));p.hidden=false;p.scrollIntoView({block:"nearest",behavior:"smooth"});}};});})();</script>"""
 
 
 def _name(d, today):
@@ -79,29 +84,10 @@ def _cell(d, today, icon):
     return f'<div{" class=sn" if snow >= 0.5 else ""}><small>{_name(d["date"], today)}</small><i>{pic}</i><b>{what}</b><small>{hi}</small></div>'
 
 
-def headline(parks, today):
-    """One plain line: the biggest day of new snow, then the first day rain reaches every park."""
-    best = max(((d["snow_in"], n, d["date"]) for n, ds in parks.items() for d in ds if not _rainy(d)), default=(0, "", ""))
-    days = [d["date"] for d in next(iter(parks.values()))]
-    rain = next((day for i, day in enumerate(days) if all(_rainy(ds[i]) for ds in parks.values())), None)
-    full = lambda s: "today" if datetime.fromisoformat(s).date() == today else f"{datetime.fromisoformat(s):%A}"
-    out = f'Most new snow: {full(best[2])}, about {round(best[0])}" at {esc(best[1])}.' if best[0] >= 1 else "Little or no new snow in the next 5 days."
-    return out + (f" Rain reaches every Sno-Park {full(rain)}." if rain else "")
-
-
-def card(parks, depths, icon, today):
-    """The section under the mountain picture, or "" so the old "if it's falling today" tiles stay."""
-    if not getattr(config, "SNO_PARK_DAYS", False) or not parks:
+def days(parks, name, n, icon, today):
+    """The hidden 5-day panel for one Sno-Park, or "" so its box stays a plain box."""
+    if not getattr(config, "SNO_PARK_DAYS", False) or name not in (parks or {}):
         return ""
-    cells = ""
-    for n, (name, elev, _) in enumerate(config.SNO_PARKS, 1):
-        if name not in parks:
-            continue
-        col = config.PARK_COLORS[(n - 1) % len(config.PARK_COLORS)]
-        deep = f' · ~{depths[name]}" on the ground' if (depths or {}).get(name) is not None else ""
-        cells += (f'<div class="spk" style="border-left:6px solid {col}"><b><span class="pbadge" style="background:{col}">{n}</span>{esc(name)}</b>'
-                  f'<small>{elev:,} ft{deep}</small><div class="spd">{"".join(_cell(d, today, icon) for d in parks[name])}</div></div>')
-    return (f'<h2 style="margin-top:14px">Sno-Parks · next 5 days</h2><p style="margin:0 0 10px"><b>{headline(parks, today)}</b></p>'
-            f'<div class="sp">{cells}</div><p class="note">Inches are new snow that day; 🌨️ means rain mixes in. National Weather Service forecast '
-            f'for each spot. Amounts more than a couple of days out can change a lot. Snow on the ground is our estimate from the depth in town '
-            f'and the mountain snow sites, so treat it as a rough guide.')
+    return (f'<div class="spx" id="spx{n}" hidden><b>{esc(name)} · next 5 days</b><div class="spd">'
+            f'{"".join(_cell(d, today, icon) for d in parks[name])}</div><p>Inches are new snow, day and night. 🌨️ means rain mixes in. '
+            f'National Weather Service forecast for this spot; amounts more than a couple of days out can change a lot.</p></div>')

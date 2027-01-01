@@ -392,10 +392,6 @@ def _sno_parks(sn):
     if not parks or not today:
         return ""
     lo, hi = today["lowest_ft"], today["highest_ft"]
-    five = sno_parks.card(sn.get("park_days"), sn.get("park_depth_in"), _icon, datetime.now(sno_parks.TZ).date())
-    if five:
-        return (five + ' 🅿️ A Washington Sno-Park permit is required in winter. '
-                f'<a href="{esc(config.SNO_PARK_INFO_URL)}">Permits and park updates →</a></p>')
     cells = ""
     for n, (name, elev, _) in enumerate(parks, 1):
         col = config.PARK_COLORS[(n - 1) % len(config.PARK_COLORS)]
@@ -407,15 +403,19 @@ def _sno_parks(sn):
             what = "🌨️ Mix"
         depth = (sn.get("park_depth_in") or {}).get(name)
         depth_html = f'<small>~{depth}" on the ground</small>' if depth is not None else ""
-        cells += (f'<div class="park" style="border-left:6px solid {col}"><b><span class="pbadge" '
+        five = sno_parks.days(sn.get("park_days"), name, n, _icon, datetime.now(sno_parks.TZ).date())
+        tag, end, more = ((f'button type="button" aria-expanded="false" aria-controls="spx{n}"', "button", "<em>5-day</em>")
+                          if five else ("div", "div", ""))
+        cells += (f'<{tag} class="park" style="border-left:6px solid {col}"><b><span class="pbadge" '
                   f'style="background:{col}">{n}</span>{esc(name)}</b><small>{elev:,} ft</small>'
-                  f'{depth_html}<span>{what}</span></div>')
+                  f'{depth_html}<span>{what}</span>{more}</{end}>{five}')
     est = (' Snow on the ground is estimated from the depth in town and the mountain snow '
            'sites, by elevation, so treat it as a rough guide.' if sn.get("park_depth_in") else "")
+    tap = '<p class="note" style="margin:0 0 8px">Tap a Sno-Park for its 5-day forecast.</p>' if "spx" in cells else ""
     return (f'<h2 style="margin-top:14px">Sno-Parks · if it\'s falling today</h2>'
-            f'<div class="parks">{cells}</div>'
+            f'{tap}<div class="parks">{cells}</div>'
             f'<p class="note">{est} 🅿️ A Washington Sno-Park permit is required in winter. '
-            f'<a href="{esc(config.SNO_PARK_INFO_URL)}">Permits and park updates →</a></p>')
+            f'<a href="{esc(config.SNO_PARK_INFO_URL)}">Permits and park updates →</a></p>{sno_parks.JS if "spx" in cells else ""}')
 
 
 def _satellite():
