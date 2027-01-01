@@ -9,18 +9,19 @@ import requests
 import snow
 from blend import PAST, MODELS
 NBM = "ncep_nbm_conus"; MODELS = [m for m in MODELS if m != "ncep_hrrr_conus"]; LEADS = (1, 2, 3, 4)
-SPANS = [("2024-11-01", "2025-04-15"), ("2025-11-01", "2026-04-15"), ("2026-11-01", "2026-12-31")]
+SPANS = [("2025-11-01", "2025-11-30"), ("2025-12-01", "2025-12-31"), ("2026-01-01", "2026-01-31"), ("2026-02-01", "2026-02-28"), ("2026-03-01", "2026-03-31"), ("2026-11-01", "2026-11-30"), ("2026-12-01", "2026-12-31")]
 IDS = sys.argv[1:] or ["804:WA:SNTL", "702:WA:SNTL"] + [s for s in os.environ.get("MORE", "").split(",") if s]
-IDS += ["504:OR:SNTL", "712:OR:SNTL", "651:OR:SNTL"]      # Mount Hood, if they answer
+IDS += ["504:OR:SNTL", "712:OR:SNTL"]      # Mount Hood, if they answer
 meta = {s["stationTriplet"]: s for s in snow._get("stations", stationTriplets=",".join(IDS))}
-said, got = defaultdict(dict), {}
+said, got, jobs, STOP = defaultdict(dict), {}, [], time.time() + 1500
 for sid, m in meta.items():
     print("LOOK site", sid, m["name"], m["elevation"], m["latitude"], m["longitude"])
     for a, b in SPANS:
         end = (date.fromisoformat(b) + timedelta(days=1)).isoformat()
-        try:
-            d = snow._get("data", stationTriplets=sid, elements="SNWD,PREC,TMAX", duration="DAILY", beginDate=a, endDate=end)[0]
-        except Exception as e: print("LOOK no data", sid, e); continue
+        for go in range(4):
+            try: d = snow._get("data", stationTriplets=sid, elements="SNWD,PREC,TMAX", duration="DAILY", beginDate=a, endDate=end)[0]; break
+            except Exception as e: d = None; time.sleep(8)
+        if not d: print("LOOK no data", sid, a); continue
         ser = {k: {v["date"][:10]: v["value"] for v in snow._series(d, k)} for k in ("SNWD", "PREC", "TMAX")}
         for k in ("SNWD", "PREC"):
             for x in ser[k]:
@@ -32,22 +33,32 @@ for sid, m in meta.items():
         # the day's highest temperature is filed under the next morning on these sites
         for x, v in ser["TMAX"].items():
             if -20 < v < 90: got[("high", sid, (date.fromisoformat(x) - timedelta(days=1)).isoformat())] = v; got[("highsame", sid, x)] = v
-        for mod in MODELS:
-            try:
-                r = requests.get(PAST, timeout=120, params={"latitude": m["latitude"], "longitude": m["longitude"], "elevation": round(m["elevation"] / 3.281), "models": mod, "start_date": a, "end_date": b,
-                    "temperature_unit": "fahrenheit", "precipitation_unit": "inch", "timezone": "Etc/GMT+8", "hourly": ",".join(f"{v}_previous_day{n}" for v in ("temperature_2m", "precipitation", "snowfall") for n in LEADS)})
-                h = r.json()
-                if "hourly" not in h: print("LOOK", mod, str(h)[:160]); continue
-                h = h["hourly"]
-                for v, k, f in (("temperature_2m", "high", max), ("precipitation", "precip", sum), ("snowfall", "snow", sum)):
-                    for n in LEADS:
-                        by = defaultdict(list)
-                        for t, x in zip(h["time"], h.get(f"{v}_previous_day{n}") or []):
-                            if x is not None: by[t[:10]].append(x)
-                        for day, xs in by.items():
-                            if len(xs) >= 23: said[(k, n, mod)][(sid, day)] = f(xs)
-            except Exception as e: print("LOOK fail", mod, repr(e)[:120])
-            time.sleep(1)
+        jobs += [(sid, m, a, b, mod) for mod in MODELS]
+def pull(job):
+    sid, m, a, b, mod = job
+    for go in range(3):
+        if time.time() > STOP: return "out of time"
+        try:
+            h = requests.get(PAST, timeout=75, params={"latitude": m["latitude"], "longitude": m["longitude"], "elevation": round(m["elevation"] / 3.281), "models": mod, "start_date": a, "end_date": b,
+                "temperature_unit": "fahrenheit", "precipitation_unit": "inch", "timezone": "Etc/GMT+8", "hourly": ",".join(f"{v}_previous_day{n}" for v in ("temperature_2m", "precipitation", "snowfall") for n in LEADS)}).json()
+            if "hourly" not in h: err = str(h)[:140]; time.sleep(15); continue
+            h = h["hourly"]
+            for v, k, f in (("temperature_2m", "high", max), ("precipitation", "precip", sum), ("snowfall", "snow", sum)):
+                for n in LEADS:
+                    by = defaultdict(list)
+                    for t, x in zip(h["time"], h.get(f"{v}_previous_day{n}") or []):
+                        if x is not None: by[t[:10]].append(x)
+                    for day, xs in by.items():
+                        if len(xs) >= 23: said[(k, n, mod)][(sid, day)] = f(xs)
+            return None
+        except Exception as e: err = repr(e)[-60:]
+    return err
+from concurrent.futures import ThreadPoolExecutor
+for k in ("high", "precip", "snow"):
+    for n in LEADS:
+        for mod in MODELS: said[(k, n, mod)]
+with ThreadPoolExecutor(6) as ex: res = list(ex.map(pull, jobs))
+print("LOOK pulled", sum(r is None for r in res), "of", len(jobs), [(j[0][:3], j[2], j[4], r) for j, r in zip(jobs, res) if r][:6])
 for k in ("high", "precip", "snow"):
     for n in LEADS: print("LOOK have", k, n, {m.split("_")[0] + "_" + m.split("_")[1][:5]: len(said[(k, n, m)]) for m in MODELS})
 for tag in ("high", "highsame"):       # which filing of the measured high is right
