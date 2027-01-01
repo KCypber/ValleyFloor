@@ -7,3 +7,4 @@ date,block,said_chance,said_kind,said_from,gauge_in,coldest_f,radar_model_in,wet
 2026-12-31,Afternoon,14,rain or snow,blend,0.09,32.6,0.0,
 2026-12-31,Evening,3,snow,blend,,,0.0,
 2026-12-31,Overnight,23,snow,blend,0.0,27.7,0.0,no
+2027-01-01,Morning,1,snow,blend,0.0,27.9,0.0,no
