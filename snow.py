@@ -110,6 +110,7 @@ def snotel(today):
         swe = _series(daily.get(t, {}), "WTEQ")
         temp = _series(hourly.get(t, {}), "TOBS")
         site = {"name": m.get("name", t), "elevation_ft": m.get("elevation"),
+                "latlon": (m["latitude"], m["longitude"]) if m.get("latitude") else None,
                 "snow_depth_in": depth[-1]["value"] if depth else None,
                 "new_snow_24h_in": (max(0, depth[-1]["value"] - depth[-2]["value"])
                                     if len(depth) >= 2 else None),
@@ -267,7 +268,13 @@ def gather(grid, today, town_temp_f):
         except Exception as e:
             print(f"Model town snow depth unavailable ({e}).")
     out["town_depth_in"] = depth
-    out["park_depth_in"] = park_depths(depth, out["snotel"])
+    try:
+        import snowmap
+        out["park_depth_in"] = snowmap.park_depths(depth, out["snotel"], today)
+        out["park_depth_by"] = "map"
+    except Exception as e:
+        print(f"NOAA's snow map unavailable ({e}); using a straight line by elevation.")
+        out["park_depth_in"] = park_depths(depth, out["snotel"])
     if getattr(config, "SNO_PARK_DAYS", False):
         import sno_parks
         out["park_days"] = sno_parks.gather(today)

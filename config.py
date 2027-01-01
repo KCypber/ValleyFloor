@@ -80,6 +80,8 @@ SNO_PARKS = [
 ]
 SNO_PARK_SPOTS = {"Flattop": (46.0568, -121.6283), "Atkisson": (45.9604, -121.6156), "Pineside": (46.0486, -121.5010),
                   "Snow King": (46.0541, -121.4720), "Smith Butte": (46.0789, -121.4540)}
+# Depths somebody measured at a Sno-Park: {name: (inches, date)}. Each corrects the snow map for two weeks (snowmap.py).
+SNO_PARK_REPORTS = {"Snow King": (20, "2027-01-01")}
 SNO_PARK_DAYS = False           # the 5-day view for each Sno-Park (sno_parks.py)
 PARK_COLORS = ["#e67e22", "#8e44ad", "#16a085", "#c0392b", "#2471a3"]   # one per Sno-Park, in order
 ROAD_CAMERAS = True             # WSDOT's two Highway 14 cameras (roads.py)

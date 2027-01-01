@@ -74,7 +74,7 @@ def score(k, n, sites, label):
             cut = (date.fromisoformat(d) - timedelta(days=n + 1)).isoformat(); old = (date.fromisoformat(d) - timedelta(days=45)).isoformat()
             hab = {m: [e for x, e in past[m] if old <= x <= cut] for m in f}
             if NBM in f and len(f) >= 5:
-                o = {"NBM": f[NBM], "avg": mean(f.values()), "avg no NBM": mean(v for m, v in f.items() if m != NBM)}
+                o = {"NBM": f[NBM], "avg": mean(f.values()), "avg no NBM": mean(v for m, v in f.items() if m != NBM)}; o["half"] = (o["NBM"] + o["avg no NBM"]) / 2
                 if all(len(h) >= 10 for h in hab.values()):
                     if k == "high":
                         fix = {m: v - mean(hab[m]) for m, v in f.items()}; o["NBM fixed"] = fix[NBM]; o["avg fixed"] = mean(fix.values())

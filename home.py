@@ -409,8 +409,11 @@ def _sno_parks(sn):
         cells += (f'<{tag} class="park" style="border-left:6px solid {col}"><b><span class="pbadge" '
                   f'style="background:{col}">{n}</span>{esc(name)}</b><small>{elev:,} ft</small>'
                   f'{depth_html}<span>{what}</span>{more}</{end}>{five}')
-    est = (' Snow on the ground is estimated from the depth in town and the mountain snow '
-           'sites, by elevation, so treat it as a rough guide.' if sn.get("park_depth_in") else "")
+    est = ("" if not sn.get("park_depth_in") else
+           " Snow on the ground is estimated from NOAA's daily snow map, corrected with depths measured nearby, "
+           "so treat it as a rough guide." if sn.get("park_depth_by") == "map" else
+           ' Snow on the ground is estimated from the depth in town and the mountain snow '
+           'sites, by elevation, so treat it as a rough guide.')
     tap = '<p class="note" style="margin:0 0 8px">Tap a Sno-Park for its 5-day forecast.</p>' if "spx" in cells else ""
     return (f'<h2 style="margin-top:14px">Sno-Parks · if it\'s falling today</h2>'
             f'{tap}<div class="parks">{cells}</div>'
