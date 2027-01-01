@@ -61,8 +61,14 @@ def _name(d, today):
     return "Today" if d == today else f"{d:%a}"
 
 
+def _rainy(d):
+    """More rain than snow that day (10" of snow is about 1" of rain), so an inch of slush never reads as new snow."""
+    return d["rain_in"] >= 0.1 and d["rain_in"] > d["snow_in"] / 10
+
+
 def _cell(d, today, icon):
-    snow, rain = d["snow_in"], d["rain_in"] >= 0.1
+    rain = d["rain_in"] >= 0.1
+    snow = 0 if _rainy(d) else d["snow_in"]
     if snow >= 0.5:
         pic, what = ("🌨️" if rain else "❄️"), f'{max(1, round(snow))}"'
     elif rain:
@@ -75,9 +81,9 @@ def _cell(d, today, icon):
 
 def headline(parks, today):
     """One plain line: the biggest day of new snow, then the first day rain reaches every park."""
-    best = max(((d["snow_in"], n, d["date"]) for n, ds in parks.items() for d in ds), default=(0, "", ""))
+    best = max(((d["snow_in"], n, d["date"]) for n, ds in parks.items() for d in ds if not _rainy(d)), default=(0, "", ""))
     days = [d["date"] for d in next(iter(parks.values()))]
-    rain = next((day for i, day in enumerate(days) if all(ds[i]["rain_in"] >= 0.1 and ds[i]["snow_in"] < 3 for ds in parks.values())), None)
+    rain = next((day for i, day in enumerate(days) if all(_rainy(ds[i]) for ds in parks.values())), None)
     full = lambda s: "today" if datetime.fromisoformat(s).date() == today else f"{datetime.fromisoformat(s):%A}"
     out = f'Most new snow: {full(best[2])}, about {round(best[0])}" at {esc(best[1])}.' if best[0] >= 1 else "Little or no new snow in the next 5 days."
     return out + (f" Rain reaches every Sno-Park {full(rain)}." if rain else "")

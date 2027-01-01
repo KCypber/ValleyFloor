@@ -268,6 +268,9 @@ def gather(grid, today, town_temp_f):
             print(f"Model town snow depth unavailable ({e}).")
     out["town_depth_in"] = depth
     out["park_depth_in"] = park_depths(depth, out["snotel"])
+    if getattr(config, "SNO_PARK_DAYS", False):
+        import sno_parks
+        out["park_days"] = sno_parks.gather(today)
     return out
 
 

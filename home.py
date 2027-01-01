@@ -16,6 +16,7 @@ import config
 import goodday
 import mountain
 import roads
+import sno_parks
 import skyclock
 import terms
 
@@ -391,6 +392,10 @@ def _sno_parks(sn):
     if not parks or not today:
         return ""
     lo, hi = today["lowest_ft"], today["highest_ft"]
+    five = sno_parks.card(sn.get("park_days"), sn.get("park_depth_in"), _icon, datetime.now(sno_parks.TZ).date())
+    if five:
+        return (five + ' 🅿️ A Washington Sno-Park permit is required in winter. '
+                f'<a href="{esc(config.SNO_PARK_INFO_URL)}">Permits and park updates →</a></p>')
     cells = ""
     for n, (name, elev, _) in enumerate(parks, 1):
         col = config.PARK_COLORS[(n - 1) % len(config.PARK_COLORS)]
@@ -700,7 +705,7 @@ def render(data, day, items, video_file, all_time_html="", snotel_table=""):
 <link rel="manifest" href="manifest.webmanifest">
 <script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script><meta name="theme-color" content="#2c4a6b">
 <link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Valley Floor">
-<title>Trout Lake, WA Weather Forecast · The Valley Floor</title><style>{CSS}{blocks.CSS}{goodday.CSS}{skyclock.CSS}{roads.CSS}</style></head>
+<title>Trout Lake, WA Weather Forecast · The Valley Floor</title><style>{CSS}{blocks.CSS}{goodday.CSS}{skyclock.CSS}{roads.CSS}{sno_parks.CSS}</style></head>
 <body><div class="wrap collage">{body}</div><div id="getapp" hidden><img src="icon-192.png" alt=""><div><b>Get the Valley Floor app</b>
 <small id="getapp-how">Add it to your home screen. It's free.</small></div>
 <button id="getapp-go">Add</button><button id="getapp-x" aria-label="Close">✕</button></div>
