@@ -78,7 +78,7 @@ a.alertbar .more{font-weight:600;font-size:.85rem;opacity:.9;text-decoration:und
 /* Audio cards share one fixed spot and fade from one to the next, so nothing on the page moves. */
 .acues{position:static;width:auto;margin-top:10px;display:grid}
 .acues .cue{grid-area:1/1;min-height:44px;max-height:none;padding-block:10px;transform:none;transition:opacity .4s}
-.aread{margin-top:10px} .aread summary{cursor:pointer;opacity:.85;font-weight:600}
+.aread{margin-top:10px} .aread summary{cursor:pointer;color:#fff;font-weight:600}
 .aread p{line-height:1.55;opacity:.95}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
 html[data-theme="dark"] body{background:#0f1720;color:#e5ecf2}
@@ -146,7 +146,7 @@ video{width:100%;border-radius:14px;margin-top:14px;background:#000;display:bloc
 .parks{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
 .park{background:#eef2f5;border-radius:12px;padding:8px 10px}
 .park b{display:block} .park small{display:block;color:#5d6d7e} .park span{font-weight:600}
-.five{display:grid}
+.five{display:grid} @media (max-width:350px){.five .fday{grid-template-columns:46px 32px minmax(0,1fr) auto;gap:6px} .five .ficon{font-size:24px} .five .ftemp{font-size:1.15rem}}
 .fday{display:grid;grid-template-columns:62px 44px 1fr auto;align-items:center;gap:8px;
       padding:9px 2px;border-bottom:1px solid #eef2f5}
 .fday:last-child{border-bottom:0}
