@@ -1,13 +1,14 @@
-"""Prints the active alerts and the snow forecast for town. Publishes nothing."""
-import os, sys, json
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import requests, config
-H = {"User-Agent": config.USER_AGENT}
-g = lambda u, **p: requests.get(u, params=p, headers=H, timeout=45).json()
-for a in g("https://api.weather.gov/alerts/active", point=f"{config.LAT},{config.LON}")["features"]:
-    p = a["properties"]; print("LOOK alert", json.dumps({k: p[k] for k in ("event", "headline", "sent", "onset", "ends", "areaDesc", "description", "instruction")}))
-pt = g(f"https://api.weather.gov/points/{config.LAT},{config.LON}")["properties"]
-for z in {pt["forecastZone"], pt["county"], pt["fireWeatherZone"]}: print("LOOK zone", z)
-for p in g(pt["forecast"])["properties"]["periods"][:8]: print("LOOK", p["name"], "|", p["detailedForecast"])
-import neighbor
-l = neighbor.snow_log(); print("LOOK snow log", l["updated"], l["depth_in"], {str(k): v for k, v in l["new"].items()})
+"""Every weather alert in force for both towns and the Sno-Parks, and what each live page shows. Publishes nothing."""
+import requests, re
+H = {"User-Agent": "troutlakeweather.com hello@troutlakeweather.com"}
+for n, p in {"Trout Lake": "45.9993,-121.5281", "Parkdale": "45.517,-121.596", "Smith Butte": "46.0789,-121.4540", "Mount Hood Meadows": "45.3263,-121.6415"}.items():
+    r = requests.get("https://api.weather.gov/alerts/active", params={"point": p}, headers=H, timeout=40); fs = r.json().get("features", [])
+    print("LOOK", n, r.status_code, len(fs), "alerts")
+    for f in fs:
+        a = f["properties"]; print("LOOK   ", a["event"], "| sent", a["sent"], "| onset", a["onset"], "| ends", a["ends"] or a["expires"], "|", a["areaDesc"][:160]); print("LOOK     ", " ".join((a["description"] or "").split())[:1100])
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    b = p.webkit.launch()
+    for u in ("https://troutlakeweather.com/", "https://parkdaleweather.com/"):
+        g = b.new_page(viewport={"width": 390, "height": 800}); g.goto(u, wait_until="load"); g.wait_for_timeout(6000); t = g.inner_text("body")
+        print("LOOK page", u, "|", " ".join(t.split())[:500]); print("LOOK   mentions", [t[max(0, m.start() - 60):m.end() + 90].replace("\n", " ") for m in re.finditer(r"Advisory|Warning|Watch\b", t)][:6])
