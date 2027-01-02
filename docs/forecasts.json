@@ -1,5 +1,141 @@
 [
   {
+    "date": "2027-01-02",
+    "script": "Today's the calm side of a snowy stretch. Here's your Floorcast for Saturday, January second.\n\nAt five twenty-one this morning, it was twenty degrees in town, the coldest so far. Friday morning at seven, a volunteer measured eleven inches on the ground. I called for thirty-eight yesterday and got thirty-eight. I'll try not to be unbearable about it.\n\nThis morning, freezing fog in patches, so check the windshield. Otherwise, plenty of sun.\n\nThis afternoon stays dry, high thirty-seven. Most of the day suits cross-country skis.\n\nThis evening, clouds thicken and snow moves in, about an inch by midnight. It continues overnight, low twenty-eight, with the snow level well below town.\n\nSunday, more snow, mixing with rain at times, high thirty-six. The amount's a tough call: one inch to six. I'm leaning toward three or four.\n\nMonday looks heavier, seven or so. Then Tuesday warms to forty-one and turns to rain, so that snow gets heavy fast. Shovel early.\n\nThat's the weather from the valley floor. Have a good one, neighbors.",
+    "headline": "Saturday: 37\u00b0F",
+    "alerts": [],
+    "predicted": {
+      "high": 37,
+      "low": 28,
+      "snow_in": 1.0
+    },
+    "video_url": null,
+    "audio": "floorcast.mp3",
+    "cues": [
+      {
+        "says": "twenty degrees in town",
+        "icon": "\ud83c\udf21\ufe0f",
+        "label": "Right now",
+        "value": "20\u00b0"
+      },
+      {
+        "says": "measured eleven inches",
+        "icon": "\u2744\ufe0f",
+        "label": "Snow depth",
+        "value": "11\""
+      },
+      {
+        "says": "high thirty-seven",
+        "icon": "\u2600\ufe0f",
+        "label": "Today's high",
+        "value": "37\u00b0"
+      },
+      {
+        "says": "low twenty-eight",
+        "icon": "\ud83c\udf19",
+        "label": "Tonight's low",
+        "value": "28\u00b0"
+      },
+      {
+        "says": "high thirty-six",
+        "icon": "\ud83c\udf28\ufe0f",
+        "label": "Tomorrow",
+        "value": "36\u00b0 / 23\u00b0 \u00b7 Snow"
+      },
+      {
+        "says": "warms to forty-one",
+        "icon": "\ud83c\udf27\ufe0f",
+        "label": "Tuesday",
+        "value": "41\u00b0 \u00b7 Rain"
+      }
+    ],
+    "recorded": "2027-01-02T05:27-08:00",
+    "blocks": [
+      {
+        "name": "Morning",
+        "when": "6 AM\u2013noon",
+        "start": "2027-01-02T06:00:00-08:00",
+        "end": "2027-01-02T12:00:00-08:00",
+        "chance": 2,
+        "source": "blend",
+        "kind": "snow",
+        "sky": 20.333333333333332
+      },
+      {
+        "name": "Afternoon",
+        "when": "noon\u20136 PM",
+        "start": "2027-01-02T12:00:00-08:00",
+        "end": "2027-01-02T18:00:00-08:00",
+        "chance": 2,
+        "source": "blend",
+        "kind": "rain or snow",
+        "sky": 36.0
+      },
+      {
+        "name": "Evening",
+        "when": "6 PM\u2013mid.",
+        "start": "2027-01-02T18:00:00-08:00",
+        "end": "2027-01-03T00:00:00-08:00",
+        "chance": 100,
+        "source": "blend",
+        "kind": "snow",
+        "sky": 80.33333333333333
+      },
+      {
+        "name": "Overnight",
+        "when": "mid.\u20136 AM",
+        "start": "2027-01-03T00:00:00-08:00",
+        "end": "2027-01-03T06:00:00-08:00",
+        "chance": 100,
+        "source": "blend",
+        "kind": "snow",
+        "sky": 93.66666666666667
+      }
+    ],
+    "blocks_first": [
+      {
+        "name": "Morning",
+        "when": "6 AM\u2013noon",
+        "start": "2027-01-02T06:00:00-08:00",
+        "end": "2027-01-02T12:00:00-08:00",
+        "chance": 2,
+        "source": "blend",
+        "kind": "snow",
+        "sky": 20.333333333333332
+      },
+      {
+        "name": "Afternoon",
+        "when": "noon\u20136 PM",
+        "start": "2027-01-02T12:00:00-08:00",
+        "end": "2027-01-02T18:00:00-08:00",
+        "chance": 2,
+        "source": "blend",
+        "kind": "rain or snow",
+        "sky": 36.0
+      },
+      {
+        "name": "Evening",
+        "when": "6 PM\u2013mid.",
+        "start": "2027-01-02T18:00:00-08:00",
+        "end": "2027-01-03T00:00:00-08:00",
+        "chance": 100,
+        "source": "blend",
+        "kind": "snow",
+        "sky": 80.33333333333333
+      },
+      {
+        "name": "Overnight",
+        "when": "mid.\u20136 AM",
+        "start": "2027-01-03T00:00:00-08:00",
+        "end": "2027-01-03T06:00:00-08:00",
+        "chance": 100,
+        "source": "blend",
+        "kind": "snow",
+        "sky": 93.66666666666667
+      }
+    ]
+  },
+  {
     "date": "2027-01-01",
     "script": "Saturday's the day to circle, because snow takes over Sunday. Here's your Floorcast for Friday, January first, the weekend edition.\n\nAt five thirty-one this morning, it was thirty degrees in town, up from twenty-seven, with eleven inches of snow on the ground. Thursday reached forty. I'd said thirty-eight, so the new year starts with a small apology.\n\nToday, patchy freezing fog, then some sun, high thirty-eight. Tonight, fog returns, low twenty.\n\nSaturday, fog early, then mostly sunny and thirty-seven. Surprise Lakes picked up five new inches, and Sno-Park depths run from roughly twenty-seven inches at Flattop to fifty-eight at Smith Butte. Check road and avalanche conditions before heading up.\n\nSaturday night, snow arrives, low twenty-seven. How fast it piles up is a tough call, but the snow level's below town. Sunday, about four inches, mixing with rain in the afternoon, high thirty-five.\n\nMonday, about four more. The shovel's weekend starts late.\n\nThat's the weather from the valley floor. Have a good one, neighbors.",
     "headline": "New Year's Day: 38\u00b0F",
@@ -132,6 +268,29 @@
         "source": "blend",
         "kind": "snow",
         "sky": 48.833333333333336
+      }
+    ],
+    "actual": {
+      "high": 38,
+      "low": 26,
+      "precip_in": 0.15,
+      "snow_in": null,
+      "source": "a neighbor's weather station in Trout Lake"
+    },
+    "score": [
+      {
+        "what": "Friday's high",
+        "forecast": 38,
+        "actual": 38,
+        "miss": 0,
+        "verdict": "Nailed it"
+      },
+      {
+        "what": "Friday morning's low",
+        "forecast": 22,
+        "actual": 26,
+        "miss": 4,
+        "verdict": "Close"
       }
     ]
   },

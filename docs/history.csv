@@ -12,4 +12,5 @@ date,forecast_made,our_high,our_low,our_snow_in,nws_high,nws_low,measured_high,m
 2026-12-29,2026-12-29T05:39-08:00,39,29,0,39,31,36,28,0,-3,-1,0,-3,-3,a neighbor's weather station in Trout Lake,a neighbor's weather station in Trout Lake,
 2026-12-30,2026-12-30T05:33-08:00,37,28,0.2,38,31,35,26,0,-2,-2,-0.2,-3,-5,a neighbor's weather station in Trout Lake,a neighbor's weather station in Trout Lake,
 2026-12-31,2026-12-31T05:37-08:00,38,25,0.1,37,26,40,29,,2,4,,3,3,a neighbor's weather station in Trout Lake,,
-2027-01-01,2027-01-01T05:34-08:00,38,22,0,37,24,,,,,,,,,,,
+2027-01-01,2027-01-01T05:34-08:00,38,22,0,37,24,38,26,,0,4,,1,2,a neighbor's weather station in Trout Lake,,
+2027-01-02,2027-01-02T05:28-08:00,37,20,1,35,21,,,,,,,,,,,
