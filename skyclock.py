@@ -97,11 +97,11 @@ def card(day):
     try:
         a, z = over_hills(day)
         head, first, last = f"{long(int((z - a).total_seconds() // 60))} of sun over the hills", at(a), at(z)
-        small = (f'Flat-land times: {at(f["sunrise"])} and {at(f["sunset"])}. Daylight {long(mins)}, {trend}')
+        small = (f'Official flat-land times: {at(f["sunrise"])} and {at(f["sunset"])}. Daylight {long(mins)}, {trend}')
         note = ('<p class="note">⛰️ <b>Why our times are different:</b> most forecasts figure sunrise and sunset as if the land were flat. '
                 'We use elevation maps of the hills around Trout Lake to find when the sun really clears them, and when it drops '
                 'behind them, as seen from town. Trees and your own spot will shift it a little, and it stays light for a while after. '
-                'For legal hours, such as hunting, use the official times.</p>')
+                'For legal hours, such as hunting, use the official times above.</p>')
     except Exception as e:
         print(f"Hill times skipped ({e}).")
         head, first, last, small, note = f"{long(mins)} of daylight", at(f["sunrise"]), at(f["sunset"]), trend.capitalize(), ""
