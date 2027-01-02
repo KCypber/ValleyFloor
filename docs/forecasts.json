@@ -2,7 +2,7 @@
   {
     "date": "2027-01-02",
     "script": "Today's the calm side of a snowy stretch. Here's your Floorcast for Saturday, January second.\n\nAt five twenty-one this morning, it was twenty degrees in town, the coldest so far. Friday morning at seven, a volunteer measured eleven inches on the ground. I called for thirty-eight yesterday and got thirty-eight. I'll try not to be unbearable about it.\n\nThis morning, freezing fog in patches, so check the windshield. Otherwise, plenty of sun.\n\nThis afternoon stays dry, high thirty-seven. Most of the day suits cross-country skis.\n\nThis evening, clouds thicken and snow moves in, about an inch by midnight. It continues overnight, low twenty-eight, with the snow level well below town.\n\nSunday, more snow, mixing with rain at times, high thirty-six. The amount's a tough call: one inch to six. I'm leaning toward three or four.\n\nMonday looks heavier, seven or so. Then Tuesday warms to forty-one and turns to rain, so that snow gets heavy fast. Shovel early.\n\nThat's the weather from the valley floor. Have a good one, neighbors.",
-    "headline": "Saturday: 37\u00b0F",
+    "headline": "Today: 37\u00b0F",
     "alerts": [],
     "predicted": {
       "high": 37,
@@ -69,17 +69,17 @@
         "chance": 2,
         "source": "blend",
         "kind": "rain or snow",
-        "sky": 36.0
+        "sky": 46.166666666666664
       },
       {
         "name": "Evening",
         "when": "6 PM\u2013mid.",
         "start": "2027-01-02T18:00:00-08:00",
         "end": "2027-01-03T00:00:00-08:00",
-        "chance": 100,
+        "chance": 83,
         "source": "blend",
         "kind": "snow",
-        "sky": 80.33333333333333
+        "sky": 83.16666666666667
       },
       {
         "name": "Overnight",
@@ -89,7 +89,7 @@
         "chance": 100,
         "source": "blend",
         "kind": "snow",
-        "sky": 93.66666666666667
+        "sky": 99.0
       }
     ],
     "blocks_first": [
