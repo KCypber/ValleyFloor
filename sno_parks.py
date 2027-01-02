@@ -2,19 +2,48 @@
 
 The weather service forecasts the whole country on a grid of squares about a mile and a half wide. Each Sno-Park
 sits in its own square, near its own elevation, so this is a forecast for the park and not for town.
+Snow amounts are ours: halfway between the weather service and a plain average of five models for the same spot.
+Replayed at the two Mount Adams snow stations (Nov 2025 - Mar 2026, Nov - Dec 2026), with the weather service's model
+blend standing in for its forecast, the typical miss a day ahead was 4.4" theirs, 3.2" the average, 3.6" halfway; on
+days with 6" or more it was 4.8", 6.2" and 5.5". Halfway gives up a little on small days to miss big storms by less.
 Positions: Washington State Parks where published, otherwise OpenStreetMap (the two agree)."""
 from datetime import datetime, timedelta
 from html import escape as esc
+
+import requests
 
 import config
 from snow import TZ, _expand
 from weather import NWS, _get
 
 MM = 25.4
+MODELS = ["ecmwf_ifs", "gfs_global", "gem_seamless", "icon_seamless", "ukmo_seamless"]      # the five in the replay
+MIN_MODELS = 3
 RAIN_MARGIN_FT = 300        # rain counts when the snow level is this far above the park
 
 
-def _day(grid, periods, day, elev):
+def _models(lat, lon, elev, days):
+    """{model: {hour: inches of snow}} for one spot, or {} if it can't be read."""
+    try:
+        r = requests.get("https://api.open-meteo.com/v1/forecast", timeout=60, params={
+            "latitude": lat, "longitude": lon, "elevation": round(elev / 3.281), "models": ",".join(MODELS), "hourly": "snowfall",
+            "precipitation_unit": "inch", "timezone": "America/Los_Angeles", "forecast_days": days + 1})
+        r.raise_for_status()
+        h = r.json()["hourly"]
+        return {m: {t[:13]: v for t, v in zip(h["time"], h.get(f"snowfall_{m}") or []) if v is not None} for m in MODELS}
+    except Exception as e:
+        print(f"Models for a Sno-Park unavailable ({e}).")
+        return {}
+
+
+def halfway(nws, hours, models):
+    """(inches, ours?) Every model is added up over the same hours the weather service covers that day."""
+    keys = [f"{h:%Y-%m-%dT%H}" for h in hours]
+    sums = [sum(m[k] for k in keys) for m in models.values() if all(k in m for k in keys)]
+    return ((nws + sum(sums) / len(sums)) / 2, True) if len(sums) >= MIN_MODELS else (nws, False)
+
+
+def _day(grid, periods, day, elev, models):
     hrs = lambda key, f, spread=False: {h: v for h, v in _expand((grid.get(key) or {}).get("values"), f, spread=spread).items() if h.date() == day}
     snow, wet = hrs("snowfallAmount", lambda v: v / MM, True), hrs("quantitativePrecipitation", lambda v: v / MM, True)
     level = hrs("snowLevel", lambda v: v * 3.281)
@@ -22,8 +51,10 @@ def _day(grid, periods, day, elev):
     main = next((p for p in mine if p["isDaytime"]), mine[0] if mine else None)
     if not main or not snow or not wet:
         return None
-    return {"date": day.isoformat(), "high": main["temperature"] if main["isDaytime"] else None, "short": main.get("shortForecast") or "",
-            "snow_in": round(sum(snow.values()), 1),
+    nws = sum(snow.values())
+    inches, ours = halfway(nws, snow, models)
+    return {"date": day.isoformat(), "nws_snow_in": round(nws, 1), "ours": ours, "high": main["temperature"] if main["isDaytime"] else None, "short": main.get("shortForecast") or "",
+            "snow_in": round(inches, 1),
             "rain_in": round(sum(v for h, v in wet.items() if level.get(h) is not None and level[h] > elev + RAIN_MARGIN_FT), 2)}
 
 
@@ -36,7 +67,8 @@ def gather(today=None, days=5):
             point = _get(f"{NWS}/points/{lat},{lon}")["properties"]
             grid = _get(point["forecastGridData"])["properties"]
             periods = _get(point["forecast"])["properties"]["periods"]
-            got = [d for d in (_day(grid, periods, today + timedelta(days=i), elevs[name]) for i in range(days)) if d]
+            models = _models(lat, lon, elevs[name], days)
+            got = [d for d in (_day(grid, periods, today + timedelta(days=i), elevs[name], models) for i in range(days)) if d]
             if len(got) == days:
                 out[name] = got
         except Exception as e:
@@ -88,6 +120,8 @@ def days(parks, name, n, icon, today):
     """The hidden 5-day panel for one Sno-Park, or "" so its box stays a plain box."""
     if not getattr(config, "SNO_PARK_DAYS", False) or name not in (parks or {}):
         return ""
+    how = ("Snow amounts are our own: halfway between the National Weather Service forecast for this spot and the average of five weather models"
+           if all(d.get("ours") for d in parks[name]) else "National Weather Service forecast for this spot")
     return (f'<div class="spx" id="spx{n}" hidden><b>{esc(name)} · next 5 days</b><div class="spd">'
             f'{"".join(_cell(d, today, icon) for d in parks[name])}</div><p>Inches are new snow, day and night. 🌨️ means rain mixes in. '
-            f'National Weather Service forecast for this spot; amounts more than a couple of days out can change a lot.</p></div>')
+            f'{how}. Amounts more than a couple of days out can change a lot.</p></div>')

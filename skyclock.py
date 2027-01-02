@@ -93,14 +93,19 @@ def card(day):
     days = (f["full"].date() - day).days
     full = "Full moon tonight" if days == 0 else f'Next full moon {f["full"]:%a, %b %-d}'
     moon = sorted([("Moonrise", f["moonrise"]), ("Moonset", f["moonset"])], key=lambda x: x[1])
+    long = lambda m: f"{m // 60} h {m % 60} min"
     try:
         a, z = over_hills(day)
-        hills = (f'<p class="note">⛰️ In town, the sun clears the hills about <b>{at(a)}</b> and drops behind them about '
-                 f'<b>{at(z)}</b>. Measured from elevation maps, so trees and your own spot will change it.</p>')
+        head, first, last = f"{long(int((z - a).total_seconds() // 60))} of sun over the hills", at(a), at(z)
+        small = (f'Flat-land times: {at(f["sunrise"])} and {at(f["sunset"])}. Daylight {long(mins)}, {trend}')
+        note = ('<p class="note">⛰️ <b>Why our times are different:</b> most forecasts figure sunrise and sunset as if the land were flat. '
+                'We use elevation maps of the hills around Trout Lake to find when the sun really clears them, and when it drops '
+                'behind them, as seen from town. Trees and your own spot will shift it a little, and it stays light for a while after. '
+                'For legal hours, such as hunting, use the official times.</p>')
     except Exception as e:
         print(f"Hill times skipped ({e}).")
-        hills = ""
-    return (f'<div class="card"><h2>Sun &amp; moon</h2><div class="sk"><div><div class="st"><span>☀️</span>{mins // 60} h {mins % 60} min of daylight</div>'
-            f'<p>Sunrise <b>{at(f["sunrise"])}</b></p><p>Sunset <b>{at(f["sunset"])}</b></p><small>{trend.capitalize()}</small></div>'
+        head, first, last, small, note = f"{long(mins)} of daylight", at(f["sunrise"]), at(f["sunset"]), trend.capitalize(), ""
+    return (f'<div class="card"><h2>Sun &amp; moon</h2><div class="sk"><div><div class="st"><span>☀️</span>{head}</div>'
+            f'<p>Sunrise <b>{first}</b></p><p>Sunset <b>{last}</b></p><small>{small}</small></div>'
             f'<div><div class="st"><span>{f["icon"]}</span>{f["phase"]}, {f["lit"]}% lit</div>'
-            + "".join(f"<p>{n} <b>{at(t)}</b></p>" for n, t in moon) + f"<small>{full}</small></div></div>{hills}</div>")
+            + "".join(f"<p>{n} <b>{at(t)}</b></p>" for n, t in moon) + f"<small>{full}</small></div></div>{note}</div>")
